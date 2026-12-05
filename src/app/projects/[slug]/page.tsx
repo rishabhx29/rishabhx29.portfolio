@@ -9,7 +9,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExternalLink, ArrowLeft } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { siteName, siteUrl } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { breadcrumbNode, graph, softwareApplicationNode } from "@/lib/seo/schema";
 
 export async function generateStaticParams() {
   return projectsData.map((project) => ({
@@ -68,57 +71,26 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
 
   const desc = project.detailedDescription || project.description;
 
-  const projectJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        name: project.title,
-        headline: `${project.title} — ${project.imageTitle}`,
-        description: desc,
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Web",
-        url: project.live,
-        sameAs: project.github ? [project.github] : [],
-        image: new URL(project.src, siteUrl).href,
-        author: {
-          "@type": "Person",
-          name: siteName,
-          url: siteUrl.origin,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteUrl.origin,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Projects",
-            item: new URL("/projects", siteUrl).href,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: project.title,
-            item: new URL(`/projects/${project.slug}`, siteUrl).href,
-          },
-        ],
-      },
-    ],
-  };
+  // `url` is the on-site write-up, not the live app: Google matches the node to
+  // the page it was found on. The app and repo get their own properties.
+  const projectJsonLd = graph([
+    softwareApplicationNode({
+      title: project.title,
+      description: desc,
+      slug: project.slug,
+      imageUrl: new URL(project.src, siteUrl).href,
+      liveUrl: project.live || undefined,
+      repoUrl: project.github || undefined,
+    }),
+    breadcrumbNode([
+      { name: "Projects", path: "/projects" },
+      { name: project.title, path: `/projects/${project.slug}` },
+    ]),
+  ]);
 
   return (
     <div className="min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
-      />
+      <JsonLd data={projectJsonLd} />
 
       {/* Cell 1: Dot Matrix Background */}
       <div className="absolute left-0 right-0 page-band top-0 h-[var(--banner-h)] -z-0 pointer-events-auto">
@@ -141,9 +113,10 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
             </Link>
             <div className="flex flex-col justify-center">
-              <h1 className="text-[20px] sm:text-[24px] font-bold text-zinc-800 dark:text-zinc-100 tracking-tight leading-none mb-0.5 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)]">
+              {/* A <p>, not an <h1>: the article title below is the page's only H1. */}
+              <p className="text-[20px] sm:text-[24px] font-bold text-zinc-800 dark:text-zinc-100 tracking-tight leading-none mb-0.5 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)]">
                 {project.title}
-              </h1>
+              </p>
               <p className="text-[12px] text-zinc-500 dark:text-zinc-400 font-medium">
                 Projects/{project.title}
               </p>
@@ -160,6 +133,13 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
 
       {/* Content Section */}
       <main id="main-content" className="ml-0 mr-0 page-column pt-[var(--content-offset)] pb-16 px-4 flex flex-col z-10 relative">
+
+        <Breadcrumbs
+          crumbs={[
+            { name: "Projects", path: "/projects" },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]}
+        />
 
         {/* Media (Video or Image) right at the top */}
         <div className="w-full aspect-video relative mt-8 rounded-lg overflow-hidden border border-black/10 dark:border-white/[0.15] shadow-sm bg-black z-20">
@@ -186,15 +166,28 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
               </video>
             )
           ) : (
-            <Image 
-              src={project.src} 
-              alt={`${project.title} — ${project.imageTitle} preview`} 
-              fill 
-              priority
-              sizes="(min-width: 768px) 40vw, 100vw"
-              quality={75}
-              className="object-cover"
-            />
+            <>
+              <Image 
+                src={project.src} 
+                alt={`${project.title} — ${project.imageTitle} preview`} 
+                fill 
+                priority
+                sizes="(min-width: 768px) 40vw, 100vw"
+                quality={75}
+                className={`object-cover ${project.srcDark ? "dark:hidden" : ""}`}
+              />
+              {project.srcDark && (
+                <Image
+                  src={project.srcDark}
+                  alt={`${project.title} — ${project.imageTitle} preview`}
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  quality={75}
+                  className="hidden object-cover dark:block"
+                />
+              )}
+            </>
           )}
         </div>
 

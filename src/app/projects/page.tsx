@@ -5,6 +5,7 @@ import { LastPlayed } from "@/components/LastPlayed";
 import { CurrentTime } from "@/components/CurrentTime";
 import { FooterBackground } from "@/components/FooterBackground";
 import { ProjectCard } from "@/components/ProjectsGrid";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { projectsData } from "@/data/projectsData";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -75,6 +76,8 @@ export default function AllProjectsPage() {
           id="main-content"
           className="ml-0 mr-0 page-column pt-[var(--content-offset)] pb-16 px-4 flex flex-col z-10 relative"
         >
+          <Breadcrumbs crumbs={[{ name: "Projects", path: "/projects" }]} />
+
           <div className="relative pt-6 pb-6">
             <div className="flex flex-col relative z-10 w-full">
               {Array.from({ length: Math.ceil(projectsData.length / 2) }).map((_, rowIndex) => {

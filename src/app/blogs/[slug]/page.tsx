@@ -19,6 +19,9 @@ import {
   getBlogPostBySlug,
 } from "@/data/blogsData";
 import { siteName, siteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { blogPostingNode, breadcrumbNode, graph, toIsoDate } from "@/lib/seo/schema";
 
 type BlogPageProps = Readonly<{
   params: Promise<{ slug: string }>;
@@ -149,64 +152,22 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     notFound();
   }
 
-  const parsedDate = new Date(post.date);
-  const publishDateIso = !isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : new Date().toISOString();
+  const articleUrl = new URL(`/blogs/${post.slug}`, siteUrl).href;
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        headline: post.title,
-        description: post.description ?? `Notes by Rishabh Tripathi: ${post.title}`,
-        mainEntityOfPage: new URL(`/blogs/${post.slug}`, siteUrl).href,
-        datePublished: publishDateIso,
-        dateModified: publishDateIso,
-        author: {
-          "@type": "Person",
-          name: siteName,
-          url: siteUrl.origin,
-        },
-        publisher: {
-          "@type": "Person",
-          name: siteName,
-          url: siteUrl.origin,
-        },
-        image: new URL("/opengraph-image", siteUrl).href,
-        keywords: post.tags.join(", "),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteUrl.origin,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blogs",
-            item: siteUrl.origin,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: post.title,
-            item: new URL(`/blogs/${post.slug}`, siteUrl).href,
-          },
-        ],
-      },
-    ],
-  };
+  // Uses the shared builders so the BlogPosting node carries the same
+  // `@id`/author/publisher entities as the rest of the site, plus real
+  // `datePublished`, word count and reading duration.
+  const articleJsonLd = graph([
+    blogPostingNode({ post, url: articleUrl }),
+    breadcrumbNode([
+      { name: "Writing", path: "/blogs" },
+      { name: post.title, path: `/blogs/${post.slug}` },
+    ]),
+  ]);
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#fbfaf9] transition-colors duration-300 dark:bg-[var(--page-bg)]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
+      <JsonLd data={articleJsonLd} />
       
 
 
@@ -221,18 +182,19 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         <div className="flex w-full items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-5">
             <Link
-              href="/#blogs"
+              href="/blogs"
               className="group flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-200/50 bg-zinc-100 text-zinc-400 transition-all hover:bg-zinc-200 hover:text-zinc-900 dark:border-zinc-800/50 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-              aria-label="Back to blogs"
+              aria-label="Back to all writing"
             >
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             </Link>
             <div className="flex min-w-0 flex-col justify-center">
-              <h1 className="text-[20px] font-bold leading-none tracking-tight text-zinc-800 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:text-zinc-100 dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
-                Blog
-              </h1>
+              {/* Not an <h1>: the article title below owns the page's single H1. */}
+              <p className="text-[20px] font-bold leading-none tracking-tight text-zinc-800 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:text-zinc-100 dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
+                Writing
+              </p>
               <p className="mt-1 truncate text-[12px] font-medium text-zinc-500 dark:text-zinc-400">
-                Blogs/{post.slug}
+                Writing/{post.slug}
               </p>
             </div>
           </div>
@@ -247,6 +209,12 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
       <main id="main-content" className="relative z-10 ml-0 mr-0 flex flex-col px-4 pb-16 pt-[var(--content-offset)] page-column">
         <article className="relative">
           <header className="relative py-7">
+            <Breadcrumbs
+              crumbs={[
+                { name: "Writing", path: "/blogs" },
+                { name: post.title, path: `/blogs/${post.slug}` },
+              ]}
+            />
             <div className="mb-4 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <span
@@ -270,8 +238,14 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-zinc-500 dark:text-zinc-400">
               <span className="flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5" />
-                {post.date}
+                By{" "}
+                <Link href="/" className="font-medium text-zinc-700 hover:underline dark:text-zinc-300">
+                  {siteName}
+                </Link>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
+                <time dateTime={toIsoDate(post.publishedAt ?? post.date)}>{post.date}</time>
               </span>
               {post.readingTime && (
                 <span className="flex items-center gap-1.5">
