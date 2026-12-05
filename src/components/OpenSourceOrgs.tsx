@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { groupContributions } from "@/lib/contributions";
 import { OrganizationMark } from "./OrganizationMark";
-import { StatusCounts } from "./StatusCounts";
+import { MergedStats } from "./MergedStats";
 import { usePullRequests } from "./use-pull-requests";
 
 const VISIBLE_ORGS = 5;
@@ -58,8 +58,9 @@ export function OpenSourceOrgs() {
                     <span className="truncate text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
                       {org.name}
                     </span>
-                    <StatusCounts
+                    <MergedStats
                       counts={org.counts}
+                      diff={org.diff}
                       className="text-[12px] text-zinc-500 dark:text-zinc-400"
                     />
                   </span>

@@ -42,6 +42,9 @@ export interface PullRequest {
   createdAt: string;
   mergedAt?: string;
   closedAt?: string;
+  /** Line diff for the PR; absent only in stale localStorage payloads. */
+  additions?: number;
+  deletions?: number;
 }
 
 /** Run a GraphQL query through the thin adapter. Returns `data.data` or null. */

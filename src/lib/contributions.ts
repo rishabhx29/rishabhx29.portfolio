@@ -19,6 +19,8 @@ export interface OrganizationContribution {
   name: string;
   counts: Record<ContributionStatus, number>;
   total: number;
+  /** Total line diff across the organization's pull requests. */
+  diff: { additions: number; deletions: number };
   /** Stars on the organization's most-starred contributed repository. */
   stars: number;
   pullRequests: OrganizedPullRequest[];
@@ -58,6 +60,7 @@ export function groupContributions(
           name: owner,
           counts: { merged: 0, open: 0, closed: 0 },
           total: 0,
+          diff: { additions: 0, deletions: 0 },
           stars: 0,
           pullRequests: [],
         };
@@ -66,6 +69,8 @@ export function groupContributions(
 
       org.counts[type] += 1;
       org.total += 1;
+      org.diff.additions += pr.additions ?? 0;
+      org.diff.deletions += pr.deletions ?? 0;
       org.stars = Math.max(org.stars, pr.repository.stargazerCount);
       org.pullRequests.push({ ...pr, status: type });
     }

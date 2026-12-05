@@ -25,8 +25,8 @@ export type PullRequestsByType = Partial<Record<PRFilterType, PullRequest[]>>;
 const TYPES: PRFilterType[] = ["merged", "open", "closed"];
 
 function cacheKey(type: PRFilterType): string {
-  // v2: entries carry repository.stargazerCount, which the org filter needs.
-  return `github_prs_v2_${type}`;
+  // v3: entries carry additions/deletions, which the open-source rows need.
+  return `github_prs_v3_${type}`;
 }
 
 function readCache(type: PRFilterType): PullRequest[] | null {

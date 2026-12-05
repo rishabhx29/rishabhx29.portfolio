@@ -24,8 +24,8 @@ describe("groupContributions", () => {
   it("groups pull requests by repository owner and counts each status", () => {
     const byType = {
       merged: [
-        makePR(1, "mantine/mantine", "2026-01-01"),
-        makePR(2, "mantine/mantine", "2026-02-01"),
+        makePR(1, "mantine/mantine", "2026-01-01", { additions: 120, deletions: 30 }),
+        makePR(2, "mantine/mantine", "2026-02-01", { additions: 8, deletions: 2 }),
       ],
       open: [makePR(3, "T3Code/t3code", "2026-03-01", { state: "OPEN" })],
       closed: [makePR(4, "mantine/mantine", "2026-04-01", { state: "CLOSED" })],
@@ -37,6 +37,24 @@ describe("groupContributions", () => {
     expect(orgs[0].counts).toEqual({ merged: 2, open: 0, closed: 1 });
     expect(orgs[0].total).toBe(3);
     expect(orgs[1].counts).toEqual({ merged: 0, open: 1, closed: 0 });
+  });
+
+  it("sums additions and deletions across every status", () => {
+    const orgs = groupContributions({
+      merged: [makePR(1, "alpha/alpha", "2026-01-01", { additions: 100, deletions: 20 })],
+      open: [makePR(2, "alpha/alpha", "2026-01-02", { state: "OPEN", additions: 5, deletions: 1 })],
+      closed: [makePR(3, "alpha/alpha", "2026-01-03", { state: "CLOSED", additions: 10, deletions: 4 })],
+    });
+
+    expect(orgs[0].diff).toEqual({ additions: 115, deletions: 25 });
+  });
+
+  it("treats missing diff fields from stale cached payloads as zero", () => {
+    const orgs = groupContributions({
+      merged: [makePR(1, "alpha/alpha", "2026-01-01")],
+    });
+
+    expect(orgs[0].diff).toEqual({ additions: 0, deletions: 0 });
   });
 
   it("counts a pull request that appears under two filters exactly once", () => {

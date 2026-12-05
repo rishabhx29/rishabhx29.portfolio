@@ -8,7 +8,7 @@ import {
   type ContributionStatus,
 } from "@/lib/contributions";
 import { OrganizationMark } from "./OrganizationMark";
-import { StatusCounts } from "./StatusCounts";
+import { MergedStats } from "./MergedStats";
 import { usePullRequests } from "./use-pull-requests";
 
 const STATUS_DOT: Record<ContributionStatus, string> = {
@@ -45,8 +45,19 @@ export function OrgContributions() {
           merged: acc.merged + org.counts.merged,
           open: acc.open + org.counts.open,
           closed: acc.closed + org.counts.closed,
+          additions: acc.additions + org.diff.additions,
+          deletions: acc.deletions + org.diff.deletions,
         }),
-        { merged: 0, open: 0, closed: 0 } as Record<ContributionStatus, number>,
+        {
+          merged: 0,
+          open: 0,
+          closed: 0,
+          additions: 0,
+          deletions: 0,
+        } as Record<ContributionStatus, number> & {
+          additions: number;
+          deletions: number;
+        },
       ),
     [orgs],
   );
@@ -119,7 +130,7 @@ export function OrgContributions() {
         <span className="font-medium text-zinc-700 dark:text-zinc-300">
           {orgs.length} organizations
         </span>
-        <StatusCounts counts={totals} />
+        <MergedStats counts={totals} diff={totals} />
       </div>
 
       <div className="flex flex-col border-t border-black/[0.06] divide-y divide-black/[0.06] dark:border-white/[0.07] dark:divide-white/[0.07]">
@@ -149,8 +160,9 @@ export function OrgContributions() {
                         {org.total} PR{org.total === 1 ? "" : "s"}
                       </span>
                     </span>
-                    <StatusCounts
+                    <MergedStats
                       counts={org.counts}
+                      diff={org.diff}
                       className="text-[12px] text-zinc-500 dark:text-zinc-400"
                     />
                   </span>

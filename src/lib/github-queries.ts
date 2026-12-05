@@ -62,6 +62,8 @@ function buildPullRequestSearchQuery(searchQuery: string): string {
             createdAt
             mergedAt
             closedAt
+            additions
+            deletions
           }
         }
       }
