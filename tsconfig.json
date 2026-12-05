@@ -30,5 +30,12 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "chanhdai.com"]
+  "exclude": [
+    "node_modules",
+    "chanhdai.com",
+    "src/components/ParticleFooter.tsx",
+    "src/components/RishabhParticles.tsx",
+    "src/components/BannerParticles.tsx",
+    "src/components/ui/interactive-particles.tsx"
+  ]
 }
