@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Doto, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -8,9 +8,13 @@ import { MobileTabBar } from "@/components/MobileTabBar";
 import { MobileTopBar } from "@/components/MobileTopBar";
 import { VisitTracker } from "@/lib/playground/visit-tracker";
 import { ProductionAnalytics } from "@/components/ProductionAnalytics";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { graph, organizationNode, personNode, websiteNode } from "@/lib/seo/schema";
 import {
   siteDescription,
+  siteHandle,
   siteKeywords,
+  siteLocale,
   siteName,
   siteTitle,
   siteUrl,
@@ -36,6 +40,16 @@ const doto = Doto({
   preload: false,
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f10" },
+  ],
+  colorScheme: "light dark",
+};
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
@@ -53,6 +67,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       "en-US": "/",
+      "x-default": "/",
     },
   },
   robots: {
@@ -79,7 +94,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Rishabh Portfolio",
     type: "website",
-    locale: "en_US",
+    locale: siteLocale,
     images: [
       {
         url: "/opengraph-image",
@@ -91,84 +106,23 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: siteHandle,
+    creator: siteHandle,
     title: siteTitle,
     description: siteDescription,
-    creator: "@RishabhTri8805",
     images: ["/opengraph-image"],
+  },
+  other: {
+    // Tells AI answer engines the canonical summary they may quote.
+    "ai-content-summary": siteDescription,
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl.origin}/#website`,
-      url: siteUrl.origin,
-      name: "Rishabh Portfolio",
-      alternateName: [
-        "Rishabh Tripathi Portfolio",
-        "rishabhx29 Portfolio",
-        "Rishabh Developer Portfolio",
-        "Rishabh's Portfolio",
-      ],
-      description: siteDescription,
-      inLanguage: "en-US",
-      publisher: {
-        "@id": `${siteUrl.origin}/#person`,
-      },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${siteUrl.origin}/#profilepage`,
-      url: siteUrl.origin,
-      name: siteTitle,
-      isPartOf: {
-        "@id": `${siteUrl.origin}/#website`,
-      },
-      about: {
-        "@id": `${siteUrl.origin}/#person`,
-      },
-      mainEntity: {
-        "@id": `${siteUrl.origin}/#person`,
-      },
-      primaryImageOfPage: {
-        "@type": "ImageObject",
-        url: `${siteUrl.origin}/Rishabh-Avatar.jpg`,
-      },
-    },
-    {
-      "@type": "Person",
-      "@id": `${siteUrl.origin}/#person`,
-      name: siteName,
-      alternateName: ["Rishabh", "rishabhx29", "Rishabh Tripathi Portfolio"],
-      url: siteUrl.origin,
-      image: `${siteUrl.origin}/Rishabh-Avatar.jpg`,
-      jobTitle: "Full-Stack Software Engineer",
-      description:
-        "Full-stack software engineer and open-source contributor building scalable web applications, developer tools, and high-performance user interfaces.",
-      knowsAbout: [
-        "Full-Stack Web Development",
-        "Software Engineering",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "JavaScript",
-        "Node.js",
-        "Tailwind CSS",
-        "Data Structures and Algorithms",
-        "Open Source Software",
-        "System Architecture",
-      ],
-      sameAs: [
-        "https://github.com/rishabhx29",
-        "https://www.linkedin.com/in/rishabh-tripathi-728a77317",
-        "https://x.com/RishabhTri8805",
-        "https://rishabhx29.vercel.app",
-      ],
-    },
-  ],
-};
+const siteJsonLd = graph([
+  websiteNode(),
+  organizationNode(),
+  personNode(),
+]);
 
 export default function RootLayout({
   children,
@@ -189,10 +143,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

@@ -1,68 +1,95 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blogsData";
 import { projectsData } from "@/data/projectsData";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { toIsoDate } from "@/lib/seo/schema";
 
-const route = (path: string) => new URL(path, siteUrl).href;
+/**
+ * Bumped when the static pages (home, experience, resume, contact, playground)
+ * change in a way worth re-crawling.
+ *
+ * `lastModified` used to be `new Date()` on every request, which told Google
+ * every URL had changed every time the sitemap was fetched. Engines learn to
+ * ignore a `lastmod` that is always "now", so the signal was worth nothing.
+ */
+const SITE_CONTENT_UPDATED = "2026-12-03";
+
+/** Newest article date, used as the freshness signal for the writing hub. */
+function latestPostDate(): string {
+  const dates = blogPosts
+    .map((post) => toIsoDate(post.updatedAt ?? post.publishedAt ?? post.date))
+    .filter((date): date is string => Boolean(date))
+    .sort();
+
+  return dates.at(-1) ?? SITE_CONTENT_UPDATED;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date();
+  const siteUpdated = new Date(SITE_CONTENT_UPDATED);
+  const writingUpdated = new Date(latestPostDate());
 
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: route("/"),
-      lastModified: currentDate,
+      url: absoluteUrl("/"),
+      lastModified: siteUpdated,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: route("/projects"),
-      lastModified: currentDate,
+      url: absoluteUrl("/projects"),
+      lastModified: siteUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: route("/experience"),
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: route("/pull-requests"),
-      lastModified: currentDate,
+      url: absoluteUrl("/blogs"),
+      lastModified: writingUpdated,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: route("/resume"),
-      lastModified: currentDate,
+      url: absoluteUrl("/experience"),
+      lastModified: siteUpdated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/pull-requests"),
+      lastModified: siteUpdated,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/resume"),
+      lastModified: siteUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: route("/contact"),
-      lastModified: currentDate,
+      url: absoluteUrl("/contact"),
+      lastModified: siteUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: route("/playground"),
-      lastModified: currentDate,
+      url: absoluteUrl("/playground"),
+      lastModified: siteUpdated,
       changeFrequency: "monthly",
       priority: 0.6,
     },
   ];
 
-  const projectPages = projectsData.map((project) => ({
-    url: route(`/projects/${project.slug}`),
-    lastModified: currentDate,
+  const projectPages: MetadataRoute.Sitemap = projectsData.map((project) => ({
+    url: absoluteUrl(`/projects/${project.slug}`),
+    lastModified: siteUpdated,
     changeFrequency: "monthly" as const,
     priority: 0.85,
+    images: [absoluteUrl(project.src)],
   }));
 
-  const blogPages = blogPosts.map((post) => ({
-    url: route(`/blogs/${post.slug}`),
-    lastModified: currentDate,
+  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: absoluteUrl(`/blogs/${post.slug}`),
+    lastModified: new Date(toIsoDate(post.updatedAt ?? post.publishedAt ?? post.date) ?? SITE_CONTENT_UPDATED),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
