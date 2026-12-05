@@ -9,8 +9,7 @@ const numberFormat = new Intl.NumberFormat("en-US");
 
 /**
  * The only stats the open-source rows show: how many PRs were merged and the
- * total line diff across that organization's pull requests. Open and closed
- * counts stay out of the compact rows on purpose.
+ * line diff across those merged PRs. Open and unmerged PRs stay out entirely.
  */
 export function MergedStats({
   counts,

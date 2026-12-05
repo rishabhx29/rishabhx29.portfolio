@@ -2,9 +2,9 @@
  * Aggregation for the Open Source section: the site shows one organization row
  * per GitHub owner instead of a flat pull request list.
  *
- * Pure by design. The hook that fetches and caches pull requests hands its
- * three lists in, and both the home summary and the detail page render the
- * same grouping, so the counts can never disagree with each other.
+ * Only merged PRs count. Open and unmerged PRs are fetched by the data layer
+ * but are deliberately ignored here, so the merged count, line diff, and the
+ * PRs listed inside an organization always describe the same set of work.
  */
 
 import type { PRFilterType, PullRequest } from "./github";
@@ -19,15 +19,12 @@ export interface OrganizationContribution {
   name: string;
   counts: Record<ContributionStatus, number>;
   total: number;
-  /** Total line diff across the organization's pull requests. */
+  /** Line diff across the organization's merged pull requests only. */
   diff: { additions: number; deletions: number };
   /** Stars on the organization's most-starred contributed repository. */
   stars: number;
   pullRequests: OrganizedPullRequest[];
 }
-
-/** Merged wins over open, open over closed, when the same PR shows up twice. */
-const TYPE_ORDER: ContributionStatus[] = ["merged", "open", "closed"];
 
 /** Work in the profile owner's own repositories is not a contributed organization. */
 const PROFILE_OWNER = "rishabhx29";
@@ -45,39 +42,37 @@ export function groupContributions(
   const groups = new Map<string, OrganizationContribution>();
   const seen = new Set<number>();
 
-  for (const type of TYPE_ORDER) {
-    for (const pr of byType[type] ?? []) {
-      if (seen.has(pr.id)) continue;
-      seen.add(pr.id);
+  for (const pr of byType.merged ?? []) {
+    if (seen.has(pr.id)) continue;
+    seen.add(pr.id);
 
-      const owner = pr.repository.nameWithOwner.split("/")[0];
-      if (!owner || owner.toLowerCase() === PROFILE_OWNER) continue;
+    const owner = pr.repository.nameWithOwner.split("/")[0];
+    if (!owner || owner.toLowerCase() === PROFILE_OWNER) continue;
 
-      const key = owner.toLowerCase();
-      let org = groups.get(key);
-      if (!org) {
-        org = {
-          name: owner,
-          counts: { merged: 0, open: 0, closed: 0 },
-          total: 0,
-          diff: { additions: 0, deletions: 0 },
-          stars: 0,
-          pullRequests: [],
-        };
-        groups.set(key, org);
-      }
-
-      org.counts[type] += 1;
-      org.total += 1;
-      org.diff.additions += pr.additions ?? 0;
-      org.diff.deletions += pr.deletions ?? 0;
-      org.stars = Math.max(org.stars, pr.repository.stargazerCount);
-      org.pullRequests.push({ ...pr, status: type });
+    const key = owner.toLowerCase();
+    let org = groups.get(key);
+    if (!org) {
+      org = {
+        name: owner,
+        counts: { merged: 0, open: 0, closed: 0 },
+        total: 0,
+        diff: { additions: 0, deletions: 0 },
+        stars: 0,
+        pullRequests: [],
+      };
+      groups.set(key, org);
     }
+
+    org.counts.merged += 1;
+    org.total += 1;
+    org.diff.additions += pr.additions ?? 0;
+    org.diff.deletions += pr.deletions ?? 0;
+    org.stars = Math.max(org.stars, pr.repository.stargazerCount);
+    org.pullRequests.push({ ...pr, status: "merged" });
   }
 
   return [...groups.values()]
-    .filter((org) => org.stars >= MIN_ORGANIZATION_STARS)
+    .filter((org) => org.stars >= MIN_ORGANIZATION_STARS && org.counts.merged > 0)
     .map((org) => ({
       ...org,
       pullRequests: [...org.pullRequests].sort((a, b) => activity(b) - activity(a)),
@@ -85,7 +80,6 @@ export function groupContributions(
     .sort(
       (a, b) =>
         b.counts.merged - a.counts.merged ||
-        b.total - a.total ||
         a.name.localeCompare(b.name),
     );
 }
