@@ -101,7 +101,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Rishabh Tripathi Portfolio — Full-Stack Software Engineer & Open Source Developer",
+        alt: "Rishabh Tripathi — Full-stack engineer and open-source contributor",
       },
     ],
   },
