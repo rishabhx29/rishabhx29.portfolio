@@ -53,3 +53,8 @@ AGENTS.md
 
 # local verification screenshots
 /tb-*.png
+
+# local agent and browser verification artifacts
+.playwright-mcp/
+.scratch/
+.workbuddy-ai/
