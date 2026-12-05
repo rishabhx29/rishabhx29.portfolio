@@ -21,7 +21,6 @@ const FRIENDS = [
 const DOCK_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Writing", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -67,7 +66,7 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="page-column flex flex-col gap-5 px-4 pb-24 pt-2 text-[13px] text-zinc-500 dark:text-zinc-500 md:pb-6">
+      <footer className="page-column flex flex-col gap-5 px-4 pb-24 pt-8 text-[13px] text-zinc-500 dark:text-zinc-500 md:pb-6 md:pt-10">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="flex items-center gap-3">
             <span
@@ -129,7 +128,6 @@ export function SiteFooter() {
 
           <nav aria-label="Footer links" className="flex items-center gap-2.5">
             <Link href="/projects" className={HOVER_LINK}>Projects</Link>
-            <Link href="/blogs" className={HOVER_LINK}>Writing</Link>
             <Link href="/resume" className={HOVER_LINK}>Resume</Link>
           </nav>
 
