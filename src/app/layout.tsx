@@ -9,6 +9,7 @@ import { MobileTopBar } from "@/components/MobileTopBar";
 import { VisitTracker } from "@/lib/playground/visit-tracker";
 import { ProductionAnalytics } from "@/components/ProductionAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ParticleFooter } from "@/components/ParticleFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, organizationNode, personNode, websiteNode } from "@/lib/seo/schema";
 import {
@@ -156,6 +157,7 @@ export default function RootLayout({
           <MobileTabBar />
           <VisitTracker />
           <PageTransition>{children}</PageTransition>
+          <ParticleFooter />
           <SiteFooter />
         </ThemeProvider>
         {/* Vercel telemetry only on the production domains, never localhost. */}
