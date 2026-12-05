@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
-const darkBannerImage = "/new_banner_dark.png";
+const darkBannerImage = "/Moonlit Canyon Wanderer and Waterfall.png";
 
 interface SocialProfile {
   name: string;
@@ -26,7 +26,7 @@ const socialProfiles: Record<string, SocialProfile> = {
     name: "Rishabh Tripathi",
     handle: "rishabhx29",
     avatar: "https://github.com/rishabhx29.png",
-    bio: "Full-stack dev • Open-source Project Admin • Building Traceon, VeloKey, Adaptive & AlgoForge",
+    bio: "Full-stack dev • Open-source Project Admin • Building Traceon, VeloKey, Tessera & Mitra",
     location: "India",
     stats: [
       { value: "50+", label: "Repositories" },

@@ -26,13 +26,19 @@ import {
   SiClaude,
   SiGooglegemini,
   SiMeta,
+  SiRust,
+  SiTauri,
+  SiElectron,
+  SiSqlite,
+  SiOllama,
 } from "react-icons/si";
 
 export type TechIcon = ComponentType<{ className?: string }>;
 export type TechKey =
   | "next" | "ts" | "react" | "three" | "prisma" | "cloud" | "langchain" | "langgraph" | "rag"
   | "node" | "motion" | "tailwind" | "bun" | "eslint" | "radixui" | "charts" | "github" | "fastapi"
-  | "redis" | "celery" | "tldraw" | "css3" | "python" | "anthropic" | "claude" | "gemini" | "llama";
+  | "redis" | "celery" | "tldraw" | "css3" | "python" | "anthropic" | "claude" | "gemini" | "llama"
+  | "rust" | "tauri" | "electron" | "sqlite" | "ollama";
 
 export type TechItem = TechKey | { label: string; tooltip?: string; };
 
@@ -43,6 +49,7 @@ export interface Project {
   title: string;
   imageTitle: string;
   src: string;
+  srcDark?: string;
   video: string;
   description: string;
   detailedDescription?: string;
@@ -61,7 +68,8 @@ export const iconMap: Record<TechKey, TechIcon> = {
   motion: SiFramer, tailwind: SiTailwindcss, bun: SiBun, eslint: SiEslint, radixui: SiRadixui,
   charts: SiChartdotjs, github: SiGithub, fastapi: SiFastapi, redis: SiRedis, celery: SiCelery,
   tldraw: SiTldraw, css3: SiCss, python: SiPython, anthropic: SiAnthropic, claude: SiClaude,
-  gemini: SiGooglegemini, llama: SiMeta,
+  gemini: SiGooglegemini, llama: SiMeta, rust: SiRust, tauri: SiTauri, electron: SiElectron,
+  sqlite: SiSqlite, ollama: SiOllama,
 };
 
 export const techNames: Record<TechKey, string> = {
@@ -70,10 +78,42 @@ export const techNames: Record<TechKey, string> = {
   node: "Node.js", motion: "Framer Motion", tailwind: "Tailwind CSS", bun: "Bun", eslint: "ESLint",
   radixui: "Radix UI", charts: "Charts", github: "GitHub API", fastapi: "FastAPI", redis: "Redis",
   celery: "Celery", tldraw: "tldraw", css3: "CSS3", python: "Python", anthropic: "Anthropic",
-  claude: "Claude", gemini: "Gemini", llama: "LLaMA",
+  claude: "Claude", gemini: "Gemini", llama: "LLaMA", rust: "Rust", tauri: "Tauri",
+  electron: "Electron", sqlite: "SQLite", ollama: "Ollama",
 };
 
 export const projectsData: Project[] = [
+  {
+    slug: "tessera",
+    title: "Tessera",
+    imageTitle: "Offline File Search",
+    src: "/project-image/Tessera-home.png",
+    video: "",
+    description: "One offline search bar for the words inside screenshots and documents, and for what pictures show.",
+    detailedDescription: "Local-first Windows search that indexes the words inside screenshots and PDFs, the text in every document, and a description of what each image shows. OCR, vision and text embeddings all run on your machine. No account, no cloud, no telemetry.",
+    tech: ["tauri", "rust", "react", "ts", "sqlite", { label: "ONNX" }],
+    github: "https://github.com/rishabhx29/tessera",
+    live: "",
+    backgroundImage: "/project-bg/tessera.webp",
+    hasPin: false,
+    status: "live",
+  },
+  {
+    slug: "velokey",
+    title: "VeloKey",
+    imageTitle: "Typing Test Platform",
+    src: "/project-image/Velokey-light.png",
+    srcDark: "/project-image/Velokey-dark.png",
+    video: "",
+    description: "Minimalist, distraction-free typing performance platform with live telemetry, custom sounds, and speed analytics.",
+    detailedDescription: "Minimalist, distraction-free typing performance platform featuring timed and word-count drills, real-time WPM telemetry and consistency charts, interactive virtual keyboard mirroring, and Web Audio per-key acoustic feedback.",
+    tech: ["next", "ts", "react", "tailwind", "cloud", "charts"],
+    github: "https://github.com/rishabhx29/velokey",
+    live: "https://velokey.vercel.app/",
+    backgroundImage: "/project-bg/velokey.webp",
+    hasPin: false,
+    status: "live",
+  },
   {
     slug: "traceon",
     title: "Traceon",
@@ -85,52 +125,22 @@ export const projectsData: Project[] = [
     tech: ["next", "ts", "react", "tailwind", "llama"],
     github: "https://github.com/rishabhx29/Traceon",
     live: "https://traceon.vercel.app/",
-    backgroundImage: "/image copy 3.png",
+    backgroundImage: "/project-bg/traceon.webp",
     hasPin: true,
     status: "live",
   },
   {
-    slug: "velokey",
-    title: "VeloKey",
-    imageTitle: "Typing Test Platform",
-    src: "/project-image/Velokey.png",
+    slug: "mitra",
+    title: "Mitra",
+    imageTitle: "Offline Voice Assistant",
+    src: "/project-image/Mitra-home.png",
     video: "",
-    description: "Minimalist, distraction-free typing performance platform with live telemetry, custom sounds, and speed analytics.",
-    detailedDescription: "Minimalist, distraction-free typing performance platform featuring timed and word-count drills, real-time WPM telemetry and consistency charts, interactive virtual keyboard mirroring, and Web Audio per-key acoustic feedback.",
-    tech: ["next", "ts", "react", "tailwind", "cloud", "charts"],
-    github: "https://github.com/rishabhx29/velokey",
-    live: "https://velokey.vercel.app/",
-    backgroundImage: "/image copy 5.png",
-    hasPin: false,
-    status: "live",
-  },
-  {
-    slug: "adaptive",
-    title: "Adaptive",
-    imageTitle: "Portfolio Builder",
-    src: "/project-image/Adaptiv.png",
-    video: "",
-    description: "Contextual AI portfolio and dynamic resume system tailored for specific roles and companies.",
-    detailedDescription: "AI-powered portfolio and dynamic resume system that leverages Google Gemini to contextualize skill narratives and pitch arguments for target roles, paired with an ATS-friendly two-column PDF generator.",
-    tech: ["next", "ts", "react", "tailwind", "gemini", "motion"],
-    github: "https://github.com/rishabhx29/Adaptiv",
-    live: "https://adaptiv-nine.vercel.app/",
-    backgroundImage: "/image copy.png",
-    hasPin: false,
-    status: "building",
-  },
-  {
-    slug: "algoforge",
-    title: "AlgoForge",
-    imageTitle: "DSA Platform",
-    src: "/project-image/AlgoForge.png",
-    video: "",
-    description: "Gamified learning platform with structured roadmaps and leaderboards to master Data Structures and Algorithms.",
-    detailedDescription: "Gamified algorithmic learning platform designed to build coding intuition through curated DSA roadmaps, daily practice streaks, XP milestones, activity intensity heatmaps, and real-time global leaderboards.",
-    tech: ["next", "react", "ts", "tailwind", "node"],
-    github: "https://github.com/rishabhx29/AlgoForge",
-    live: "https://algo-forge-2-0.vercel.app/",
-    backgroundImage: "/image copy.png",
+    description: "Jarvis-style desktop assistant that listens, understands and acts, fully offline.",
+    detailedDescription: "Offline Windows assistant. Press Ctrl+Shift+Space and speak in English, Hindi or Hinglish. Mitra opens apps, writes notes, sets reminders and drives coding tools, and every action needs your permission. Speech runs on Vosk and answers come from a local Ollama model, so no API keys are needed.",
+    tech: ["electron", "react", "ts", "three", { label: "Vosk" }, "ollama"],
+    github: "https://github.com/rishabhx29/mitra",
+    live: "",
+    backgroundImage: "/project-bg/mitra.webp",
     hasPin: true,
     status: "live",
   },

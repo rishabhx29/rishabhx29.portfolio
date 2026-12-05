@@ -22,7 +22,6 @@ export const ProjectCard = ({
 }>) => {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
   const [shouldLoadHoverImage, setShouldLoadHoverImage] = useState(false);
-  // Consistent thumbnail across both dark and light modes
   const imageSrc = project.src;
 
   const isNotStarted = project.status === "not-started" || project.title === "Inquiro";
@@ -110,8 +109,20 @@ export const ProjectCard = ({
               priority={isPriority}
               sizes="(min-width: 768px) 17vw, calc(100vw - 2rem)"
               quality={70}
-              className="size-full object-cover"
+              className={`size-full object-cover object-left ${project.srcDark ? "dark:hidden" : ""}`}
             />
+            {project.srcDark && (
+              <Image
+                src={project.srcDark}
+                alt={`${project.title} — ${project.imageTitle} by Rishabh Tripathi`}
+                width={600}
+                height={400}
+                priority={isPriority}
+                sizes="(min-width: 768px) 17vw, calc(100vw - 2rem)"
+                quality={70}
+                className="hidden size-full object-cover object-left dark:block"
+              />
+            )}
           </div>
         </motion.div>
       </motion.div>
