@@ -8,7 +8,6 @@ import { useCallback, useEffect, useState } from "react";
 const EMAIL = "rishabh.j.tripathi2903@gmail.com";
 
 const FRIENDS = [
-  { login: "poteto", label: "poteto" },
   { login: "Rakshi2609", label: "rakshi" },
   { login: "tanushbhootra576", label: "tanush" },
   { login: "0day-Ashish", label: "ashish" },
