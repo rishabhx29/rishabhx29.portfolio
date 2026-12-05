@@ -3,18 +3,38 @@ import { CurrentTime } from "@/components/CurrentTime";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { ExperienceList } from "@/components/ExperienceList";
 import { OpenSourceOrgs } from "@/components/OpenSourceOrgs";
-import { LastPlayed } from "@/components/LastPlayed";
 import { ProfileViews } from "@/components/ProfileViews";
 import Link from "next/link";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
 import SocialHoverCard from "@/components/pixel-perfect/social-hover-card";
-import { DeferredBannerParticles, DeferredGithubGraph, DeferredRishabhParticles } from "@/components/deferred-visuals";
+import { DeferredGithubGraph, DeferredRishabhParticles } from "@/components/deferred-visuals";
+import { LivingBanner } from "@/components/LivingBanner";
+import { RoleRotator } from "@/components/RoleRotator";
 import { FileText, Boxes } from "lucide-react";
-import Image from "next/image";
 import { StackSection } from "@/components/StackSection";
 import { Certifications } from "@/components/Certifications";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { graph, profilePageNode } from "@/lib/seo/schema";
 
+function IntroCopy() {
+  return (
+    <>
+      I design and build fast, dependable products. I&apos;ve shipped{" "}
+      <span className="font-medium text-zinc-800 dark:text-zinc-100">
+        Traceon, VeloKey and Tessera
+      </span>
+      , and I&apos;m now building{" "}
+      <span className="font-medium text-zinc-800 dark:text-zinc-100">Todoke</span>
+      . Along the way I&apos;ve contributed to open source across{" "}
+      <span className="font-medium text-zinc-800 dark:text-zinc-100">
+        Mantine, T3Code and Celery
+      </span>
+      , served as a Project Admin at SSoC, and contributed through GSSoC. I care
+      about clean, readable code that people enjoy using.
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -22,16 +42,16 @@ export default function Home() {
       className="min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300"
       style={
         {
-          // The hero image is taller on purpose on this page. object-cover only
-          // ever crops to fit, so the more the banner band is allowed to grow
-          // vertically, the more of the source image survives the crop - right
-          // now a wide strip of sky is what shows. This widening is scoped to
-          // the homepage so every other page keeps the shared --banner-h.
-          "--banner-h": "26vh",
+          // The artwork is a 4:1 strip and the desktop column is ~800px wide, so
+          // the band needs ~200px to show the whole scene without object-cover
+          // cropping the skyline. A fixed height keeps that true at every
+          // viewport height; other pages keep the shared 22vh.
+          "--banner-h": "210px",
           "--content-offset": "calc(var(--banner-h) + var(--profile-h))",
         } as React.CSSProperties
       }
     >
+      <JsonLd data={graph([profilePageNode()])} />
 
       {/*
         Desktop hero.
@@ -50,7 +70,7 @@ export default function Home() {
         className="absolute left-0 right-0 top-0 z-40 hidden md:block page-band"
         style={{ height: "calc(var(--banner-h) + var(--profile-h))" }}
       >
-        <div className="flex h-full flex-col gap-13 rounded-3xl border border-dashed border-black/20 bg-[var(--surface-bg)] p-3 dark:border-white/[0.14]">
+        <div className="flex h-full flex-col gap-10 rounded-3xl border border-dashed border-black/20 bg-[var(--surface-bg)] p-3 dark:border-white/[0.14]">
           {/*
             Positioning wrapper for the banner and the avatar. It deliberately
             does NOT clip. The avatar used to be a child of the overflow-hidden
@@ -59,71 +79,58 @@ export default function Home() {
             clipped away rather than drawn.
           */}
           <div className="relative min-h-0 flex-1">
-            <div className="h-full overflow-hidden rounded-2xl bg-[#fbfaf9] dark:bg-[var(--surface-bg)]">
-              <Image
-                src="/new_banner_light (1).png"
-                alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Banner"
-                fill
-                priority
-                sizes="(min-width: 768px) 40vw, 100vw"
-                quality={75}
-                className="object-cover object-center dark:hidden"
-              />
-              <Image
-                src="/new_banner_dark.png"
-                alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Banner Dark"
-                fill
-                priority
-                sizes="(min-width: 768px) 40vw, 100vw"
-                quality={75}
-                className="hidden object-cover object-center dark:block"
-              />
-              <DeferredBannerParticles />
+            <LivingBanner />
 
-              {/* Time readout, still on the banner's bottom-right. */}
-              <div className="absolute bottom-2 right-3 z-20">
-                <CurrentTime />
-              </div>
+            {/* Time readout, still on the banner's bottom-right. */}
+            <div className="absolute bottom-2 right-3 z-20">
+              <CurrentTime />
             </div>
 
             {/*
               Avatar, sitting half in the banner and half below it.
 
-              Two numbers have to agree here. The avatar is 80px on desktop, so
-              hanging 40px past the edge is the halfway split; and the card's
-              `gap-13` (52px) has to exceed that 40px, or the avatar lands on the
-              name below. The ring matches the card it overhangs onto so the
-              circle reads as a cutout rather than a sticker.
+              The avatar hangs 32px past the banner edge and the card's
+              `gap-10` (40px) keeps it clear of the name below. The ring matches
+              the card it overhangs onto so the circle reads as a cutout rather
+              than a sticker.
             */}
-            <div className="absolute bottom-[-40px] left-3 z-20 h-16 w-16 sm:h-20 sm:w-20">
+            <div className="absolute bottom-[-32px] left-3 z-20 h-16 w-16 sm:h-20 sm:w-20">
+              {/*
+                No `priority` here. This hero is `hidden md:block`, so on phones
+                it is display:none yet still emitted a high-priority preload
+                that competed with the banner for bandwidth. The banner owns LCP
+                on both viewports; the avatar is 64-80px and can load normally.
+                `sizes` matches the rendered box instead of over-asking for 120px.
+              */}
               <ProfileAvatar
                 alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Avatar"
-                priority
-                sizes="(min-width: 640px) 120px, 96px"
+                sizes="(min-width: 640px) 80px, 64px"
               />
             </div>
           </div>
 
 
-          {/* Identity row — name and role on the left, the sound and theme
-              controls on the right, exactly where they sat before. */}
+          {/* Identity row — name and role on the left, the view count and theme
+              controls on the right. */}
           <div className="flex shrink-0 items-start justify-between gap-3 px-1">
             <div className="flex min-w-0 flex-col pt-1">
-              <h1 className="text-[16px] font-bold leading-none tracking-tight text-zinc-800 whitespace-nowrap dark:text-zinc-100 [font-family:var(--font-doto),monospace] [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
+              <h1 className="font-serif text-[24px] leading-none tracking-tight text-zinc-900 whitespace-nowrap dark:text-zinc-100 sm:text-[30px]">
                 Rishabh Tripathi
                 <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29)</span>
               </h1>
-              <p className="mt-1 text-[12px] text-zinc-500 sm:text-[14px] dark:text-zinc-400">
-                Full-Stack Software Engineer
-              </p>
+              <div className="mt-1.5 flex flex-col">
+                <RoleRotator />
+                <p className="mt-0.5 text-[10px] text-zinc-400 sm:text-[11px] dark:text-zinc-500">
+                  20, Pune, India
+                </p>
+              </div>
             </div>
 
-            {/* Controls stack vertically, theme toggle on top, song chip below.
-                Putting them side by side forced the wide chip against the
-                fixed-width name, and the two overlapped. */}
+            {/* Controls stack vertically, theme toggle on top, view-count chip
+                below. Stacking keeps them clear of the fixed-width name. */}
             <div className="flex shrink-0 flex-col items-end gap-2 -mt-7">
               <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
-              <LastPlayed />
+              <ProfileViews variant="chip" />
             </div>
           </div>
         </div>
@@ -133,41 +140,41 @@ export default function Home() {
       {/* Mobile-only hero (mirrors the reference mobile header) */}
       <div className="md:hidden px-4 pt-16 pb-2">
         <div className="rounded-3xl border border-dashed border-black/20 dark:border-white/[0.14] p-3">
-          <div className="relative overflow-hidden rounded-2xl">
-            {/*
-              This banner is the mobile LCP element. It was shipping with
-              next/image's default `loading="lazy"`, which Lighthouse charged
-              ~1.9s of load delay, and with no `sizes` it was fetched at
-              w=1920 to paint a 354px-wide slot.
-
-              `priority` makes it eager with high fetch priority; `sizes`
-              accounts for the page gutter and the card padding so the browser
-              picks a candidate near the size it actually renders. Both variants
-              are marked because the dark one is the LCP whenever the theme is
-              dark, and which one paints is not knowable during SSR.
-            */}
-            <Image src="/new_banner_light (1).png" alt="Banner" width={1200} height={630} quality={75} priority sizes="calc(100vw - 56px)" className="block w-full dark:hidden" />
-            <Image src="/new_banner_dark.png" alt="Banner (dark)" width={1200} height={630} quality={75} priority sizes="calc(100vw - 56px)" className="hidden w-full dark:block" />
-            <DeferredBannerParticles />
+          <div className="relative aspect-[4/1] overflow-hidden rounded-2xl">
+            <LivingBanner />
           </div>
           <div className="flex items-start justify-between">
             <div className="-mt-8 ml-3 relative z-10 w-16 h-16">
-              <ProfileAvatar alt="Rishabh Tripathi" priority sizes="96px" />
+              <ProfileAvatar alt="Rishabh Tripathi" priority sizes="64px" />
             </div>
             <div className="pt-2 pr-1 shrink-0 max-w-[70%]">
-              <LastPlayed />
+              <ProfileViews variant="chip" />
             </div>
           </div>
         </div>
 
-        <h1 style={{ fontFamily: "var(--font-doto), monospace" }} className="mt-4 text-[22px] font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Rishabh Tripathi</h1>
-        <p className="mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">Full-Stack Developer &amp; Open-Source Contributor</p>
-        <p className="mt-3 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300">I design and build fast, dependable products — shipped Traceon and VeloKey, currently shipping Tessera, and led open-source at SSoC and GSSoC along the way. I write clean, readable code that people enjoy using.</p>
+        {/*
+          Only one <h1> per document. The desktop hero above owns it; this
+          mobile twin keeps the identical styling as a paragraph so the two
+          responsive heroes do not ship a duplicate H1.
+        */}
+        <p className="mt-4 font-serif text-[24px] leading-none tracking-tight text-zinc-900 dark:text-zinc-100">
+          Rishabh Tripathi
+        </p>
+        <div className="mt-1.5 flex flex-col">
+          <RoleRotator />
+          <p className="mt-0.5 text-[10px] text-zinc-400 dark:text-zinc-500">20, Pune, India</p>
+        </div>
+        <p className="mt-3 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <IntroCopy />
+        </p>
       </div>
 
       <main id="main-content" className="ml-0 mr-0 page-column pt-4 md:pt-[var(--content-offset)] pb-0 px-4 flex flex-col z-10 relative min-h-screen">
         <div className="hidden md:block mt-4">
-          <p className="text-[14px] sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">I design and build fast, dependable products — shipped Traceon and VeloKey, currently shipping Tessera, and led open-source at SSoC and GSSoC along the way. I write clean, readable code that people enjoy using.</p>
+          <p className="text-[14px] sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">
+            <IntroCopy />
+          </p>
         </div>
 
         {/* Buttons */}
@@ -201,6 +208,7 @@ export default function Home() {
               </div>
             </SoftPillButton>
           </Link>
+
         </div>
 
         {/* Socials */}
@@ -245,8 +253,6 @@ export default function Home() {
             </Link>
           </div>
         </div>
-
-        <ProfileViews />
 
         {/* Experiences */}
         <div id="experience" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
@@ -328,19 +334,19 @@ export default function Home() {
           <Certifications />
         </div>
 
-        {/* Minimal Quote Section */}
-        <div className="mt-12 flex flex-col items-center justify-center relative py-12">
-          <div className="max-w-[540px] w-full flex flex-col items-center">
-            <blockquote className="text-[15px] sm:text-[16px] font-medium text-center leading-relaxed text-zinc-600 dark:text-zinc-300 mb-6 italic">
-              &quot;It is simpler to plan for everything to go wrong,<br className="hidden md:block" /> and be pleasantly surprised when it works.&quot;
-            </blockquote>
-
-            <div className="flex items-center gap-3 text-[12px] sm:text-[10px] font-medium tracking-[0.2em] text-zinc-600 dark:text-zinc-400 uppercase">
-              <div className="w-4 h-[1px] bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
-              KISUKE URAHARA — BLEACH
-              <div className="w-4 h-[1px] bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
-            </div>
-          </div>
+        {/* Quote Section — oversized serif quote with a decorative quote mark.
+            The dashed rule anchors it like the reference block without turning
+            it into a card. */}
+        <div className="relative -mx-4 mt-12 flex w-[calc(100%+32px)] flex-col items-center justify-center border-b border-dashed border-black/10 px-4 py-14 dark:border-white/[0.14] sm:py-16">
+          <span
+            aria-hidden="true"
+            className="font-serif text-[46px] leading-none text-zinc-300 dark:text-zinc-700 sm:text-[54px]"
+          >
+            &rdquo;
+          </span>
+          <blockquote className="mt-4 max-w-[640px] text-center font-serif text-[24px] italic leading-[1.35] text-zinc-800 dark:text-zinc-100 sm:text-[30px] md:text-[34px]">
+            “To become a star<br /> you must burn”
+          </blockquote>
         </div>
 
         {/* Rishabh Particle Logo Footer */}

@@ -4,8 +4,41 @@ import { Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type CountState = { ok: true; count: number } | { ok: false; count: null };
+type ProfileViewsProps = { variant?: "inline" | "chip" };
 
-export function ProfileViews() {
+function ViewCount({
+  views,
+  loaded,
+  compact = false,
+}: {
+  views: number | null;
+  loaded: boolean;
+  compact?: boolean;
+}) {
+  const unavailable = loaded && views === null;
+  const display = views === null ? (unavailable ? "—" : "…") : views.toLocaleString("en-US");
+
+  return (
+    <span
+      aria-live="polite"
+      title={unavailable ? "Vercel Web Analytics count is unavailable" : undefined}
+      className={
+        compact
+          ? "font-mono text-[12px] tabular-nums text-zinc-500 dark:text-zinc-500"
+          : "font-mono font-semibold tabular-nums text-zinc-800 dark:text-zinc-200"
+      }
+    >
+      {display}
+      {views === null ? (
+        <span className="sr-only">
+          {unavailable ? "View count unavailable" : "Loading view count"}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+export function ProfileViews({ variant = "inline" }: ProfileViewsProps) {
   const [views, setViews] = useState<number | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -28,18 +61,24 @@ export function ProfileViews() {
     };
   }, []);
 
+  // Minimal hero treatment: just the eye and the number, no chip chrome.
+  if (variant === "chip") {
+    return (
+      <section
+        aria-label="Profile views"
+        className="flex max-w-full items-center gap-2 text-zinc-500 dark:text-zinc-500"
+      >
+        <Eye className="size-4 shrink-0" aria-hidden="true" />
+        <ViewCount views={views} loaded={loaded} compact />
+      </section>
+    );
+  }
+
   return (
     <section aria-label="Profile views" className="mt-6 flex items-center gap-2 text-[12px] text-zinc-600 dark:text-zinc-400">
       <Eye className="size-4" aria-hidden="true" />
       <span>Profile views</span>
-      <span
-        aria-live="polite"
-        title={loaded && views === null ? "Vercel Web Analytics count is unavailable" : undefined}
-        className="font-mono font-semibold tabular-nums text-zinc-800 dark:text-zinc-200"
-      >
-        {views === null ? (loaded ? "—" : "…") : views.toLocaleString("en-US")}
-        {views === null ? <span className="sr-only">{loaded ? "View count unavailable" : "Loading view count"}</span> : null}
-      </span>
+      <ViewCount views={views} loaded={loaded} />
     </section>
   );
 }
