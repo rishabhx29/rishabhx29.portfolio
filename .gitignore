@@ -58,3 +58,38 @@ AGENTS.md
 .playwright-mcp/
 .scratch/
 .workbuddy-ai/
+
+# Audit reports and tooling kept locally, not shipped in the repo
+/docs/
+/.coderabbit.yaml
+/CONTEXT.md
+/biome.json
+/skills-lock.json
+/gitroll-*.json
+/gitroll-*.md
+/gitroll-*.txt
+/scripts/gitroll-capture/
+/scripts/fetch-gitroll-issues.js
+/scripts/scrape-gitroll.js
+/scripts/take_screenshot.js
+
+# Dead components kept locally for reference
+/src/components/ParticleFooter.tsx
+/src/components/RishabhParticles.tsx
+/src/components/BannerParticles.tsx
+/src/components/ui/interactive-particles.tsx
+
+# Superseded banner experiments and unused local assets
+/public/banner-city-*
+/public/banner-moonlit-waterfall-*.png
+/public/banner-wide/city-wide-loop.gif
+/public/go.html
+/public/image copy*.png
+/public/Moonlit Waterfall Overlook.png
+/public/new_banner_*
+/public/Sunlit Canyon Wanderer and Waterfall.png
+/public/project-image/Mitra-banner.png
+/public/project-image/Mitra.png
+/public/project-image/Tessera-banner.png
+/public/project-image/Tessera.png
+/public/Rishabh.png

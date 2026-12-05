@@ -13,11 +13,12 @@ const EXT = /\.(png|jpe?g|svg|gif|webp|avif|ico|pdf|mp3|wav|ogg|m4a|json|xml|txt
 // References that are intentionally not `public/` files.
 const NOT_PUBLIC = [
   // Next.js file-based metadata conventions live in src/app/, not public/.
-  /^\/(favicon\.ico|icon\.png|apple-icon\.png|icon\.svg|apple-icon\.jpg|opengraph-image\.png|twitter-image\.png|sitemap\.xml|robots\.txt|manifest\.webmanifest)$/i,
+  /^\/(favicon\.ico|icon\.png|apple-icon\.png|icon\.svg|apple-icon\.jpg|opengraph-image\.png|twitter-image\.png|sitemap\.xml|robots\.txt|manifest\.webmanifest|llms\.txt|llms-full\.txt)$/i,
   // Deliberate negative fixtures for the audio test suite.
   /^\/sounds\/(missing|does-not-exist)\./i,
-  // Authored screenshots that still need to be committed by the site owner.
-  // Listed so the audit stays actionable rather than permanently red.
+  // Authored blog screenshots that the site owner adds locally. BlogImage
+  // already renders a labelled placeholder when they are absent.
+  /^\/blog-images\//i,
 ];
 
 function isPublicAsset(ref) {
