@@ -7,7 +7,7 @@ import { ProfileViews } from "@/components/ProfileViews";
 import Link from "next/link";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
 import SocialHoverCard from "@/components/pixel-perfect/social-hover-card";
-import { DeferredGithubGraph, DeferredRishabhParticles } from "@/components/deferred-visuals";
+import { DeferredGithubGraph } from "@/components/deferred-visuals";
 import { LivingBanner } from "@/components/LivingBanner";
 import { RoleRotator } from "@/components/RoleRotator";
 import { FileText, Boxes } from "lucide-react";
@@ -347,12 +347,6 @@ export default function Home() {
           <blockquote className="mt-4 max-w-[640px] text-center font-serif text-[24px] italic leading-[1.35] text-zinc-800 dark:text-zinc-100 sm:text-[30px] md:text-[34px]">
             “To become a star<br /> you must burn”
           </blockquote>
-        </div>
-
-        {/* Rishabh Particle Logo Footer */}
-        <div className="flex-grow w-[calc(100%+32px)] -mx-4 h-[380px] relative mt-4">
-
-          <DeferredRishabhParticles />
         </div>
 
       </main>
