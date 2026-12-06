@@ -1,14 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 /**
- * Consistent fixed mobile top bar on every page: site wordmark (distinct
- * display font) on the left, theme toggle on the right. These are the only
- * places THEME TOGGLE renders on phones (the song chip lives in the hero).
+ * Fixed mobile top bar on inner pages: site wordmark on the left, theme
+ * toggle on the right. The home page hides it because its full-width banner
+ * carries the status bar and theme toggle instead.
  */
 export function MobileTopBar() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <header
       style={{ zIndex: 40, position: "fixed", top: 0, left: 0, right: 0 }}

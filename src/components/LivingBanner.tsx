@@ -2,21 +2,22 @@ import Image from "next/image";
 import { BannerLoop } from "@/components/BannerLoop";
 
 /**
- * One shared pixel-art banner for both themes.
+ * Full-bleed pixel banner for the home hero.
  *
  * The static WebP is the LCP; the forward loop sits on top and is hidden for
- * reduced-motion users. Both are served at their native 800x200 size so the
- * pixels stay crisp without browser resampling.
- *
- * `fetchPriority="high"` is set explicitly: the image is `unoptimized`, so
- * next/image does not add the hint itself, and without it the browser
- * deprioritises the one image that decides LCP.
+ * reduced-motion users. The same artwork is treated differently per theme:
+ * light keeps it bright and airy, dark dims and cools it into a night scene.
+ * A gradient fades the bottom edge into the page canvas, so no card or border
+ * is needed around the artwork.
  */
+const IMAGE_TREATMENT =
+  "brightness-[1.12] saturate-[1.05] contrast-[0.95] dark:brightness-[0.42] dark:saturate-[0.72] dark:hue-rotate-[18deg] dark:contrast-[1.05]";
+
 export function LivingBanner() {
   const alt = "Pixel-art city skyline at dusk, rain falling over rooftops";
 
   return (
-    <div className="absolute inset-0 h-full w-full overflow-hidden rounded-2xl bg-[#fbfaf9] dark:bg-[var(--surface-bg)]">
+    <div className="absolute inset-0 h-full w-full overflow-hidden bg-[var(--page-bg)]">
       <Image
         src="/banner-wide/city-wide-still.webp"
         alt={alt}
@@ -24,10 +25,17 @@ export function LivingBanner() {
         priority
         fetchPriority="high"
         unoptimized
-        sizes="800px"
-        className="transform-none transition-none object-cover object-center"
+        sizes="100vw"
+        className={`transform-none transition-none object-cover object-center ${IMAGE_TREATMENT}`}
       />
-      <BannerLoop src="/banner-wide/city-wide-loop.webp" />
+      <BannerLoop
+        src="/banner-wide/city-wide-loop.webp"
+        className={IMAGE_TREATMENT}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--page-bg)]"
+      />
     </div>
   );
 }

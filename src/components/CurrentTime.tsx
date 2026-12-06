@@ -11,7 +11,9 @@ function TwoDots() {
   );
 }
 
-export function CurrentTime() {
+export function CurrentTime({
+  variant = "display",
+}: Readonly<{ variant?: "display" | "compact" }>) {
   const [time, setTime] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -24,6 +26,9 @@ export function CurrentTime() {
   }, []);
 
   if (!time) {
+    if (variant === "compact") {
+      return <span className="text-[11px] tabular-nums text-current opacity-0">--:--</span>;
+    }
     return (
       <div className="flex items-center opacity-0">
         <div 
@@ -39,6 +44,18 @@ export function CurrentTime() {
   const hours = time.getHours().toString().padStart(2, "0");
   const minutes = time.getMinutes().toString().padStart(2, "0");
   const seconds = time.getSeconds().toString().padStart(2, "0");
+
+  if (variant === "compact") {
+    return (
+      <time
+        dateTime={`${hours}:${minutes}`}
+        aria-label={`Current time: ${hours}:${minutes}`}
+        className="text-[11px] font-medium tabular-nums tracking-normal text-current opacity-80"
+      >
+        {hours}:{minutes}
+      </time>
+    );
+  }
 
   return (
     <div

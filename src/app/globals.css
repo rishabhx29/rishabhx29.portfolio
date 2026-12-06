@@ -42,14 +42,25 @@
   }
 }
 
-/* On phones the banner band and the profile/header cell both render (the
- * banner is the hero image, the profile cell carries the route title +
- * controls). Shrink them so content starts high while still being visible,
- * and drop only the desktop blueprint rules + intersection-dot decorations. */
+/* Home hero uses a full-bleed pixel banner instead of the shared blueprint
+ * band. The avatar overlaps its bottom edge by this much on each breakpoint. */
+.home-page {
+  --home-banner-h: 300px;
+  --home-avatar-overlap: 40px;
+}
+
+/* On phones the all other pages keep their compact shared band; only the home
+ * hero swaps to a shorter full-width banner. Drop the desktop blueprint rules
+ * and intersection-dot decorations there. */
 @media (max-width: 767px) {
   :root {
     --banner-h: 18vh;
     --profile-h: 88px;
+  }
+
+  .home-page {
+    --home-banner-h: 190px;
+    --home-avatar-overlap: 32px;
   }
 
   /* Blueprint dashed rules + square intersection dots are desktop-only. */

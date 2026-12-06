@@ -12,7 +12,10 @@ import { useEffect, useState } from "react";
  * so it is now mounted only once the browser is idle, and never for users who
  * asked for reduced motion.
  */
-export function BannerLoop({ src }: Readonly<{ src: string }>) {
+export function BannerLoop({
+  src,
+  className = "",
+}: Readonly<{ src: string; className?: string }>) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -46,7 +49,7 @@ export function BannerLoop({ src }: Readonly<{ src: string }>) {
       alt=""
       aria-hidden="true"
       decoding="async"
-      className="banner-animated pointer-events-none absolute inset-0 size-full object-cover object-center"
+      className={`banner-animated pointer-events-none absolute inset-0 size-full object-cover object-center ${className}`}
     />
   );
 }

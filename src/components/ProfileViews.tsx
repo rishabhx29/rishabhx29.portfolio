@@ -2,9 +2,10 @@
 
 import { Eye } from "lucide-react";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 type CountState = { ok: true; count: number } | { ok: false; count: null };
-type ProfileViewsProps = { variant?: "inline" | "chip" };
+type ProfileViewsProps = { variant?: "inline" | "chip"; className?: string };
 
 function ViewCount({
   views,
@@ -24,7 +25,7 @@ function ViewCount({
       title={unavailable ? "Vercel Web Analytics count is unavailable" : undefined}
       className={
         compact
-          ? "font-mono text-[12px] tabular-nums text-zinc-500 dark:text-zinc-500"
+          ? "font-mono text-[12px] tabular-nums text-current opacity-90"
           : "font-mono font-semibold tabular-nums text-zinc-800 dark:text-zinc-200"
       }
     >
@@ -38,7 +39,7 @@ function ViewCount({
   );
 }
 
-export function ProfileViews({ variant = "inline" }: ProfileViewsProps) {
+export function ProfileViews({ variant = "inline", className }: ProfileViewsProps) {
   const [views, setViews] = useState<number | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -66,7 +67,7 @@ export function ProfileViews({ variant = "inline" }: ProfileViewsProps) {
     return (
       <section
         aria-label="Profile views"
-        className="flex max-w-full items-center gap-2 text-zinc-500 dark:text-zinc-500"
+        className={cn("flex max-w-full items-center gap-2 text-zinc-500 dark:text-zinc-500", className)}
       >
         <Eye className="size-4 shrink-0" aria-hidden="true" />
         <ViewCount views={views} loaded={loaded} compact />

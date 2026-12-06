@@ -37,144 +37,53 @@ function IntroCopy() {
 
 export default function Home() {
   return (
-    <div
-      className="min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300"
-      style={
-        {
-          // The artwork is a 4:1 strip and the desktop column is ~800px wide, so
-          // the band needs ~200px to show the whole scene without object-cover
-          // cropping the skyline. A fixed height keeps that true at every
-          // viewport height; other pages keep the shared 22vh.
-          "--banner-h": "210px",
-          "--content-offset": "calc(var(--banner-h) + var(--profile-h))",
-        } as React.CSSProperties
-      }
-    >
+    <div className="home-page min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <JsonLd data={graph([profilePageNode()])} />
 
-      {/*
-        Desktop hero.
-
-        This was two separate absolutely-positioned bands — a full-bleed banner
-        strip, then a profile row beneath it. It is now one dashed card holding
-        the banner, the avatar overlapping its bottom-left corner, and the
-        identity row underneath: the same construction the mobile hero already
-        uses, at desktop scale.
-
-        The total height is deliberately unchanged (--banner-h + --profile-h),
-        so `--content-offset`, the blueprint rules, and every other page that
-        pads itself by those vars are untouched.
-      */}
-      <div
-        className="absolute left-0 right-0 top-0 z-40 hidden md:block page-band"
-        style={{ height: "calc(var(--banner-h) + var(--profile-h))" }}
-      >
-        <div className="flex h-full flex-col gap-10 rounded-3xl border border-dashed border-black/20 bg-[var(--surface-bg)] p-3 dark:border-white/[0.14]">
-          {/*
-            Positioning wrapper for the banner and the avatar. It deliberately
-            does NOT clip. The avatar used to be a child of the overflow-hidden
-            element that rounds the image corners, which quietly cropped
-            everything below the banner's bottom edge - the overlap was being
-            clipped away rather than drawn.
-          */}
-          <div className="relative min-h-0 flex-1">
-            <LivingBanner />
-
-            {/* Time readout, still on the banner's bottom-right. */}
-            <div className="absolute bottom-2 right-3 z-20">
-              <CurrentTime />
-            </div>
-
-            {/*
-              Avatar, sitting half in the banner and half below it.
-
-              The avatar hangs 32px past the banner edge and the card's
-              `gap-10` (40px) keeps it clear of the name below. The ring matches
-              the card it overhangs onto so the circle reads as a cutout rather
-              than a sticker.
-            */}
-            <div className="absolute bottom-[-32px] left-3 z-20 h-16 w-16 sm:h-20 sm:w-20">
-              {/*
-                No `priority` here. This hero is `hidden md:block`, so on phones
-                it is display:none yet still emitted a high-priority preload
-                that competed with the banner for bandwidth. The banner owns LCP
-                on both viewports; the avatar is 64-80px and can load normally.
-                `sizes` matches the rendered box instead of over-asking for 120px.
-              */}
-              <ProfileAvatar
-                alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Avatar"
-                sizes="(min-width: 640px) 80px, 64px"
-              />
-            </div>
+      {/* Full-bleed pixel banner. The dark/light treatment lives in
+          LivingBanner; this layer only carries the compact status controls. */}
+      <div className="absolute inset-x-0 top-0 z-0 h-[var(--home-banner-h)]">
+        <LivingBanner />
+      </div>
+      <div className="absolute inset-x-0 top-0 z-30 px-3 pt-3 md:px-6 md:pt-4">
+        <div className="mx-auto flex max-w-[800px] items-center justify-between gap-3 rounded-full border border-black/[0.08] bg-white/55 px-3 py-1.5 text-[11px] text-zinc-700 shadow-sm backdrop-blur-md dark:border-white/[0.14] dark:bg-black/35 dark:text-zinc-200">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="truncate">Pune, India</span>
+            <span aria-hidden="true" className="opacity-55">·</span>
+            <CurrentTime variant="compact" />
+            <span aria-hidden="true" className="opacity-55">·</span>
+            <ProfileViews variant="chip" className="text-zinc-700 dark:text-zinc-200" />
           </div>
-
-
-          {/* Identity row — name and role on the left, the view count and theme
-              controls on the right. */}
-          <div className="flex shrink-0 items-start justify-between gap-3 px-1">
-            <div className="flex min-w-0 flex-col pt-1">
-              <h1 className="font-serif text-[24px] leading-none tracking-tight text-zinc-900 whitespace-nowrap dark:text-zinc-100 sm:text-[30px]">
-                Rishabh Tripathi
-                <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29)</span>
-              </h1>
-              <div className="mt-1.5 flex flex-col">
-                <RoleRotator />
-                <p className="mt-0.5 text-[10px] text-zinc-400 sm:text-[11px] dark:text-zinc-500">
-                  20, Pune, India
-                </p>
-              </div>
-            </div>
-
-            {/* Controls stack vertically, theme toggle on top, view-count chip
-                below. Stacking keeps them clear of the fixed-width name. */}
-            <div className="flex shrink-0 flex-col items-end gap-2 -mt-7">
-              <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
-              <ProfileViews variant="chip" />
-            </div>
-          </div>
+          <ThemeToggle className="h-8 w-8 text-zinc-700 hover:text-black dark:text-zinc-200 dark:hover:text-white sm:h-8 sm:w-8" />
         </div>
       </div>
 
-      {/* Flowing Content Section */}
-      {/* Mobile-only hero (mirrors the reference mobile header) */}
-      <div className="md:hidden px-4 pt-16 pb-2">
-        <div className="rounded-3xl border border-dashed border-black/20 dark:border-white/[0.14] p-3">
-          <div className="relative aspect-[4/1] overflow-hidden rounded-2xl">
-            <LivingBanner />
-          </div>
-          <div className="flex items-start justify-between">
-            <div className="-mt-8 ml-3 relative z-10 w-16 h-16">
-              <ProfileAvatar alt="Rishabh Tripathi" priority sizes="64px" />
-            </div>
-            <div className="pt-2 pr-1 shrink-0 max-w-[70%]">
-              <ProfileViews variant="chip" />
-            </div>
-          </div>
+      {/* One shared hero for both breakpoints: the same avatar overlaps the
+          banner edge, and a single H1 owns the route. */}
+      <section className="relative z-10 mx-auto w-full max-w-[800px] px-4 pt-[calc(var(--home-banner-h)_-_var(--home-avatar-overlap))]">
+        <div className="h-16 w-16 md:h-20 md:w-20">
+          <ProfileAvatar
+            alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Avatar"
+            priority
+            sizes="(min-width: 768px) 80px, 64px"
+          />
         </div>
-
-        {/*
-          Only one <h1> per document. The desktop hero above owns it; this
-          mobile twin keeps the identical styling as a paragraph so the two
-          responsive heroes do not ship a duplicate H1.
-        */}
-        <p className="mt-4 font-serif text-[24px] leading-none tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h1 className="mt-3 font-serif text-[24px] leading-none tracking-tight text-zinc-900 dark:text-zinc-100 md:text-[30px]">
           Rishabh Tripathi
-        </p>
+          <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29)</span>
+        </h1>
         <div className="mt-1.5 flex flex-col">
           <RoleRotator />
-          <p className="mt-0.5 text-[10px] text-zinc-400 dark:text-zinc-500">20, Pune, India</p>
-        </div>
-        <p className="mt-3 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-          <IntroCopy />
-        </p>
-      </div>
-
-      <main id="main-content" className="ml-0 mr-0 page-column pt-4 md:pt-[var(--content-offset)] pb-0 px-4 flex flex-col z-10 relative min-h-screen">
-        <div className="hidden md:block mt-4">
-          <p className="text-[14px] sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">
-            <IntroCopy />
+          <p className="mt-0.5 text-[10px] text-zinc-400 dark:text-zinc-500 sm:text-[11px]">
+            20, Pune, India
           </p>
         </div>
+        <p className="mt-4 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
+          <IntroCopy />
+        </p>
+      </section>
+
+      <main id="main-content" className="page-column relative z-10 flex min-h-screen flex-col px-4 pb-0 pt-4">
 
         {/* Buttons */}
         <div className="flex flex-wrap items-center gap-2 mt-4">
