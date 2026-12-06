@@ -21,7 +21,6 @@ export const ProjectCard = ({
   isPriority?: boolean;
 }>) => {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
-  const [shouldLoadHoverImage, setShouldLoadHoverImage] = useState(false);
   const imageSrc = project.src;
 
   const isNotStarted = project.status === "not-started" || project.title === "Inquiro";
@@ -38,9 +37,6 @@ export const ProjectCard = ({
       href={`/projects/${project.slug}`}
       aria-label={`View project details for ${project.title}`}
       className="flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-xl"
-      onMouseEnter={() => setShouldLoadHoverImage(true)}
-      onFocus={() => setShouldLoadHoverImage(true)}
-      onTouchStart={() => setShouldLoadHoverImage(true)}
     >
       {/* Outer Wrapper exactly like screenshot */}
       <motion.div
@@ -57,19 +53,18 @@ export const ProjectCard = ({
           </div>
         </div>
 
-        {/* Ambient Hover Background */}
+        {/* Ambient project background — always visible, with a gentle hover zoom. */}
         <motion.div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: shouldLoadHoverImage
-              && project.backgroundImage
+            backgroundImage: project.backgroundImage
               ? `url('${project.backgroundImage}')`
               : undefined,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
           variants={{
-            rest: { opacity: 0, scale: 1 },
+            rest: { opacity: 1, scale: 1 },
             hover: { opacity: 1, scale: 1.05 },
           }}
           transition={{ duration: 0.3, ease: "easeOut" }}
