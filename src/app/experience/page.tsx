@@ -8,7 +8,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
-import { Certifications } from "@/components/Certifications";
 
 import { experiences } from "@/data/experienceData";
 
@@ -260,14 +259,6 @@ export default function AllExperiencePage() {
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Certifications */}
-        <div id="certifications" className="mt-8">
-          <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Certifications</h2>
-          <div className="mt-4">
-            <Certifications />
           </div>
         </div>
 

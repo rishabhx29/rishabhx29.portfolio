@@ -12,7 +12,6 @@ import { LivingBanner } from "@/components/LivingBanner";
 import { RoleRotator } from "@/components/RoleRotator";
 import { FileText, Boxes } from "lucide-react";
 import { StackSection } from "@/components/StackSection";
-import { Certifications } from "@/components/Certifications";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, profilePageNode } from "@/lib/seo/schema";
@@ -280,13 +279,13 @@ export default function Home() {
         </div>
 
         {/* Projects */}
-        <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24 max-md:hidden">
+        <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24">
           <div className="py-2 relative mt-1">
             <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Projects</h2>
           </div>
 
           {/* Grid Container */}
-          <div className="relative pt-6 pb-12 px-4">
+          <div className="relative pt-6 pb-12 px-0 md:px-4">
             <ProjectsGrid />
           </div>
 
@@ -314,7 +313,7 @@ export default function Home() {
         </div>
 
         {/* Stack */}
-        <div id="skills" className="mt-6 flex flex-col relative z-10 scroll-mt-24 max-md:hidden">
+        <div id="skills" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           <div id="stack" className="-top-24 absolute pointer-events-none" />
           <div className="py-2 relative mt-1">
             <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Stack</h2>
@@ -323,16 +322,6 @@ export default function Home() {
           <StackSection />
         </div>
 
-
-
-
-        {/* Certifications (desktop) */}
-        <div id="certifications" className="flex max-md:hidden flex-col relative z-10 mt-6 scroll-mt-24">
-          <div className="relative mt-1 py-2">
-            <h2 className="text-[18px] font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Certifications</h2>
-          </div>
-          <Certifications />
-        </div>
 
         {/* Quote Section — oversized serif quote with a decorative quote mark.
             The dashed rule anchors it like the reference block without turning

@@ -20,7 +20,7 @@ export function RightNavbar() {
       { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
     );
 
-    const sections = ["experience", "projects", "opensource", "skills", "certifications"];
+    const sections = ["experience", "projects", "opensource", "skills"];
     sections.forEach((id) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
@@ -34,7 +34,6 @@ export function RightNavbar() {
     { name: "Projects", href: "#projects" },
     { name: "Open Source", href: "#opensource" },
     { name: "Stack", href: "#skills" },
-    { name: "Certifications", href: "#certifications" },
   ];
 
   // Only render on the homepage where the #hash sections exist
@@ -56,8 +55,9 @@ export function RightNavbar() {
             <Link
               key={link.name}
               href={link.href}
-              // See MobileTabBar: prefetching every nav destination during
-              // hydration produced a ~1s main-thread task on throttled devices.
+              // Prefetching every nav destination during hydration produced a
+              // ~1s main-thread task on throttled devices. These are in-page
+              // anchors, so their targets are already loaded.
               prefetch={false}
               className={`text-[12px] font-medium tracking-[0.05em] transition-all duration-300 ease-out flex items-center gap-3 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600 ${isActive
                   ? "text-zinc-900 dark:text-zinc-100 font-semibold"

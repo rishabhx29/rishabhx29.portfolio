@@ -40,7 +40,7 @@ export function GET() {
 
   lines.push("## Main pages");
   lines.push("");
-  lines.push(`- [Home](${absoluteUrl("/")}): profile summary, selected projects, stack, certifications.`);
+  lines.push(`- [Home](${absoluteUrl("/")}): profile summary, selected projects, open-source work, and stack.`);
   lines.push(`- [Projects](${absoluteUrl("/projects")}): every shipped project with write-ups.`);
   lines.push(`- [Experience](${absoluteUrl("/experience")}): roles and open-source leadership.`);
   lines.push(

@@ -4,7 +4,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PageTransition } from "@/components/page-transition";
 import { RightNavbar } from "@/components/RightNavbar";
-import { MobileTabBar } from "@/components/MobileTabBar";
 import { MobileTopBar } from "@/components/MobileTopBar";
 import { VisitTracker } from "@/lib/playground/visit-tracker";
 import { ProductionAnalytics } from "@/components/ProductionAnalytics";
@@ -144,7 +143,6 @@ export default function RootLayout({
         >
           <RightNavbar />
           <MobileTopBar />
-          <MobileTabBar />
           <VisitTracker />
           <PageTransition>{children}</PageTransition>
           <SiteFooter />

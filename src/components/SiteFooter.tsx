@@ -65,7 +65,7 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="page-column flex flex-col gap-5 px-4 pb-24 pt-8 text-[13px] text-zinc-500 dark:text-zinc-500 md:pb-6 md:pt-10">
+      <footer className="page-column flex flex-col gap-5 px-4 pb-8 pt-8 text-[13px] text-zinc-500 dark:text-zinc-500 md:pb-6 md:pt-10">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="flex items-center gap-3">
             <span
@@ -158,7 +158,7 @@ export function SiteFooter() {
         <div
           role="dialog"
           aria-label="Quick links"
-          className="fixed bottom-20 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-[#171717]/95 md:bottom-6"
+          className="fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-[#171717]/95"
         >
           {DOCK_LINKS.map((item) => (
             <Link
