@@ -2,7 +2,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-type SoftPillVariant = "secondary" | "primary";
+type SoftPillVariant = "secondary" | "primary" | "accent";
 
 interface SoftPillButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -16,13 +16,18 @@ interface SoftPillButtonProps
 const SoftPillButton = React.forwardRef<HTMLButtonElement, SoftPillButtonProps>(
   ({ className, children, variant = "secondary", as: Comp = "button", ...props }, ref) => {
     const isPrimary = variant === "primary";
+    const isAccent = variant === "accent";
     return (
       <Comp
         ref={ref}
         className={cn(
           "group relative block rounded-[4px] text-center px-5 py-2.5 min-h-11 sm:min-h-0 flex sm:block items-center justify-center text-[13px] font-medium tracking-tight transition-[transform] duration-200 active:scale-[0.99] active:duration-[50ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-[var(--page-bg)]",
           "[backdrop-filter:blur(6px)]",
-          isPrimary ? "text-neutral-50 dark:text-neutral-950" : "text-neutral-900 dark:text-neutral-300",
+          isAccent
+            ? "text-[#201a15] dark:text-[#201a15]"
+            : isPrimary
+              ? "text-neutral-50 dark:text-neutral-950"
+              : "text-neutral-900 dark:text-neutral-300",
           className,
         )}
         {...props}
@@ -31,9 +36,11 @@ const SoftPillButton = React.forwardRef<HTMLButtonElement, SoftPillButtonProps>(
           aria-hidden="true"
           className={cn(
             "absolute inset-0 rounded-[4px] overflow-hidden transition-colors duration-200 group-active:duration-[50ms]",
-            isPrimary
-              ? "bg-[#18181b] group-hover:bg-[#27272a] dark:bg-white dark:group-hover:bg-neutral-100 border border-black/10 dark:border-white/10"
-              : "bg-white/90 dark:bg-[#0c0c0e] group-hover:dark:bg-[#121214] border border-black/5 dark:border-white/5 group-hover:border-black/10 dark:group-hover:border-white/10"
+            isAccent
+              ? "bg-[#d6bea0] group-hover:bg-[#c9ad8d] dark:group-hover:bg-[#e2c9a9] border border-black/10 dark:border-white/10"
+              : isPrimary
+                ? "bg-[#18181b] group-hover:bg-[#27272a] dark:bg-white dark:group-hover:bg-neutral-100 border border-black/10 dark:border-white/10"
+                : "bg-white/90 dark:bg-[#0c0c0e] group-hover:dark:bg-[#121214] border border-black/5 dark:border-white/5 group-hover:border-black/10 dark:group-hover:border-white/10"
           )}
         >
           {!isPrimary && (
