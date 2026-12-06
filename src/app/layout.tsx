@@ -96,14 +96,6 @@ export const metadata: Metadata = {
     siteName: "Rishabh Portfolio",
     type: "website",
     locale: siteLocale,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Rishabh Tripathi — Full-stack engineer and open-source contributor",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -111,7 +103,6 @@ export const metadata: Metadata = {
     creator: siteHandle,
     title: siteTitle,
     description: siteDescription,
-    images: ["/opengraph-image"],
   },
   other: {
     // Tells AI answer engines the canonical summary they may quote.
