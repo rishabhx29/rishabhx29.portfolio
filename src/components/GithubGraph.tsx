@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { fetchContributionCalendar } from "@/lib/github";
 
 interface ContributionDay {
@@ -258,14 +259,20 @@ export function GithubGraph() {
           </div>
         </div>
 
-        {tooltip && (
-          <div
-            className="pointer-events-none fixed z-[100] -translate-x-1/2 -translate-y-[calc(100%+8px)] rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-lg shadow-zinc-950/10 dark:border-white/10 dark:bg-[#171717] dark:text-zinc-200 dark:shadow-black/60 backdrop-blur-md"
-            style={{ left: tooltip.x, top: tooltip.y }}
-          >
-            {tooltip.count} contributions on {tooltip.date}
-          </div>
-        )}
+        {tooltip &&
+          createPortal(
+            <div
+              className="pointer-events-none fixed z-[100] rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-lg shadow-zinc-950/10 dark:border-white/10 dark:bg-[#171717] dark:text-zinc-200 dark:shadow-black/60 backdrop-blur-md"
+              style={{
+                left: tooltip.x,
+                top: tooltip.y,
+                transform: "translate(-50%, calc(-100% - 8px))",
+              }}
+            >
+              {tooltip.count} contributions on {tooltip.date}
+            </div>,
+            document.body
+          )}
       </div>
 
       {/* Bottom full-width dashed line */}
