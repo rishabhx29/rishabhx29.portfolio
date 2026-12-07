@@ -536,7 +536,7 @@ export function PlaygroundCanvas() {
       <div className="playground-grain pointer-events-none absolute inset-0" />
       <header className="playground-header absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 px-3 py-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <Link href="/" className="playground-icon-button grid h-9 w-9 shrink-0 place-items-center" aria-label="Back to portfolio"><ArrowLeft className="h-4 w-4" /></Link>
+          <Link href="/playground" className="playground-icon-button grid h-9 w-9 shrink-0 place-items-center" aria-label="Back to playground"><ArrowLeft className="h-4 w-4" /></Link>
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold tracking-tight sm:text-sm">Architecture field notebook <span className="ml-1 font-mono text-[9px] font-medium tracking-[.16em] text-zinc-400">/ 01</span></p>
             <p className="hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">A spatial index of work, context, and side quests — it saves as you go.</p>
@@ -641,7 +641,7 @@ function PlaygroundMobile({ earned }: { readonly earned: readonly string[] }) {
       <div className="playground-grain pointer-events-none absolute inset-0" />
       <header className="playground-header sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-black/10 bg-zinc-50/90 px-3 py-3 backdrop-blur-md dark:border-white/10 dark:bg-[#09090b]/90">
         <div className="flex min-w-0 items-center gap-2">
-          <Link href="/" className="playground-icon-button grid h-9 w-9 shrink-0 place-items-center" aria-label="Back to portfolio"><ArrowLeft className="h-4 w-4" /></Link>
+          <Link href="/playground" className="playground-icon-button grid h-9 w-9 shrink-0 place-items-center" aria-label="Back to playground"><ArrowLeft className="h-4 w-4" /></Link>
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold tracking-tight">Architecture field notebook</p>
             <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">Curated view — open on desktop to rearrange.</p>

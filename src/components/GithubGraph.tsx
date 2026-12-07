@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ArrowUpRight } from "lucide-react";
 import { fetchContributionCalendar } from "@/lib/github";
 
 interface ContributionDay {
@@ -58,7 +59,7 @@ export function GithubGraph() {
     const fetchContributions = async () => {
       const cacheKey = "github_contributions";
       const cachedData = typeof window !== "undefined" ? localStorage.getItem(cacheKey) : null;
-      
+
       if (cachedData) {
         try {
           const parsed = JSON.parse(cachedData);
@@ -94,21 +95,11 @@ export function GithubGraph() {
 
   const contributionLevels = useMemo<ContributionLevel[]>(
     () => [
-      {
-        cell: "bg-[#eceae6] dark:bg-[#1c1c1c]",
-      },
-      {
-        cell: "bg-[#d5d2cc] dark:bg-[#2f2f2f]",
-      },
-      {
-        cell: "bg-[#b0aca4] dark:bg-[#4d4d4e]",
-      },
-      {
-        cell: "bg-[#7d7a73] dark:bg-[#79797b]",
-      },
-      {
-        cell: "bg-[#46443f] dark:bg-[#b4b4b6]",
-      },
+      { cell: "bg-[#f0e9df] dark:bg-[#1c1a18]" },
+      { cell: "bg-[#e3d1b8] dark:bg-[#3b2f24]" },
+      { cell: "bg-[#d6bea0] dark:bg-[#6b4c2f]" },
+      { cell: "bg-[#b98d5f] dark:bg-[#a8753f]" },
+      { cell: "bg-[#8c5a2f] dark:bg-[#d6bea0]" },
     ],
     []
   );
@@ -147,10 +138,9 @@ export function GithubGraph() {
   const defaultMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const graphWeeks = weeks.length > 0 ? weeks : emptyWeeks;
   const displayMonths = months.length > 0 ? months.map(m => m.name.substring(0, 3)) : defaultMonths;
-  const graphStatus =
-    loading && totalContributions === 0
-      ? "Loading GitHub contribution activity"
-      : `${totalContributions} GitHub activities in the last year`;
+  const contributionLabel = loading && totalContributions === 0
+    ? "Loading GitHub contribution activity"
+    : `${totalContributions.toLocaleString("en-US")} contributions in the last year`;
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -159,125 +149,130 @@ export function GithubGraph() {
 
   return (
     <section
-      className="relative z-10 mt-6 flex flex-col scroll-mt-24"
+      className="relative z-10 mt-6 scroll-mt-24"
       aria-labelledby="github-activity-title"
       aria-describedby="github-activity-summary"
     >
-      {/* Top full-width dashed line */}
-      <div className="absolute top-0 -left-4 z-20 size-[2px] -translate-x-1/2 -translate-y-1/2 bg-black/50 pointer-events-none dark:bg-white/[0.25]" aria-hidden="true" />
-      <div className="absolute top-0 -right-4 z-20 size-[2px] translate-x-1/2 -translate-y-1/2 bg-black/50 pointer-events-none dark:bg-white/[0.25]" aria-hidden="true" />
-
-      {/* Heading */}
-      <div className="relative py-2">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="github-activity-title" className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
-            GitHub Activity
+      <div className="rounded-2xl border border-black/[0.06] bg-white/55 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-sm dark:border-white/[0.08] dark:bg-white/[0.03] sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <h2
+            id="github-activity-title"
+            className="font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-500 dark:text-zinc-400"
+          >
+            contributions
+            <span className="mx-1.5 text-zinc-300 dark:text-zinc-600">/</span>
+            <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+              {loading && totalContributions === 0 ? "…" : totalContributions.toLocaleString("en-US")}
+            </span>
+            <span className="ml-1.5">in the last year</span>
           </h2>
-          <p className="text-right text-[11px] text-zinc-500 dark:text-zinc-400" aria-live="polite">
-            {graphStatus}
-          </p>
+          <a
+            href="https://github.com/rishabhx29"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.12em] text-zinc-400 transition-colors hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-100"
+          >
+            @rishabhx29
+            <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
 
-        {/* Bottom full-width dashed line under heading */}
-        <div className="absolute bottom-0 -left-4 z-20 size-[2px] -translate-x-1/2 translate-y-1/2 bg-black/50 pointer-events-none dark:bg-white/[0.25]" aria-hidden="true" />
-        <div className="absolute bottom-0 -right-4 z-20 size-[2px] translate-x-1/2 translate-y-1/2 bg-black/50 pointer-events-none dark:bg-white/[0.25]" aria-hidden="true" />
-      </div>
+        <p id="github-activity-summary" className="sr-only">
+          Calendar heatmap showing daily GitHub contribution counts for rishabhx29 over the last year. Scroll horizontally to inspect all weeks.
+        </p>
 
-      <p id="github-activity-summary" className="sr-only">
-        Calendar heatmap showing daily GitHub contribution counts for rishabhx29 over the last year. Scroll horizontally to inspect all weeks.
-      </p>
+        <div className="mt-5 flex gap-2">
+          <div className="flex shrink-0 flex-col justify-around pb-1 pt-[19px] text-[9px] leading-none text-zinc-400 dark:text-zinc-500" aria-hidden="true">
+            <span>Mon</span>
+            <span>Wed</span>
+            <span>Fri</span>
+          </div>
 
-      {/* Graph content — sits directly on the page background */}
-      <div className="relative py-4">
-        <div className="w-full">
-          <div ref={scrollRef} className="overflow-x-auto md:overflow-visible">
-            <div className="min-w-[720px] md:min-w-0">
-            <div className="mb-2 flex w-full justify-between text-[10px] text-zinc-500 dark:text-zinc-400">
+          <div className="min-w-0 flex-1">
+            <div className="mb-2 flex w-full justify-between text-[9px] leading-none text-zinc-400 dark:text-zinc-500">
               {displayMonths.map((month, index) => (
                 <span key={`${month}-${index}`}>{month}</span>
               ))}
             </div>
 
-            <div className="grid grid-cols-[repeat(53,minmax(0,1fr))] gap-x-[2px]" role="img" aria-label={graphStatus}>
-              {loading && weeks.length === 0
-                ? Array.from({ length: 53 }).map((_, colIndex) => (
-                    <div key={`skeleton-${colIndex}`} className="flex flex-col gap-[2px]">
-                      {Array.from({ length: 7 }).map((__, rowIndex) => (
-                        <div
-                          key={rowIndex}
-                          className="aspect-square w-full animate-pulse rounded-[2px] bg-[#eceae6] dark:bg-[#1c1c1c]"
-                        />
+            <div ref={scrollRef} className="overflow-x-auto pb-1 md:overflow-visible">
+              <div className="min-w-[680px] md:min-w-0">
+                <div className="grid grid-cols-[repeat(53,minmax(0,1fr))] gap-x-[2px]" role="img" aria-label={contributionLabel}>
+                  {loading && weeks.length === 0
+                    ? Array.from({ length: 53 }).map((_, colIndex) => (
+                        <div key={`skeleton-${colIndex}`} className="flex flex-col gap-[2px]">
+                          {Array.from({ length: 7 }).map((__, rowIndex) => (
+                            <div
+                              key={rowIndex}
+                              className="aspect-square w-full animate-pulse rounded-[2px] bg-[#f0e9df] dark:bg-[#1c1a18]"
+                            />
+                          ))}
+                        </div>
+                      ))
+                    : graphWeeks.map((week, colIndex) => (
+                        <div key={week.contributionDays[0]?.date ?? `week-${colIndex}`} className="flex flex-col gap-[2px]">
+                          {colIndex === 0 &&
+                            Array.from({ length: 7 - week.contributionDays.length }).map((_, i) => (
+                              <div key={`empty-top-${i}`} className="aspect-square w-full rounded-[2px] bg-transparent" />
+                            ))}
+
+                          {week.contributionDays.map((day) => {
+                            const level = getLevel(day.contributionCount);
+                            const color = contributionLevels[level];
+
+                            return (
+                              <div
+                                key={day.date}
+                                aria-hidden="true"
+                                className={`aspect-square w-full rounded-[2px] opacity-85 outline-none transition-[opacity,transform] hover:scale-125 hover:opacity-100 dark:opacity-75 dark:hover:opacity-100 ${color.cell}`}
+                                onMouseEnter={(event) => showTooltip(day, event)}
+                                onMouseLeave={() => setTooltip(null)}
+                              />
+                            );
+                          })}
+
+                          {colIndex !== 0 &&
+                            week.contributionDays.length < 7 &&
+                            Array.from({ length: 7 - week.contributionDays.length }).map((_, i) => (
+                              <div key={`empty-bottom-${i}`} className="aspect-square w-full rounded-[2px] bg-transparent" />
+                            ))}
+                        </div>
                       ))}
-                    </div>
-                  ))
-                : graphWeeks.map((week, colIndex) => (
-                    <div key={week.contributionDays[0]?.date ?? `week-${colIndex}`} className="flex flex-col gap-[2px]">
-                      {colIndex === 0 &&
-                        Array.from({ length: 7 - week.contributionDays.length }).map((_, i) => (
-                          <div key={`empty-top-${i}`} className="aspect-square w-full rounded-[2px] bg-transparent" />
-                        ))}
-
-                      {week.contributionDays.map((day) => {
-                        const level = getLevel(day.contributionCount);
-                        const color = contributionLevels[level];
-
-                        return (
-                          <div
-                            key={day.date}
-                            aria-hidden="true"
-                            aria-label={`${day.contributionCount} contributions on ${formatDate(day.date)}`}
-                            className={`aspect-square w-full rounded-[2px] opacity-80 outline-none transition-[opacity,transform] hover:scale-125 hover:opacity-100 dark:opacity-70 dark:hover:opacity-100 ${color.cell}`}
-                            onMouseEnter={(event) => showTooltip(day, event)}
-                            onMouseLeave={() => setTooltip(null)}
-                          />
-                        );
-                      })}
-
-                      {colIndex !== 0 &&
-                        week.contributionDays.length < 7 &&
-                        Array.from({ length: 7 - week.contributionDays.length }).map((_, i) => (
-                          <div key={`empty-bottom-${i}`} className="aspect-square w-full rounded-[2px] bg-transparent" />
-                        ))}
-                    </div>
-                  ))}
+                </div>
+              </div>
             </div>
-          </div>
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Less active</span>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <span className="font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">LESS</span>
           <div className="flex shrink-0 items-center gap-1.5">
             {contributionLevels.map((level) => (
               <div
                 key={level.cell}
                 aria-hidden="true"
-                className={`size-2 rounded-[2px] opacity-80 dark:opacity-70 ${level.cell}`}
+                className={`size-2 rounded-[2px] opacity-85 dark:opacity-75 ${level.cell}`}
               />
             ))}
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">More active</span>
           </div>
+          <span className="font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">MORE</span>
         </div>
-
-        {tooltip &&
-          createPortal(
-            <div
-              className="pointer-events-none fixed z-[100] rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-lg shadow-zinc-950/10 dark:border-white/10 dark:bg-[#171717] dark:text-zinc-200 dark:shadow-black/60 backdrop-blur-md"
-              style={{
-                left: tooltip.x,
-                top: tooltip.y,
-                transform: "translate(-50%, calc(-100% - 8px))",
-              }}
-            >
-              {tooltip.count} contributions on {tooltip.date}
-            </div>,
-            document.body
-          )}
       </div>
 
-      {/* Bottom full-width dashed line */}
-      <div className="absolute bottom-0 -left-4 z-20 size-[2px] -translate-x-1/2 translate-y-1/2 bg-black/50 pointer-events-none dark:bg-white/[0.25]" aria-hidden="true" />
-      <div className="absolute bottom-0 -right-4 z-20 size-[2px] translate-x-1/2 translate-y-1/2 bg-black/50 pointer-events-none dark:bg-white/[0.25]" aria-hidden="true" />
+      {tooltip &&
+        createPortal(
+          <div
+            className="pointer-events-none fixed z-[100] rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-lg shadow-zinc-950/10 dark:border-white/10 dark:bg-[#171717] dark:text-zinc-200 dark:shadow-black/60 backdrop-blur-md"
+            style={{
+              left: tooltip.x,
+              top: tooltip.y,
+              transform: "translate(-50%, calc(-100% - 8px))",
+            }}
+          >
+            {tooltip.count} contributions on {tooltip.date}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

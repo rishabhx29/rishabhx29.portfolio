@@ -1,27 +1,29 @@
 import React from "react";
 import { Metadata } from "next";
-import { PlaygroundCanvas } from "@/components/playground/PlaygroundCanvas";
+import { PlaygroundBento } from "@/components/playground/PlaygroundBento";
 
 export const metadata: Metadata = {
-  title: "Playground & Architecture Field Notebook",
+  title: "Playground — Off the Clock",
   description:
-    "An interactive, infinite-canvas field notebook of Rishabh Tripathi's creative experiments, architectural notes, and side quests.",
+    "A bento of experiments, field notes, side quests, and small detours by Rishabh Tripathi.",
   alternates: {
     canonical: "/playground",
   },
   openGraph: {
-    title: "Playground & Field Notebook | Rishabh Tripathi Portfolio",
+    title: "Playground — Off the Clock | Rishabh Tripathi Portfolio",
     description:
-      "Interactive experiments and architecture sketches by Rishabh Tripathi.",
+      "Experiments, field notes, side quests, and small detours by Rishabh Tripathi.",
     url: "/playground",
   },
 };
 
 export default function PlaygroundPage() {
   return (
-    <main id="main-content" className="w-full overflow-hidden">
-      <h1 className="sr-only">Playground &amp; Architecture Field Notebook</h1>
-      <PlaygroundCanvas />
+    <main
+      id="main-content"
+      className="min-h-screen w-full overflow-x-hidden bg-[#fbfaf9] dark:bg-[var(--page-bg)]"
+    >
+      <PlaygroundBento />
     </main>
   );
 }
