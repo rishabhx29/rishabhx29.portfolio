@@ -2,54 +2,31 @@ import type { IconType } from "react-icons";
 import {
   SiPython,
   SiTypescript,
-  SiJavascript,
   SiFastapi,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
   SiDocker,
   SiGit,
-  SiGithub,
   SiReact,
   SiKubernetes,
   SiRedis,
   SiTailwindcss,
   SiSupabase,
-  SiVuedotjs,
-  SiPrometheus,
   SiVercel,
-  SiDjango,
-  SiSpringboot,
   SiLangchain,
   SiOllama,
-  SiFirebase,
-  SiMysql,
   SiRust,
   SiTauri,
   SiElectron,
   SiSqlite,
   SiOnnx,
   SiMeta,
-  SiClaude,
-  SiGooglegemini,
-  SiBun,
-  SiEslint,
-  SiRadixui,
-  SiFramer,
-  SiThreedotjs,
-  SiPrisma,
-  SiCloudflare,
-  SiChartdotjs,
   SiCelery,
-  SiTldraw,
-  SiCss,
   SiKotlin,
   SiJetpackcompose,
-  SiSolidity,
-  SiSvelte,
-  SiCplusplus,
 } from "react-icons/si";
-import { FaJava, FaAws } from "react-icons/fa6";
+import { FaAws } from "react-icons/fa6";
 
 interface StackItem {
   name: string;
@@ -57,17 +34,15 @@ interface StackItem {
   color: string;
 }
 
-/* One flat grid derived from the shipped projects and GitHub language/topic
- * data. The name is intentionally not visible; it lives in the hover tooltip
- * and the accessible label. */
+/* One flat grid of the stack backed by shipped projects. The name is
+ * intentionally not visible; it lives in the hover tooltip and the
+ * accessible label. */
 const skills: StackItem[] = [
   { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
   { name: "React", icon: SiReact, color: "#61DAFB" },
   { name: "Next.js", icon: SiNextdotjs, color: "currentColor" },
   { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-  { name: "CSS", icon: SiCss, color: "#1572B6" },
   { name: "Rust", icon: SiRust, color: "#DEA584" },
   { name: "Tauri", icon: SiTauri, color: "#24C8D8" },
   { name: "Electron", icon: SiElectron, color: "#47848F" },
@@ -76,41 +51,19 @@ const skills: StackItem[] = [
   { name: "FastAPI", icon: SiFastapi, color: "#009688" },
   { name: "PostgreSQL", icon: SiPostgresql, color: "#5B9BD5" },
   { name: "Supabase", icon: SiSupabase, color: "#3FCF8E" },
-  { name: "Prisma", icon: SiPrisma, color: "currentColor" },
   { name: "Redis", icon: SiRedis, color: "#DC382D" },
   { name: "Celery", icon: SiCelery, color: "#37814A" },
   { name: "Docker", icon: SiDocker, color: "#2496ED" },
   { name: "Kubernetes", icon: SiKubernetes, color: "#326CE5" },
-  { name: "Cloudflare", icon: SiCloudflare, color: "#F38020" },
   { name: "Vercel", icon: SiVercel, color: "currentColor" },
   { name: "Git", icon: SiGit, color: "#F05033" },
-  { name: "GitHub API", icon: SiGithub, color: "currentColor" },
   { name: "AWS", icon: FaAws, color: "#FF9900" },
-  { name: "Vue", icon: SiVuedotjs, color: "#42B883" },
-  { name: "Java", icon: FaJava, color: "#E76F00" },
   { name: "Kotlin", icon: SiKotlin, color: "#7F52FF" },
   { name: "Jetpack Compose", icon: SiJetpackcompose, color: "#3DDC84" },
-  { name: "C++", icon: SiCplusplus, color: "#00599C" },
-  { name: "Solidity", icon: SiSolidity, color: "currentColor" },
-  { name: "Svelte", icon: SiSvelte, color: "#FF3E00" },
-  { name: "Django", icon: SiDjango, color: "#44B78B" },
-  { name: "Spring Boot", icon: SiSpringboot, color: "#6DB33F" },
-  { name: "Firebase", icon: SiFirebase, color: "#FFCA28" },
-  { name: "MySQL", icon: SiMysql, color: "#4479A1" },
-  { name: "Prometheus", icon: SiPrometheus, color: "#E6522C" },
   { name: "LangChain", icon: SiLangchain, color: "currentColor" },
   { name: "Ollama", icon: SiOllama, color: "currentColor" },
   { name: "ONNX", icon: SiOnnx, color: "currentColor" },
   { name: "LLaMA", icon: SiMeta, color: "#0866FF" },
-  { name: "Claude", icon: SiClaude, color: "#D97757" },
-  { name: "Gemini", icon: SiGooglegemini, color: "#8E75B2" },
-  { name: "Bun", icon: SiBun, color: "currentColor" },
-  { name: "ESLint", icon: SiEslint, color: "#4B32C3" },
-  { name: "Radix UI", icon: SiRadixui, color: "currentColor" },
-  { name: "Framer Motion", icon: SiFramer, color: "#0055FF" },
-  { name: "Three.js", icon: SiThreedotjs, color: "#056EF2" },
-  { name: "Chart.js", icon: SiChartdotjs, color: "#FF6384" },
-  { name: "tldraw", icon: SiTldraw, color: "currentColor" },
 ];
 
 export function StackSection() {
