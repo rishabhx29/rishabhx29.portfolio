@@ -535,22 +535,49 @@ body {
     @apply font-sans;
   }
   ::view-transition-group(root) {
-    animation-timing-function: var(--expo-out);
+    animation-duration: 900ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   ::view-transition-old(root),.dark::view-transition-old(root) {
-    animation: none;
-    animation-fill-mode: both;
-    z-index: -1;
+    animation: theme-smoke-out 900ms ease-in-out both;
+    z-index: 1;
   }
   ::view-transition-new(root) {
-    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="m20 0 20 35H0z" fill="white"/></svg>') center / 0 no-repeat;
-    animation: scale 0.7s;
-    animation-fill-mode: both;
+    z-index: 2;
+    animation: theme-smoke-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  @keyframes scale {
-    to {
-      mask-size: 300vmax;
+  @keyframes theme-smoke-in {
+    0% {
+      opacity: 0;
+      filter: blur(22px) saturate(0.82);
+    }
+    45% {
+      opacity: 0.6;
+      filter: blur(8px) saturate(0.94);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0) saturate(1);
+    }
+  }
+
+  @keyframes theme-smoke-out {
+    0%,
+    20% {
+      opacity: 1;
+      filter: blur(0);
+    }
+    100% {
+      opacity: 0;
+      filter: blur(22px) saturate(0.82);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
     }
   }
 
