@@ -13,6 +13,7 @@ import { RoleRotator } from "@/components/RoleRotator";
 import { FileText, Boxes } from "lucide-react";
 import { StackSection } from "@/components/StackSection";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { WelcomeBubble } from "@/components/WelcomeBubble";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, profilePageNode } from "@/lib/seo/schema";
 
@@ -61,12 +62,13 @@ export default function Home() {
       {/* One shared hero for both breakpoints: the same avatar overlaps the
           banner edge, and a single H1 owns the route. */}
       <section className="relative z-10 mx-auto w-full max-w-[800px] px-4 pt-[calc(var(--home-banner-h)_-_var(--home-avatar-overlap))]">
-        <div className="h-16 w-16 md:h-20 md:w-20">
+        <div className="relative h-16 w-16 md:h-20 md:w-20">
           <ProfileAvatar
             alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Avatar"
             priority
             sizes="(min-width: 768px) 80px, 64px"
           />
+          <WelcomeBubble />
         </div>
         <h1 className="mt-3 font-serif text-[24px] leading-none tracking-tight text-zinc-900 dark:text-zinc-100 md:text-[30px]">
           Rishabh Tripathi
