@@ -5,7 +5,7 @@ import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
 import { CurrentTime } from "@/components/CurrentTime";
 import { FooterBackground } from "@/components/FooterBackground";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { TopControls } from "@/components/TopControls";
 
 import { siteUrl } from "@/lib/site";
 
@@ -81,7 +81,7 @@ export default function ResumePage() {
           </div>
 
           <div className="flex h-20 shrink-0 items-start justify-end gap-2 py-1 sm:h-24 sm:gap-3 max-md:hidden">
-            <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
+            <TopControls />
           </div>
         </div>
       </header>

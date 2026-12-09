@@ -49,6 +49,15 @@
   --home-avatar-overlap: 40px;
 }
 
+.status-pill-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(120, 100, 70, 0.14) 0.7px, transparent 0.8px);
+  background-size: 6px 6px;
+}
+
+.dark .status-pill-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 0.7px, transparent 0.8px);
+}
+
 /* On phones the all other pages keep their compact shared band; only the home
  * hero swaps to a shorter full-width banner. Drop the desktop blueprint rules
  * and intersection-dot decorations there. */

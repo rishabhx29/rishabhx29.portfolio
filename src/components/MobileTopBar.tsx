@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { TopControls } from "@/components/TopControls";
 
 /**
  * Fixed mobile top bar on inner pages: site wordmark on the left, theme
@@ -26,9 +26,7 @@ export function MobileTopBar() {
       >
         Rishabh Tripathi
       </Link>
-      <div className="flex items-center gap-2">
-        <ThemeToggle />
-      </div>
+      <TopControls />
     </header>
   );
 }

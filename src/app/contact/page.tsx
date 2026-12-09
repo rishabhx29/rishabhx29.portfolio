@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useRef, useState } from "react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { TopControls } from "@/components/TopControls";
 import { FlightButton } from "@/components/FlightButton";
 import { Keyboard, type KeyboardInteractionEvent } from "@/components/ui/keyboard";
 import { recordAchievement } from "@/lib/playground/use-achievements";
@@ -190,7 +190,7 @@ export default function ContactPage() {
 
           {/* Right: Controls */}
           <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1 max-md:hidden">
-            <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
+            <TopControls />
           </div>
         </div>
       </div>

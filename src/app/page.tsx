@@ -1,14 +1,12 @@
-import { ThemeToggle } from "@/components/theme-toggle";
-import { CurrentTime } from "@/components/CurrentTime";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { ExperienceList } from "@/components/ExperienceList";
 import { OpenSourceOrgs } from "@/components/OpenSourceOrgs";
-import { ProfileViews } from "@/components/ProfileViews";
 import Link from "next/link";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
 import SocialHoverCard from "@/components/pixel-perfect/social-hover-card";
 import { DeferredGithubGraph } from "@/components/deferred-visuals";
 import { LivingBanner } from "@/components/LivingBanner";
+import { TopStatusBar } from "@/components/TopStatusBar";
 import { RoleRotator } from "@/components/RoleRotator";
 import { FileText, Boxes } from "lucide-react";
 import { StackSection } from "@/components/StackSection";
@@ -48,16 +46,7 @@ export default function Home() {
         <LivingBanner />
       </div>
       <div className="absolute inset-x-0 top-0 z-30 px-3 pt-3 md:px-6 md:pt-4">
-        <div className="mx-auto flex max-w-[800px] items-center justify-between gap-3 rounded-full border border-black/[0.08] bg-white/55 px-3 py-1.5 text-[11px] text-zinc-700 shadow-sm backdrop-blur-md dark:border-white/[0.14] dark:bg-black/35 dark:text-zinc-200">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate">Pune, India</span>
-            <span aria-hidden="true" className="opacity-55">·</span>
-            <CurrentTime variant="compact" />
-            <span aria-hidden="true" className="opacity-55">·</span>
-            <ProfileViews variant="chip" className="text-zinc-700 dark:text-zinc-200" />
-          </div>
-          <ThemeToggle className="h-8 w-8 text-zinc-700 hover:text-black dark:text-zinc-200 dark:hover:text-white sm:h-8 sm:w-8" />
-        </div>
+        <TopStatusBar />
       </div>
 
       {/* One shared hero for both breakpoints: the same avatar overlaps the

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { TopControls } from "@/components/TopControls";
 import { CurrentTime } from "@/components/CurrentTime";
 import { FooterBackground } from "@/components/FooterBackground";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -96,7 +96,7 @@ export default function BlogsIndexPage() {
           </div>
 
           <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1 max-md:hidden">
-            <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
+            <TopControls />
           </div>
         </div>
       </div>

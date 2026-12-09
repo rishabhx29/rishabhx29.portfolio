@@ -27,6 +27,29 @@ export interface PlaySoundOptions {
 
 let audioContext: AudioContext | null = null;
 const bufferCache = new Map<string, Promise<AudioBuffer>>();
+const muteListeners = new Set<() => void>();
+let muted = false;
+
+export function subscribeAudioMuted(callback: () => void) {
+  muteListeners.add(callback);
+  return () => {
+    muteListeners.delete(callback);
+  };
+}
+
+export function getAudioMutedSnapshot() {
+  return muted;
+}
+
+export function setAudioMuted(next: boolean) {
+  if (muted === next) return;
+  muted = next;
+  muteListeners.forEach((listener) => listener());
+}
+
+export function isAudioMuted() {
+  return muted;
+}
 
 export function getAudioContext(): AudioContext {
   if (!audioContext) {
@@ -65,6 +88,10 @@ export async function playSound(
   options: PlaySoundOptions = {},
 ): Promise<PlaybackHandle> {
   const { volume = 1, playbackRate = 1, offsetMs = 0, durationMs, onEnd } = options;
+
+  if (muted) {
+    return { stop: () => {} };
+  }
 
   const context = getAudioContext();
   if (context.state === "suspended") {
