@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
-import { BranchOutCard } from "@/components/playground/PlaygroundInteractiveCards";
 import { CurrentlyWatchingCard } from "@/components/playground/CurrentlyWatchingCard";
 import { TicTacToeCard } from "@/components/playground/TicTacToeCard";
+import { SignalNoiseCard } from "@/components/playground/SignalNoiseCard";
 
 function BentoCard({
   children,
@@ -152,7 +152,7 @@ export function PlaygroundBento() {
         </BentoCard>
 
         <BentoCard className="min-h-[250px] md:col-span-3">
-          <BranchOutCard />
+          <SignalNoiseCard />
         </BentoCard>
       </div>
 
