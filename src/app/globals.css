@@ -534,49 +534,58 @@ body {
   html {
     @apply font-sans;
   }
-  ::view-transition-group(root) {
-    animation-duration: 900ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  .theme-cloud {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 360ms ease-out;
   }
-  ::view-transition-old(root),.dark::view-transition-old(root) {
-    animation: theme-smoke-out 900ms ease-in-out both;
-    z-index: 1;
+  .theme-cloud-leaving {
+    opacity: 0;
   }
-  ::view-transition-new(root) {
-    z-index: 2;
-    animation: theme-smoke-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .theme-cloud[data-theme="light"] {
+    --cloud-a: #fffdf9;
+    --cloud-b: #f3ece2;
+  }
+  .theme-cloud[data-theme="dark"] {
+    --cloud-a: #171412;
+    --cloud-b: #0b0a09;
+  }
+  .theme-cloud-shape {
+    position: absolute;
+    top: -26vmax;
+    right: -22vmax;
+    width: 92vmax;
+    height: 72vmax;
+    filter: blur(22px);
+    transform-origin: 80% 20%;
+    animation: theme-cloud-sweep 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .theme-cloud-lobe {
+    position: absolute;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--cloud-a), var(--cloud-b));
   }
 
-  @keyframes theme-smoke-in {
+  @keyframes theme-cloud-sweep {
     0% {
       opacity: 0;
-      filter: blur(22px) saturate(0.82);
+      transform: translate3d(0, 0, 0) scale(0.16);
     }
-    45% {
-      opacity: 0.6;
-      filter: blur(8px) saturate(0.94);
+    12% {
+      opacity: 1;
     }
     100% {
       opacity: 1;
-      filter: blur(0) saturate(1);
-    }
-  }
-
-  @keyframes theme-smoke-out {
-    0%,
-    20% {
-      opacity: 1;
-      filter: blur(0);
-    }
-    100% {
-      opacity: 0;
-      filter: blur(22px) saturate(0.82);
+      transform: translate3d(-56vmax, 56vmax, 0) scale(1.9);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
+    .theme-cloud-shape {
       animation: none;
     }
   }
