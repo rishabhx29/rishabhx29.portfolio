@@ -2,7 +2,7 @@ import { SoundToggle } from "@/components/SoundToggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const CONTROL_CLASS =
-  "flex h-9 w-9 items-center justify-center rounded-md text-zinc-600 transition-colors duration-150 hover:bg-black/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100";
+  "flex h-9 w-9 items-center justify-center rounded-md text-zinc-600 transition-all duration-150 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100";
 
 export function TopControls() {
   return (

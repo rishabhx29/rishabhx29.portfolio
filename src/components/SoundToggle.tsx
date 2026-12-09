@@ -38,7 +38,7 @@ export function SoundToggle({ className }: Readonly<{ className?: string }>) {
       aria-label={muted ? "Turn sound on" : "Turn sound off"}
       aria-pressed={!muted}
       className={cn(
-        "flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-zinc-600 transition-colors duration-150 hover:bg-black/[0.04] hover:text-zinc-900 active:scale-95 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100",
+        "flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-zinc-600 transition-all duration-150 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
         className,
       )}
     >
