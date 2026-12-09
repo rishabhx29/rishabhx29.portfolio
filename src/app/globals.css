@@ -586,6 +586,42 @@ body {
     }
   }
 
+  @keyframes footer-note-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 6px) rotate(-2deg);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0) rotate(0deg);
+    }
+  }
+
+  @keyframes footer-note-mobile {
+    from {
+      opacity: 0;
+      transform: translate(0, 6px) rotate(-2deg);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+  }
+
+  @keyframes footer-scribble {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.85;
+      transform: scaleX(1);
+    }
+  }
+
   @keyframes highlights-marquee {
     0%   { transform: translateX(0); }
     100% { transform: translateX(-50%); }
