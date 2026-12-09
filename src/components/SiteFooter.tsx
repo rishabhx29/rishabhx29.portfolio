@@ -104,7 +104,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={friend.label}
-                  className="group relative block size-7 rounded-full bg-zinc-200 ring-2 ring-[#fbfaf9] transition-transform duration-150 ease-out hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 motion-reduce:transform-none dark:bg-zinc-800 dark:ring-[var(--page-bg)]"
+                  className="group relative block size-7 rounded-full bg-zinc-200 ring-2 ring-[var(--page-bg)] transition-transform duration-150 ease-out hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 motion-reduce:transform-none dark:bg-zinc-800 dark:ring-[var(--page-bg)]"
                 >
                   <Image
                     src={`https://github.com/${friend.login}.png?size=64`}

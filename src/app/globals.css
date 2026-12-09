@@ -18,8 +18,8 @@
    * theme meant hunting through every file and inevitably missing one.
    * Declared once here and consumed as `bg-[var(--...)]`.
    */
-  --page-bg: #fbfaf9;
-  --surface-bg: #fbfaf9;
+  --page-bg: #f7f5f0;
+  --surface-bg: #fcfaf6;
 
   --banner-h: 22vh;
   --profile-h: 112px;
@@ -149,16 +149,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: #fbfaf9;
-  --color-foreground: #17171a;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #17171a;
-  --color-muted: #eceae6;
-  --color-muted-foreground: #57575f;
-  --color-border: #e6e4e0;
-  --color-accent: #f4f3f1;
-  --color-accent-foreground: #17171a;
-  --color-ring: #d1cec8;
+  --color-background: #f7f5f0;
+  --color-foreground: #1f1d1a;
+  --color-popover: #fcfaf6;
+  --color-popover-foreground: #1f1d1a;
+  --color-muted: #efeae2;
+  --color-muted-foreground: #6f655b;
+  --color-border: #ddd6cc;
+  --color-accent: #f1ede6;
+  --color-accent-foreground: #1f1d1a;
+  --color-ring: #c8beb1;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
@@ -195,24 +195,24 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #fbfaf9;
-  --foreground: #17171a;
-  --card: #ffffff;
-  --card-foreground: #17171a;
-  --popover: #ffffff;
-  --popover-foreground: #17171a;
-  --primary: #17171a;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f3f1;
-  --secondary-foreground: #17171a;
-  --muted: #eceae6;
-  --muted-foreground: #57575f;
-  --accent: #f4f3f1;
-  --accent-foreground: #17171a;
+  --background: #f7f5f0;
+  --foreground: #1f1d1a;
+  --card: #fcfaf6;
+  --card-foreground: #1f1d1a;
+  --popover: #fcfaf6;
+  --popover-foreground: #1f1d1a;
+  --primary: #1f1d1a;
+  --primary-foreground: #faf8f3;
+  --secondary: #f1ede6;
+  --secondary-foreground: #1f1d1a;
+  --muted: #ebe5dc;
+  --muted-foreground: #6f655b;
+  --accent: #f1ede6;
+  --accent-foreground: #1f1d1a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e6e4e0;
-  --input: #e6e4e0;
-  --ring: #d1cec8;
+  --border: #ddd6cc;
+  --input: #ddd6cc;
+  --ring: #c8beb1;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -225,8 +225,19 @@
   --sidebar-accent: #f4f3f1;
   --sidebar-accent-foreground: #17171a;
   --sidebar-border: #e6e4e0;
-  --sidebar-ring: #d1cec8;
+  --sidebar-ring: #c8beb1;
 }
+
+/* Paper-tone remap for the light theme. The site uses zinc utilities widely;
+ * scoping overrides here warms text and surfaces without touching every file. */
+html.light .text-zinc-900 { color: #1f1d1a; }
+html.light .text-zinc-800 { color: #2e2a25; }
+html.light .text-zinc-700 { color: #464039; }
+html.light .text-zinc-600 { color: #625a51; }
+html.light .text-zinc-500 { color: #7c7369; }
+html.light .text-zinc-400 { color: #958b80; }
+html.light .bg-zinc-50 { background-color: #f2eee8; }
+html.light .bg-white { background-color: #fdfbf7; }
 
 .dark {
   /* Dark theme greys. The page sits darker than the panels on it, so the

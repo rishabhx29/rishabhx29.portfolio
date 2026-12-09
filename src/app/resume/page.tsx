@@ -47,7 +47,7 @@ export default function ResumePage() {
   };
 
   return (
-    <main id="main-content" className="relative min-h-screen w-full overflow-x-hidden bg-[#fbfaf9] transition-colors duration-300 dark:bg-[var(--page-bg)]">
+    <main id="main-content" className="relative min-h-screen w-full overflow-x-hidden bg-[var(--page-bg)] transition-colors duration-300 dark:bg-[var(--page-bg)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeJsonLd) }}

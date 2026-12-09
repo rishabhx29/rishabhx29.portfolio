@@ -62,7 +62,7 @@ export function BranchOutCard() {
         {commits.map((commit, index) => (
           <span
             key={`${commit.letter}-${index}`}
-            className="absolute grid h-5 w-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#b98d5f]/50 bg-[#fbfaf9] text-[8px] font-semibold text-[#7b522c] shadow-sm dark:border-[#d6bea0]/40 dark:bg-[#201c18] dark:text-[#e3d1b8]"
+            className="absolute grid h-5 w-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#b98d5f]/50 bg-[var(--page-bg)] text-[8px] font-semibold text-[#7b522c] shadow-sm dark:border-[#d6bea0]/40 dark:bg-[#201c18] dark:text-[#e3d1b8]"
             style={{ left: `${commit.x}%`, top: `${commit.y}%` }}
             aria-hidden="true"
           >

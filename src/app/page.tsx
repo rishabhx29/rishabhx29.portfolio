@@ -39,7 +39,7 @@ function IntroCopy() {
 
 export default function Home() {
   return (
-    <div className="home-page min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
+    <div className="home-page min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <JsonLd data={graph([profilePageNode()])} />
 
       {/* Full-bleed pixel banner. The dark/light treatment lives in
@@ -80,6 +80,14 @@ export default function Home() {
           <p className="mt-0.5 text-[10px] text-zinc-400 dark:text-zinc-500 sm:text-[11px]">
             20, Pune, India
           </p>
+        </div>
+        <div className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-black/[0.07] bg-white/55 px-2.5 py-1 text-[11px] text-zinc-600 backdrop-blur-sm dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-400">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          </span>
+          <span>now building</span>
+          <span className="font-medium text-zinc-800 dark:text-zinc-100">Todoke</span>
         </div>
         <p className="mt-4 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
           <IntroCopy />
@@ -170,7 +178,7 @@ export default function Home() {
         {/* Experiences */}
         <div id="experience" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           <div className="py-2 relative">
-            <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Experiences</h2>
+            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">Experiences</h2>
           </div>
 
           <div className="block mt-0">
@@ -197,7 +205,7 @@ export default function Home() {
         {/* Projects */}
         <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24">
           <div className="py-2 relative mt-1">
-            <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Projects</h2>
+            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">Projects</h2>
           </div>
 
           {/* Grid Container */}
@@ -238,7 +246,7 @@ export default function Home() {
         <div id="skills" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           <div id="stack" className="-top-24 absolute pointer-events-none" />
           <div className="py-2 relative mt-1">
-            <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Stack</h2>
+            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">Stack</h2>
           </div>
 
           <StackSection />

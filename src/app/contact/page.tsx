@@ -142,7 +142,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
+    <div className="min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <style dangerouslySetInnerHTML={{
         __html: `
         input:-webkit-autofill,

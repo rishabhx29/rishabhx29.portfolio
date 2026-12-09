@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   ]);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#fbfaf9] transition-colors duration-300 dark:bg-[var(--page-bg)]">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[var(--page-bg)] transition-colors duration-300 dark:bg-[var(--page-bg)]">
       <JsonLd data={articleJsonLd} />
       
 

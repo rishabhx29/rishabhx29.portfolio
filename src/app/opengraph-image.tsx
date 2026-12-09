@@ -35,7 +35,7 @@ export default async function OpenGraphImage() {
           display: "flex",
           position: "relative",
           overflow: "hidden",
-          background: "#fbfaf9",
+          background: "#f7f5f0",
           color: "#18181b",
           fontFamily: "sans-serif",
         }}
@@ -64,7 +64,7 @@ export default async function OpenGraphImage() {
             height: 300,
             display: "flex",
             backgroundImage:
-              "linear-gradient(180deg, rgba(9,9,11,0.22) 0%, rgba(9,9,11,0) 40%, rgba(251,250,249,0) 70%, #fbfaf9 100%)",
+              "linear-gradient(180deg, rgba(9,9,11,0.22) 0%, rgba(9,9,11,0) 40%, rgba(247,245,240,0) 70%, #f7f5f0 100%)",
           }}
         />
 
@@ -136,7 +136,7 @@ export default async function OpenGraphImage() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 999,
-              background: "#fbfaf9",
+              background: "#f7f5f0",
             }}
           >
             <img

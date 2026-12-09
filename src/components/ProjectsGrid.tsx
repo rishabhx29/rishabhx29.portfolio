@@ -40,7 +40,7 @@ export const ProjectCard = ({
     >
       {/* Outer Wrapper exactly like screenshot */}
       <motion.div
-        className="relative w-full aspect-[1.25] rounded-xl border border-black/5 dark:border-white/[0.08] bg-zinc-50/80 dark:bg-[#171717]/90 shadow-sm p-3.5 pb-0 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-md hover:border-black/10 dark:hover:border-white/[0.16] sm:aspect-[1.4] sm:p-4 sm:pb-0"
+        className="relative w-full aspect-[1.25] rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[var(--surface-bg)]/80 dark:bg-[#171717]/90 shadow-none p-3.5 pb-0 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-sm hover:border-black/10 dark:hover:border-white/[0.16] sm:aspect-[1.4] sm:p-4 sm:pb-0 dark:shadow-sm dark:hover:shadow-md"
         initial="rest"
         whileHover="hover"
         animate="rest"
@@ -88,7 +88,7 @@ export const ProjectCard = ({
 
         {/* Floating screenshot sitting directly at the bottom of the outer wrapper */}
         <motion.div
-          className="absolute bottom-0 left-1/2 w-[85%] rounded-t-[10px] bg-white dark:bg-[#0a0a0a] p-0 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.5)] z-20 border border-black/5 dark:border-white/[0.15] border-b-0"
+          className="absolute bottom-0 left-1/2 w-[85%] rounded-t-[10px] bg-[var(--surface-bg)] dark:bg-[#0a0a0a] p-0 shadow-[0_-8px_24px_rgba(60,45,30,0.05)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.5)] z-20 border border-black/[0.06] dark:border-white/[0.15] border-b-0"
           variants={{
             rest: { height: "78%", y: 0, x: "-50%" },
             hover: { height: "72%", y: 4, x: "-50%" },

@@ -21,7 +21,7 @@ export default function PlaygroundPage() {
   return (
     <main
       id="main-content"
-      className="min-h-screen w-full overflow-x-hidden bg-[#fbfaf9] dark:bg-[var(--page-bg)]"
+      className="min-h-screen w-full overflow-x-hidden bg-[var(--page-bg)] dark:bg-[var(--page-bg)]"
     >
       <PlaygroundBento />
     </main>

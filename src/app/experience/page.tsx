@@ -15,7 +15,7 @@ export default function AllExperiencePage() {
   const [openItem, setOpenItem] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen w-full bg-[#fbfaf9] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
+    <div className="min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
 
       {/* Cell 1: Dot Matrix Background */}
       <div className="absolute left-0 right-0 page-band top-0 h-[var(--banner-h)] -z-0 pointer-events-auto">
