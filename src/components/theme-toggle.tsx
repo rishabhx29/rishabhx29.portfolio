@@ -9,7 +9,10 @@ import { recordAchievement } from "@/lib/playground/use-achievements";
 import { cn } from "@/lib/utils";
 
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (callback: () => void) => void;
+  startViewTransition?: (callback: () => void) => {
+    ready: Promise<void>;
+    finished: Promise<void>;
+  };
 };
 
 function subscribeToClient() {
@@ -42,29 +45,57 @@ export function ThemeToggle({ className }: Readonly<{ className?: string }>) {
 
   const isDark = resolvedTheme === "dark";
 
-  const toggleTheme = () => {
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
     const nextTheme = isDark ? "light" : "dark";
     const transitionDocument = document as ViewTransitionDocument;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!transitionDocument.startViewTransition) {
+    if (!transitionDocument.startViewTransition || reducedMotion) {
       setTheme(nextTheme);
       return;
     }
 
-    transitionDocument.startViewTransition(() => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    const clipPath = [
+      `circle(0px at ${x}px ${y}px)`,
+      `circle(${radius}px at ${x}px ${y}px)`,
+    ];
+
+    const transition = transitionDocument.startViewTransition(() => {
       flushSync(() => {
         setTheme(nextTheme);
       });
     });
+
+    void transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          { clipPath },
+          {
+            duration: 700,
+            easing: "ease-in-out",
+            fill: "forwards",
+            pseudoElement: "::view-transition-new(root)",
+          } as KeyframeAnimationOptions & { pseudoElement: string },
+        );
+      })
+      .catch(() => {});
+    void transition.finished.catch(() => {});
   };
 
   return (
     <button
       type="button"
-      onClick={() => {
+      onClick={(event) => {
         void playSound("/sounds/click-003.mp3", { volume: 0.5 });
         if (resolvedTheme !== "dark") recordAchievement("night-owl");
-        toggleTheme();
+        toggleTheme(event);
       }}
       className={cn(
         "relative z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-zinc-600 transition-all duration-150 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100",
