@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
-import { BranchOutCard, StampBento } from "@/components/playground/PlaygroundInteractiveCards";
+import { BranchOutCard } from "@/components/playground/PlaygroundInteractiveCards";
+import { CurrentlyWatchingCard } from "@/components/playground/CurrentlyWatchingCard";
+import { TicTacToeCard } from "@/components/playground/TicTacToeCard";
 
 function BentoCard({
   children,
@@ -141,26 +143,12 @@ export function PlaygroundBento() {
           </div>
         </BentoCard>
 
-        <BentoCard href="/blogs/ready-for-open-source" className="min-h-[280px] md:col-span-2">
-          <div className="flex h-full flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div className="max-w-[470px]">
-              <CardLabel>weekly note / 024</CardLabel>
-              <p className="mt-3 text-[20px] font-medium leading-snug tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 sm:text-[23px]">
-                &ldquo;Open source is not just code. It&apos;s communication, community, and trust.&rdquo;
-              </p>
-              <p className="mt-3 text-[11px] text-zinc-500 dark:text-zinc-400">
-                From &ldquo;Ready for open source&rdquo; · Nov 2026
-              </p>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
-              Read the note
-              <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </span>
-          </div>
+        <BentoCard className="min-h-[280px] md:col-span-2">
+          <CurrentlyWatchingCard />
         </BentoCard>
 
         <BentoCard className="min-h-[280px]">
-          <StampBento />
+          <TicTacToeCard />
         </BentoCard>
 
         <BentoCard className="min-h-[250px] md:col-span-3">
@@ -171,7 +159,7 @@ export function PlaygroundBento() {
       <div className="mt-6 flex items-center justify-between gap-3 font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="h-3 w-3" aria-hidden="true" />
-          MADE FOR THE DETOURS
+          BUILT BETWEEN DEADLINES
         </span>
         <span>RISHABH TRIPATHI / 2026</span>
       </div>
