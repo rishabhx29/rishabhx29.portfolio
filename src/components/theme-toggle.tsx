@@ -72,6 +72,7 @@ export function ThemeToggle({ className }: Readonly<{ className?: string }>) {
       )}
       aria-label="Toggle theme"
       aria-pressed={isDark}
+      data-command-theme-toggle=""
     >
       {isDark ? (
         <Sun className="h-[18px] w-[18px]" />

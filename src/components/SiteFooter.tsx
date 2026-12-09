@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Check, Copy, X } from "lucide-react";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -23,11 +25,27 @@ const FRIENDS = [
   { login: "VedantGupta19402", label: "vedant" },
 ] as const;
 
-const DOCK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact", href: "/contact" },
-] as const;
+type Command = {
+  id: string;
+  label: string;
+  hint?: string;
+  keywords: string;
+  href?: string;
+  action?: "copy-email" | "theme" | "top";
+};
+
+const COMMANDS: Command[] = [
+  { id: "home", label: "Home", hint: "/", href: "/", keywords: "home root landing" },
+  { id: "projects", label: "Projects", hint: "work", href: "/projects", keywords: "projects work builds" },
+  { id: "experience", label: "Experience", href: "/experience", keywords: "experience work jobs" },
+  { id: "blogs", label: "Writing", href: "/blogs", keywords: "blogs writing notes" },
+  { id: "resume", label: "Resume", href: "/resume", keywords: "resume cv" },
+  { id: "contact", label: "Contact", href: "/contact", keywords: "contact say hi email" },
+  { id: "playground", label: "Playground", href: "/playground", keywords: "playground toys stamps board" },
+  { id: "copy-email", label: "Copy email", action: "copy-email", keywords: "email copy address" },
+  { id: "theme", label: "Toggle theme", action: "theme", keywords: "theme dark light" },
+  { id: "top", label: "Back to top", action: "top", keywords: "top scroll up" },
+];
 
 const HOVER_LINK =
   "inline-flex min-h-6 items-center transition-colors duration-150 hover:text-zinc-900 dark:hover:text-zinc-200";
@@ -62,27 +80,61 @@ function getServerScrollSnapshot() {
 }
 
 export function SiteFooter() {
+  const router = useRouter();
   const [copied, setCopied] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   const copyTimerRef = useRef<number | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const commandRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const scrollProgress = useSyncExternalStore(
     subscribeScroll,
     getScrollSnapshot,
     getServerScrollSnapshot,
   );
 
+  const filteredCommands = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    if (!term) return COMMANDS;
+    return COMMANDS.filter((command) =>
+      `${command.label} ${command.keywords}`.toLowerCase().includes(term),
+    );
+  }, [query]);
+
+  const closeDock = useCallback(() => {
+    setDockOpen(false);
+    setQuery("");
+    setActiveIndex(0);
+  }, []);
+
+  const openDock = useCallback(() => {
+    setQuery("");
+    setActiveIndex(0);
+    setDockOpen(true);
+  }, []);
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "/" && !isTypingTarget(event.target)) {
         event.preventDefault();
-        setDockOpen(true);
+        openDock();
       }
-      if (event.key === "Escape") setDockOpen(false);
+      if (event.key === "Escape") closeDock();
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [closeDock, openDock]);
+
+  useEffect(() => {
+    if (!dockOpen) return;
+    inputRef.current?.focus();
+  }, [dockOpen]);
+
+  useEffect(() => {
+    commandRefs.current[activeIndex]?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex]);
 
   useEffect(() => {
     return () => {
@@ -107,6 +159,62 @@ export function SiteFooter() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   }, []);
+
+  const runCommand = useCallback(
+    async (command: Command) => {
+      closeDock();
+      if (command.href) {
+        router.push(command.href);
+        return;
+      }
+      if (command.action === "copy-email") {
+        await copyEmail();
+        return;
+      }
+      if (command.action === "theme") {
+        document
+          .querySelector<HTMLButtonElement>("[data-command-theme-toggle]")
+          ?.click();
+        return;
+      }
+      if (command.action === "top") {
+        scrollToTop();
+      }
+    },
+    [closeDock, copyEmail, router, scrollToTop],
+  );
+
+  const onSearchKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (filteredCommands.length) {
+          setActiveIndex((current) => (current + 1) % filteredCommands.length);
+        }
+        return;
+      }
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (filteredCommands.length) {
+          setActiveIndex((current) =>
+            current === 0 ? filteredCommands.length - 1 : current - 1,
+          );
+        }
+        return;
+      }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        const command = filteredCommands[activeIndex];
+        if (command) void runCommand(command);
+        return;
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDock();
+      }
+    },
+    [activeIndex, closeDock, filteredCommands, runCommand],
+  );
 
   return (
     <>
@@ -150,11 +258,11 @@ export function SiteFooter() {
 
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 text-[11px] text-zinc-500 transition-colors duration-150 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#b98d5f]/40 bg-[#b98d5f]/[0.09] px-2.5 py-1 text-[11px] font-medium text-[#6b4a2b] shadow-[0_2px_10px_rgba(105,70,35,0.08)] transition-all duration-200 hover:border-[#b98d5f]/70 hover:bg-[#b98d5f]/[0.16] dark:border-[#d6bea0]/25 dark:bg-[#d6bea0]/[0.06] dark:text-[#e3d1b8] dark:shadow-[0_2px_10px_rgba(0,0,0,0.2)] dark:hover:border-[#d6bea0]/45 dark:hover:bg-[#d6bea0]/[0.1]"
           >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#b98d5f]/60 motion-reduce:animate-none dark:bg-[#d6bea0]/60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#b98d5f] dark:bg-[#d6bea0]" />
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#b98d5f]/70 motion-reduce:animate-none dark:bg-[#d6bea0]/70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#b98d5f] dark:bg-[#d6bea0]" />
             </span>
             <span>open to interesting work</span>
             <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:max-w-[150px] group-hover:opacity-100 group-focus-visible:max-w-[150px] group-focus-visible:opacity-100">
@@ -164,7 +272,7 @@ export function SiteFooter() {
 
           <button
             type="button"
-            onClick={() => setDockOpen(true)}
+            onClick={openDock}
             className={`hidden items-center gap-1.5 transition-all duration-150 hover:text-zinc-900 dark:hover:text-zinc-200 md:flex ${
               copied ? "pointer-events-none opacity-0" : "opacity-100"
             }`}
@@ -173,7 +281,7 @@ export function SiteFooter() {
             <kbd className="flex h-5 items-center rounded-[6px] bg-zinc-200/70 px-1.5 font-mono text-[11px] leading-none text-zinc-600 dark:bg-white/[0.08] dark:text-zinc-400">
               /
             </kbd>
-            to open the dock
+            to open command bar
           </button>
         </div>
 
@@ -188,7 +296,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={friend.label}
-                  className="group relative block size-7 rounded-full bg-zinc-200 ring-2 ring-[var(--page-bg)] transition-transform duration-150 ease-out hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 motion-reduce:transform-none dark:bg-zinc-800 dark:ring-[var(--page-bg)]"
+                  className="group relative block size-7 rounded-full bg-zinc-200 ring-2 ring-[var(--page-bg)] transition-all duration-200 ease-out hover:z-10 hover:-translate-y-1 hover:scale-105 hover:shadow-[0_8px_18px_rgba(60,45,30,0.18)] focus-visible:z-10 focus-visible:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none dark:bg-zinc-800 dark:ring-[var(--page-bg)]"
                 >
                   <Image
                     src={`https://github.com/${friend.login}.png?size=64`}
@@ -200,7 +308,11 @@ export function SiteFooter() {
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 font-mono text-[11px] text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-zinc-100 dark:text-zinc-900"
+                    className="pointer-events-none absolute bottom-full left-1/2 h-2 w-px -translate-x-1/2 bg-gradient-to-t from-[#b98d5f]/80 to-transparent opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 dark:from-[#d6bea0]/80"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-black/[0.06] bg-zinc-900 px-2 py-1 font-mono text-[11px] text-white opacity-0 shadow-lg transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:border-white/[0.1] dark:bg-zinc-100 dark:text-zinc-900"
                   >
                     {friend.label}
                   </span>
@@ -250,27 +362,89 @@ export function SiteFooter() {
       {dockOpen ? (
         <div
           role="dialog"
-          aria-label="Quick links"
-          className="fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-[#171717]/95"
+          aria-label="Command bar"
+          className="fixed bottom-6 left-1/2 z-[70] w-[min(92vw,480px)] -translate-x-1/2 overflow-hidden rounded-2xl border border-black/10 bg-[var(--surface-bg)]/95 shadow-[0_18px_60px_rgba(30,22,14,0.22)] backdrop-blur-md dark:border-white/10 dark:bg-[#171717]/95"
         >
-          {DOCK_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setDockOpen(false)}
-              className="rounded-lg px-3 py-1.5 text-[12px] text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+          <div className="flex items-center gap-2 border-b border-black/[0.07] px-3 py-2.5 dark:border-white/[0.08]">
+            <span className="font-mono text-[12px] text-zinc-400">/</span>
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActiveIndex(0);
+              }}
+              onKeyDown={onSearchKeyDown}
+              placeholder="Search commands..."
+              aria-label="Search commands"
+              role="combobox"
+              aria-expanded="true"
+              aria-controls="footer-command-list"
+              aria-activedescendant={
+                filteredCommands[activeIndex]
+                  ? `footer-command-${filteredCommands[activeIndex].id}`
+                  : undefined
+              }
+              className="w-full bg-transparent text-[13px] text-zinc-800 outline-none placeholder:text-zinc-400 dark:text-zinc-100"
+            />
+            <button
+              type="button"
+              onClick={closeDock}
+              aria-label="Close command bar"
+              className="grid size-7 place-items-center rounded-lg text-zinc-500 transition-colors hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
             >
-              {item.label}
-            </Link>
-          ))}
-          <button
-            type="button"
-            aria-label="Close dock"
-            onClick={() => setDockOpen(false)}
-            className="grid size-7 place-items-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div
+            id="footer-command-list"
+            role="listbox"
+            aria-label="Commands"
+            className="max-h-72 overflow-y-auto p-1.5"
           >
-            <X className="size-3.5" aria-hidden="true" />
-          </button>
+            {filteredCommands.length === 0 ? (
+              <p className="px-3 py-6 text-center text-[12px] text-zinc-400">
+                No matching commands
+              </p>
+            ) : (
+              filteredCommands.map((command, index) => (
+                <button
+                  key={command.id}
+                  id={`footer-command-${command.id}`}
+                  ref={(element) => {
+                    commandRefs.current[index] = element;
+                  }}
+                  type="button"
+                  role="option"
+                  aria-selected={index === activeIndex}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => void runCommand(command)}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12px] transition-colors ${
+                    index === activeIndex
+                      ? "bg-zinc-100 text-zinc-900 dark:bg-white/[0.08] dark:text-zinc-100"
+                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-white/[0.04]"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] opacity-50">
+                      {command.href ? "↗" : command.action === "copy-email" ? "@" : "•"}
+                    </span>
+                    {command.label}
+                  </span>
+                  <span className="flex items-center gap-2 font-mono text-[10px] opacity-45">
+                    {command.hint ? <span>{command.hint}</span> : null}
+                    {index === activeIndex ? <span>↵</span> : null}
+                  </span>
+                </button>
+              ))
+            )}
+          </div>
+
+          <div className="flex items-center justify-between border-t border-black/[0.07] px-3 py-2 font-mono text-[10px] text-zinc-400 dark:border-white/[0.08]">
+            <span>↑↓ navigate · ↵ run · esc close</span>
+            <span>{filteredCommands.length} commands</span>
+          </div>
         </div>
       ) : null}
     </>
