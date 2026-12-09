@@ -14,6 +14,7 @@ import { FileText, Boxes } from "lucide-react";
 import { StackSection } from "@/components/StackSection";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { WelcomeBubble } from "@/components/WelcomeBubble";
+import { DottedDivider } from "@/components/DottedDivider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, profilePageNode } from "@/lib/seo/schema";
 
@@ -164,6 +165,8 @@ export default function Home() {
           </div>
         </div>
 
+        <DottedDivider />
+
         {/* Experiences */}
         <div id="experience" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           <div className="py-2 relative">
@@ -188,6 +191,8 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        <DottedDivider />
 
         {/* Projects */}
         <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24">
@@ -215,13 +220,19 @@ export default function Home() {
           </div>
         </div>
 
+        <DottedDivider />
+
         {/* Github Graph */}
         <DeferredGithubGraph />
+
+        <DottedDivider />
 
         {/* Open Source Contributions */}
         <div id="opensource" className="scroll-mt-24">
           <OpenSourceOrgs />
         </div>
+
+        <DottedDivider />
 
         {/* Stack */}
         <div id="skills" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
