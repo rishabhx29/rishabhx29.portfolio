@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blogsData";
+import { libraryItems } from "@/data/libraryData";
 import { projectsData } from "@/data/projectsData";
 import { absoluteUrl } from "@/lib/site";
 import { toIsoDate } from "@/lib/seo/schema";
@@ -12,7 +13,7 @@ import { toIsoDate } from "@/lib/seo/schema";
  * every URL had changed every time the sitemap was fetched. Engines learn to
  * ignore a `lastmod` that is always "now", so the signal was worth nothing.
  */
-const SITE_CONTENT_UPDATED = "2026-12-07";
+const SITE_CONTENT_UPDATED = "2026-12-10";
 
 /** Newest article date, used as the freshness signal for the writing hub. */
 function latestPostDate(): string {
@@ -77,6 +78,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: absoluteUrl("/library"),
+      lastModified: siteUpdated,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: absoluteUrl("/library/reading"),
+      lastModified: siteUpdated,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: absoluteUrl("/library/watching"),
+      lastModified: siteUpdated,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
   ];
 
   const projectPages: MetadataRoute.Sitemap = projectsData.map((project) => ({
@@ -94,5 +113,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...projectPages, ...blogPages];
+  const libraryPages: MetadataRoute.Sitemap = libraryItems.map((item) => ({
+    url: absoluteUrl(`/library/${item.kind}/${item.slug}`),
+    lastModified: siteUpdated,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticPages, ...projectPages, ...blogPages, ...libraryPages];
 }

@@ -5,7 +5,7 @@ import { PlaygroundBento } from "@/components/playground/PlaygroundBento";
 export const metadata: Metadata = {
   title: "Playground — Off the Clock",
   description:
-    "A bento of experiments, field notes, side quests, and small detours by Rishabh Tripathi.",
+    "An interactive desk of experiments, field notes, side quests, and small detours by Rishabh Tripathi.",
   alternates: {
     canonical: "/playground",
   },
