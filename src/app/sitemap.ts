@@ -13,7 +13,7 @@ import { toIsoDate } from "@/lib/seo/schema";
  * every URL had changed every time the sitemap was fetched. Engines learn to
  * ignore a `lastmod` that is always "now", so the signal was worth nothing.
  */
-const SITE_CONTENT_UPDATED = "2026-12-10";
+const SITE_CONTENT_UPDATED = "2026-12-11";
 
 /** Newest article date, used as the freshness signal for the writing hub. */
 function latestPostDate(): string {
@@ -35,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: siteUpdated,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: absoluteUrl("/about"),
+      lastModified: siteUpdated,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: absoluteUrl("/projects"),

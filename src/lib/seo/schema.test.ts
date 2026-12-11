@@ -7,6 +7,7 @@ import {
   countWords,
   faqPageNode,
   graph,
+  personNode,
   toIsoDate,
   toIsoDuration,
 } from "./schema";
@@ -157,6 +158,35 @@ describe("faqPageNode", () => {
     expect(questions[0]["@type"]).toBe("Question");
     expect(questions[0].name).toBe("Who?");
     expect(questions[0].acceptedAnswer.text).toBe("Rishabh.");
+  });
+});
+
+describe("personNode", () => {
+  const node = personNode();
+
+  it("identifies the VIT Chennai education for entity disambiguation", () => {
+    const alumniOf = node.alumniOf as { "@type": string; name: string };
+    expect(alumniOf["@type"]).toBe("CollegeOrUniversity");
+    expect(alumniOf.name).toContain("Vellore Institute of Technology");
+  });
+
+  it("does not claim a stale employer", () => {
+    expect(node.worksFor).toBeUndefined();
+  });
+
+  it("disambiguates from other people with the same name", () => {
+    expect(node.disambiguatingDescription).toContain("VIT Chennai");
+    expect(node.disambiguatingDescription).toContain("rishabhx29");
+    const alternateName = node.alternateName as string[];
+    expect(alternateName).toContain("Rishabh Tripathi VIT Chennai");
+    expect(node.email).toContain("@gmail.com");
+  });
+
+  it("links every public profile via sameAs", () => {
+    const sameAs = node.sameAs as string[];
+    expect(sameAs).toContain("https://github.com/rishabhx29");
+    expect(sameAs).toContain("https://leetcode.com/u/Rishabh2903");
+    expect(sameAs.some((url) => url.includes("linkedin.com"))).toBe(true);
   });
 });
 

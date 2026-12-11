@@ -69,6 +69,20 @@ export const metadata: Metadata = {
       "en-US": "/",
       "x-default": "/",
     },
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
+  // Set GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION in the deployment
+  // env (Vercel) to emit these tags. Bing ownership also feeds ChatGPT/Copilot
+  // search, which index from Bing — a Google-only setup misses that surface.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
   robots: {
     index: true,
@@ -106,6 +120,11 @@ export const metadata: Metadata = {
   other: {
     // Tells AI answer engines the canonical summary they may quote.
     "ai-content-summary": siteDescription,
+    // Legacy geo tags: ignored by Google ranking, still read by some local
+    // answer engines and directories when resolving "near Pune / VIT Chennai".
+    "geo.region": "IN-MH",
+    "geo.placename": "Pune, India",
+    classification: "portfolio",
   },
 };
 

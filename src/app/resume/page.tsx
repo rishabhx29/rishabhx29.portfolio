@@ -14,14 +14,14 @@ const resumePath = "/Rishabh-Tripathi-Resume.pdf";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Professional resume and qualifications of Rishabh Tripathi (rishabhx29), full-stack software engineer specializing in React, Next.js, TypeScript, and Node.js.",
+    "Resume of Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. 15 PRs merged into Mantine, T3 Code and Celery; full-stack engineer in Rust, Python and TypeScript.",
   alternates: {
     canonical: "/resume",
   },
   openGraph: {
     title: "Resume | Rishabh Tripathi Portfolio",
     description:
-      "Professional resume and qualifications of Rishabh Tripathi (rishabhx29), full-stack software engineer.",
+      "Resume of Rishabh Tripathi (rishabhx29), B.Tech CSE (AI & Robotics) at VIT Chennai (CGPA 9.01/10) and full-stack software engineer.",
     url: "/resume",
   },
 };

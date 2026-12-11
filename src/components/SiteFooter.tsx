@@ -321,8 +321,11 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <nav aria-label="Footer links" className="flex items-center gap-2.5">
+          <nav aria-label="Footer links" className="flex flex-wrap items-center gap-2.5">
+            <Link href="/about" className={HOVER_LINK}>About</Link>
             <Link href="/projects" className={HOVER_LINK}>Projects</Link>
+            <Link href="/experience" className={HOVER_LINK}>Experience</Link>
+            <Link href="/blogs" className={HOVER_LINK}>Writing</Link>
             <Link href="/resume" className={HOVER_LINK}>Resume</Link>
           </nav>
 

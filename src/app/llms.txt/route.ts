@@ -1,7 +1,7 @@
 import { allBlogPosts } from "@/data/blogsData";
 import { projectsData } from "@/data/projectsData";
 import { experiences } from "@/data/experienceData";
-import { absoluteUrl, siteDescription, siteName, siteSocials, siteUrl } from "@/lib/site";
+import { absoluteUrl, siteDescription, siteEducation, siteLocation, siteName, siteSocials, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -21,7 +21,7 @@ export function GET() {
   lines.push(`> ${siteDescription}`);
   lines.push("");
   lines.push(
-    `${siteName} (online handle: rishabhx29) is a full-stack software engineer and open-source contributor. This is his official portfolio: project write-ups, engineering experience, open-source contributions, a resume, and long-form writing.`,
+    `${siteName} (online handle: rishabhx29) is a B.Tech CSE (AI & Robotics) student at VIT Chennai and a full-stack software engineer and open-source contributor. This is his official portfolio: project write-ups, engineering experience, open-source contributions, a resume, and long-form writing.`,
   );
   lines.push("");
 
@@ -30,17 +30,27 @@ export function GET() {
   lines.push(`- Name: ${siteName}`);
   lines.push("- Also known as: rishabhx29, Rishabh");
   lines.push("- Role: Full-Stack Software Engineer");
+  lines.push(
+    `- Education: ${siteEducation.degree} at ${siteEducation.university} (${siteEducation.shortName}), ${siteEducation.period}, CGPA ${siteEducation.cgpa}`,
+  );
+  lines.push(`- Location: ${siteLocation}`);
   lines.push("- Focus: web applications, developer tools, local-first and offline AI products");
   lines.push(
-    "- Core stack: React, Next.js, TypeScript, Node.js, Tailwind CSS, Rust, Tauri, Electron, SQLite",
+    "- Core stack: TypeScript, Python 3.12, Rust, C++17, React 19, Next.js, Node.js, FastAPI, PostgreSQL, AWS, Tauri, SQLite",
   );
-  lines.push("- Open source: Project Admin at SSoC, contributor at GSSoC, PRs to Joplin and Sugar Labs Music Blocks");
+  lines.push(
+    "- Open source: 15 PRs merged upstream into Mantine (32k stars), T3 Code (89k stars) and Celery (29k stars); Project Admin at SSoC; contributor at GSSoC",
+  );
+  lines.push("- Competitive programming: 100+ LeetCode problems in C++, weekly contest rating 1,842 (top 4.01% globally)");
   lines.push(`- Website: ${siteUrl.origin}`);
   lines.push("");
 
   lines.push("## Main pages");
   lines.push("");
   lines.push(`- [Home](${absoluteUrl("/")}): profile summary, selected projects, open-source work, and stack.`);
+  lines.push(
+    `- [About](${absoluteUrl("/about")}): who Rishabh Tripathi is — education at VIT Chennai, handle @rishabhx29, profiles, and quick facts.`,
+  );
   lines.push(`- [Projects](${absoluteUrl("/projects")}): every shipped project with write-ups.`);
   lines.push(`- [Experience](${absoluteUrl("/experience")}): roles and open-source leadership.`);
   lines.push(
@@ -78,10 +88,29 @@ export function GET() {
   }
   lines.push("");
 
+  lines.push("## Common questions");
+  lines.push("");
+  lines.push("### Who is Rishabh Tripathi?");
+  lines.push(
+    "Rishabh Tripathi (handle: rishabhx29) is a B.Tech CSE (AI & Robotics) student at VIT Chennai (CGPA 9.01/10) and a full-stack software engineer based in Pune, India. This site, www.rishabhx29.me, is his official portfolio and is distinct from other engineers named Rishabh Tripathi.",
+  );
+  lines.push("");
+  lines.push("### Where does Rishabh Tripathi study?");
+  lines.push(
+    "At Vellore Institute of Technology, Chennai (VIT Chennai), pursuing B.Tech Computer Science & Engineering (AI & Robotics), August 2024 – May 2028, CGPA 9.01/10.00.",
+  );
+  lines.push("");
+  lines.push("### How can I contact Rishabh Tripathi or download his resume?");
+  lines.push(
+    `Contact page: ${absoluteUrl("/contact")}. Resume: ${absoluteUrl("/resume")}. GitHub: ${siteSocials.github}. LinkedIn: ${siteSocials.linkedin}.`,
+  );
+  lines.push("");
+
   lines.push("## Elsewhere");
   lines.push("");
   lines.push(`- GitHub: ${siteSocials.github}`);
   lines.push(`- LinkedIn: ${siteSocials.linkedin}`);
+  lines.push(`- LeetCode: ${siteSocials.leetcode}`);
   lines.push(`- X: ${siteSocials.x}`);
   lines.push("");
 
@@ -91,6 +120,7 @@ export function GET() {
     `- [Full text](${absoluteUrl("/llms-full.txt")}): every article body on one page, for retrieval without crawling.`,
   );
   lines.push(`- [Sitemap](${absoluteUrl("/sitemap.xml")}): all indexable URLs.`);
+  lines.push(`- [RSS feed](${absoluteUrl("/feed.xml")}): latest writing by Rishabh Tripathi.`);
   lines.push("");
 
   return new Response(lines.join("\n"), {

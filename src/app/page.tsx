@@ -14,7 +14,50 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { WelcomeBubble } from "@/components/WelcomeBubble";
 import { DottedDivider } from "@/components/DottedDivider";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { graph, profilePageNode } from "@/lib/seo/schema";
+import { faqPageNode, graph, profilePageNode } from "@/lib/seo/schema";
+
+/**
+ * FAQ entries rendered visibly below and mirrored in FAQPage JSON-LD.
+ * Answers state the facts a searcher (or an answer engine) asks about this
+ * person directly, so keep the visible text and the schema text identical.
+ */
+const faqEntries = [
+  {
+    question: "Who is Rishabh Tripathi?",
+    answer:
+      "Rishabh Tripathi (rishabhx29) is a B.Tech Computer Science & Engineering (AI & Robotics) student at Vellore Institute of Technology, Chennai (VIT Chennai), with a CGPA of 9.01/10. He is a full-stack software engineer and open-source contributor based in Pune, India.",
+  },
+  {
+    question: "Where does Rishabh Tripathi study?",
+    answer:
+      "Rishabh Tripathi studies at Vellore Institute of Technology, Chennai (VIT Chennai), pursuing a B.Tech in Computer Science & Engineering (AI & Robotics) from August 2024 to May 2028. His CGPA is 9.01/10.00, and he has solved 100+ LeetCode problems in C++ with a weekly contest rating of 1,842.",
+  },
+  {
+    question: "Which open-source projects has Rishabh Tripathi contributed to?",
+    answer:
+      "Rishabh Tripathi has 15 pull requests merged into Mantine (32k stars, 7 PRs), T3 Code (89k stars, 5 PRs) and Celery (29k stars, 3 PRs), each fixing a root cause with a regression test. He was also a Project Admin at SSoC and a contributor at GSSoC.",
+  },
+  {
+    question: "What projects has Rishabh Tripathi built?",
+    answer:
+      "He builds local-first and distributed systems, including tessera, a Rust/Tauri local-first search engine for images and documents; edgemem, a disagreement-durable edge memory engine in Python; and lecturelens, a serverless AWS study platform. He also shipped Traceon and VeloKey.",
+  },
+  {
+    question: "What is Rishabh Tripathi's tech stack?",
+    answer:
+      "His core stack is TypeScript, Python 3.12, Rust, C++17, React 19, Next.js, Node.js, FastAPI and PostgreSQL, with AWS (Lambda, API Gateway, SQS, DynamoDB, S3, Cognito), Docker, Jenkins and GitHub Actions for cloud and DevOps.",
+  },
+  {
+    question: "Is rishabhx29.me the official portfolio of Rishabh Tripathi?",
+    answer:
+      "Yes. www.rishabhx29.me is the official portfolio of Rishabh Tripathi, the B.Tech CSE (AI & Robotics) student at VIT Chennai known online as rishabhx29. It is distinct from other engineers who share the name Rishabh Tripathi.",
+  },
+  {
+    question: "How can I contact Rishabh Tripathi or download his resume?",
+    answer:
+      "You can contact Rishabh Tripathi through the contact page at www.rishabhx29.me/contact, connect on LinkedIn or GitHub (@rishabhx29), and download his resume at www.rishabhx29.me/resume.",
+  },
+];
 
 function IntroCopy() {
   return (
@@ -29,8 +72,12 @@ function IntroCopy() {
       <span className="font-medium text-zinc-800 dark:text-zinc-100">
         Mantine, T3Code and Celery
       </span>
-      , served as a Project Admin at SSoC, and contributed through GSSoC. I care
-      about clean, readable code that people enjoy using.
+      , served as a Project Admin at SSoC, and contributed through GSSoC. I&apos;m
+      a B.Tech CSE (AI &amp; Robotics) student at{" "}
+      <span className="font-medium text-zinc-800 dark:text-zinc-100">
+        VIT Chennai
+      </span>{" "}
+      (CGPA 9.01/10). I care about clean, readable code that people enjoy using.
     </>
   );
 }
@@ -62,7 +109,7 @@ export default function Home() {
         </div>
         <h1 className="mt-3 font-serif text-[24px] leading-none tracking-tight text-zinc-900 dark:text-zinc-100 md:text-[30px]">
           Rishabh Tripathi
-          <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29)</span>
+          <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29), VIT Chennai</span>
         </h1>
         <div className="mt-1.5 flex flex-col">
           <RoleRotator />
@@ -241,6 +288,22 @@ export default function Home() {
           <StackSection />
         </div>
 
+        <DottedDivider />
+
+        {/* FAQ — answer-first facts about Rishabh Tripathi; mirrored in
+            FAQPage JSON-LD below so the visible and structured text match. */}
+        <div id="faq" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+          <JsonLd data={graph([faqPageNode(faqEntries)])} />
+          <div className="py-2 relative mt-1">
+            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">FAQ</h2>
+          </div>
+          {faqEntries.map((entry) => (
+            <div key={entry.question} className="mt-3">
+              <h3 className="text-[14px] font-medium text-zinc-800 dark:text-zinc-100">{entry.question}</h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">{entry.answer}</p>
+            </div>
+          ))}
+        </div>
 
         {/* Quote Section — oversized serif quote with a decorative quote mark.
             The dashed rule anchors it like the reference block without turning

@@ -53,14 +53,28 @@ export const siteShortName = "Rishabh Portfolio";
 
 export const siteHandle = "@RishabhTri8805";
 
-export const siteTitle = "Rishabh Portfolio | Rishabh Tripathi — Full-Stack Software Engineer";
+export const siteTitle = "Rishabh Tripathi Portfolio | VIT Chennai CSE (AI & Robotics)";
 
 export const siteDescription =
-  "Official portfolio of Rishabh Tripathi (rishabhx29) — Full-stack software engineer & open-source developer. Building scalable web applications, developer tools (Traceon, VeloKey, Tessera, Mitra), and high-performance user interfaces.";
+  "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 15 PRs merged into Mantine, T3 Code and Celery.";
 
 /** One-line entity summary reused by JSON-LD, llms.txt and social cards. */
 export const siteTagline =
-  "Full-stack software engineer building fast, dependable web products and developer tools.";
+  "B.Tech CSE (AI & Robotics) student at VIT Chennai (CGPA 9.01/10) building full-stack, local-first and distributed systems in Rust, Python and TypeScript.";
+
+/** Education facts reused by JSON-LD (`alumniOf`) and llms.txt — keep in sync with the resume. */
+export const siteEducation = {
+  university: "Vellore Institute of Technology, Chennai",
+  shortName: "VIT Chennai",
+  degree: "B.Tech, Computer Science & Engineering (AI & Robotics)",
+  cgpa: "9.01 / 10.00",
+  period: "Aug 2024 – May 2028",
+} as const;
+
+export const siteLocation = "Pune, India";
+
+/** Public contact email (mirrors the footer `mailto:`); reused by Person schema. */
+export const siteEmail = "rishabh.j.tripathi2903@gmail.com";
 
 export const siteLocale = "en_US";
 
@@ -69,6 +83,7 @@ export const siteLanguage = "en-US";
 export const siteSocials = {
   github: "https://github.com/rishabhx29",
   linkedin: "https://www.linkedin.com/in/rishabh-tripathi-728a77317",
+  leetcode: "https://leetcode.com/u/Rishabh2903",
   x: "https://x.com/RishabhTri8805",
 } as const;
 
@@ -95,6 +110,13 @@ export const siteKeywords = [
   "open-source contributor portfolio",
   "SSoC Project Admin",
   "GSSoC Contributor",
+  "Rishabh Tripathi VIT Chennai",
+  "Rishabh VIT Chennai",
+  "Rishabh Tripathi resume",
+  "rishabhx29 resume",
+  "VIT Chennai CSE",
+  "Mantine contributor",
+  "Celery contributor",
 ];
 
 /**
@@ -106,4 +128,5 @@ export const schemaIds = {
   website: absoluteUrl("/#website"),
   organization: absoluteUrl("/#organization"),
   profilePage: absoluteUrl("/#profilepage"),
+  aboutPage: absoluteUrl("/about#aboutpage"),
 } as const;

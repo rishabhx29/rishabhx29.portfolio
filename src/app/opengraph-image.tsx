@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Rishabh Tripathi — Full-stack engineer and open-source contributor";
+export const alt =
+  "Rishabh Tripathi — B.Tech CSE (AI & Robotics) at VIT Chennai, full-stack engineer and open-source contributor";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const runtime = "nodejs";
@@ -174,10 +175,10 @@ export default async function OpenGraphImage() {
             Rishabh Tripathi
           </div>
           <div style={{ display: "flex", fontSize: 30, color: "#3f3f46", lineHeight: 1.25 }}>
-            Full-stack engineer · Open-source contributor
+            B.Tech CSE (AI &amp; Robotics) · VIT Chennai
           </div>
           <div style={{ display: "flex", fontSize: 22, color: "#71717a" }}>
-            20 · Pune, India
+            Full-stack engineer · Pune, India · @rishabhx29
           </div>
         </div>
 

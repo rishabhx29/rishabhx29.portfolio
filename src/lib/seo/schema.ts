@@ -13,7 +13,7 @@
  * property names at test time without contorting the builders.
  */
 
-import { absoluteUrl, schemaIds, siteDescription, siteHandle, siteLanguage, siteName, siteShortName, siteSocials, siteUrl, siteTagline } from "@/lib/site";
+import { absoluteUrl, schemaIds, siteDescription, siteEducation, siteEmail, siteHandle, siteLanguage, siteName, siteShortName, siteSocials, siteUrl, siteTagline } from "@/lib/site";
 import type { Blog } from "@/data/blogsData";
 
 export type SchemaNode = Record<string, unknown>;
@@ -41,8 +41,24 @@ export function personNode(): SchemaNode {
     name: siteName,
     givenName: "Rishabh",
     familyName: "Tripathi",
-    alternateName: ["Rishabh", "rishabhx29", "Rishabh Tripathi Portfolio"],
+    alternateName: [
+      "Rishabh",
+      "rishabhx29",
+      "Rishabh Tripathi Portfolio",
+      "Rishabh VIT Chennai",
+      "Rishabh Tripathi VIT Chennai",
+    ],
+    // Several unrelated engineers share this name; pin this entity to the
+    // VIT Chennai student so answer engines stop merging them into one person.
+    disambiguatingDescription:
+      "B.Tech CSE (AI & Robotics) student at VIT Chennai, known online as rishabhx29 — distinct from other people named Rishabh Tripathi.",
     url: siteUrl.origin,
+    email: siteEmail,
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "handle",
+      value: "rishabhx29",
+    },
     mainEntityOfPage: schemaIds.profilePage,
     image: {
       "@type": "ImageObject",
@@ -62,6 +78,10 @@ export function personNode(): SchemaNode {
       "Node.js",
       "Tailwind CSS",
       "Rust",
+      "Python",
+      "Amazon Web Services (AWS)",
+      "System Design",
+      "Competitive Programming",
       "Data Structures and Algorithms",
       "Open Source Software",
       "System Architecture",
@@ -71,13 +91,28 @@ export function personNode(): SchemaNode {
       "@type": "Occupation",
       name: "Full-Stack Software Engineer",
       occupationalCategory: "15-1254.00",
-      skills: "React, Next.js, TypeScript, Node.js, Rust, Tailwind CSS",
+      skills: "React, Next.js, TypeScript, Node.js, Rust, Python, Tailwind CSS, AWS",
     },
-    worksFor: {
-      "@type": "Organization",
-      name: "Ecera System Private Ltd.",
+    // Education, not current employment: the Ecera internship ended in Aug 2026,
+    // so `worksFor` would make answer engines report a stale employer.
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: siteEducation.university,
+      alternateName: siteEducation.shortName,
+      description: `${siteEducation.degree}, ${siteEducation.period}, CGPA ${siteEducation.cgpa}`,
     },
-    sameAs: [siteSocials.github, siteSocials.linkedin, siteSocials.x],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Pune",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    award: [
+      "Smart India Hackathon 2025",
+      "GitHub Pull Shark",
+      "GitHub Pair Extraordinaire",
+    ],
+    sameAs: [siteSocials.github, siteSocials.linkedin, siteSocials.leetcode, siteSocials.x],
   };
 }
 
@@ -98,7 +133,7 @@ export function organizationNode(): SchemaNode {
       caption: `${PUBLISHER_NAME} logo`,
     },
     founder: { "@id": schemaIds.person },
-    sameAs: [siteSocials.github, siteSocials.linkedin, siteSocials.x],
+    sameAs: [siteSocials.github, siteSocials.linkedin, siteSocials.leetcode, siteSocials.x],
   };
 }
 
@@ -134,6 +169,24 @@ export function profilePageNode(): SchemaNode {
     mainEntity: { "@id": schemaIds.person },
     inLanguage: siteLanguage,
     primaryImageOfPage: { "@id": absolute("/Rishabh-Avatar.jpg#image") },
+    dateModified: "2026-12-11",
+  };
+}
+
+/** Dedicated identity page at `/about` — the landing target for name searches. */
+export function aboutPageNode(): SchemaNode {
+  const url = absolute("/about");
+  return {
+    "@type": "AboutPage",
+    "@id": schemaIds.aboutPage,
+    url,
+    name: `About ${siteName} — Rishabh Tripathi, VIT Chennai`,
+    description: siteDescription,
+    isPartOf: { "@id": schemaIds.website },
+    about: { "@id": schemaIds.person },
+    mainEntity: { "@id": schemaIds.person },
+    inLanguage: siteLanguage,
+    dateModified: "2026-12-11",
   };
 }
 

@@ -27,11 +27,27 @@ export async function generateMetadata({
     return { title: "Shelf item not found" };
   }
 
+  const description = `${item.note} — on Rishabh Tripathi's ${item.kind} shelf (${item.subtitle}).`;
+  const url = `/library/${item.kind}/${item.slug}`;
+
   return {
     title: `${item.title} — Library`,
-    description: `${item.title} on Rishabh's ${item.kind} shelf.`,
+    description,
     alternates: {
-      canonical: `/library/${item.kind}/${item.slug}`,
+      canonical: url,
+    },
+    openGraph: {
+      title: `${item.title} — Library | Rishabh Tripathi Portfolio`,
+      description,
+      url,
+      type: "website",
+      ...(item.image ? { images: [{ url: item.image, alt: `${item.title} cover` }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${item.title} — Library`,
+      description,
+      ...(item.image ? { images: [item.image] } : {}),
     },
   };
 }

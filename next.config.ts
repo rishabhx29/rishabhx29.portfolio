@@ -45,6 +45,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Agent/answer-engine discovery: advertise the machine-readable
+        // site summaries from the homepage without any extra fetch.
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="describedby"; type="text/plain", </feed.xml>; rel="alternate"; type="application/rss+xml"',
+          },
+        ],
+      },
+      {
         source: "/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico|woff|woff2)",
         headers: [
           {

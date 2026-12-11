@@ -4,12 +4,12 @@ import { siteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Engineering experience, roles, and open-source leadership by Rishabh Tripathi (rishabhx29) — Software Developer Intern at Ecera System, SSoC Project Admin, and GSSoC Contributor.",
+    "Engineering experience of Rishabh Tripathi (rishabhx29), B.Tech CSE (AI & Robotics) student at VIT Chennai — Software Developer Intern at Ecera System, SSoC Project Admin, and GSSoC Contributor.",
   alternates: { canonical: "/experience" },
   openGraph: {
     title: "Experience | Rishabh Tripathi Portfolio",
     description:
-      "Engineering experience, roles, and open-source leadership by full-stack developer Rishabh Tripathi.",
+      "Engineering experience, roles, and open-source leadership by Rishabh Tripathi, full-stack developer and VIT Chennai CSE student.",
     url: "/experience",
   },
 };

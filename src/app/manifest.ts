@@ -2,10 +2,11 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Rishabh Portfolio | Rishabh Tripathi",
+    id: "/",
+    name: "Rishabh Tripathi Portfolio | VIT Chennai",
     short_name: "Rishabh Portfolio",
     description:
-      "Official portfolio of Rishabh Tripathi (rishabhx29), full-stack software engineer and open-source developer.",
+      "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 15 PRs merged into Mantine, T3 Code and Celery.",
     start_url: "/",
     display: "standalone",
     background_color: "#0f0f10",
