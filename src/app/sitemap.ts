@@ -96,12 +96,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.6,
     },
-    {
-      url: absoluteUrl("/library/watching"),
-      lastModified: siteUpdated,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
   ];
 
   const projectPages: MetadataRoute.Sitemap = projectsData.map((project) => ({

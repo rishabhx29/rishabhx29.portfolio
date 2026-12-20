@@ -1,6 +1,6 @@
-export type LibraryKind = "reading" | "watching";
+export type LibraryKind = "reading";
 export type LibrarySection = "now" | "completed" | "next";
-export type LibraryStatus = "Reading" | "Watching" | "Queued" | "Finished";
+export type LibraryStatus = "Reading" | "Queued" | "Finished";
 
 export type LibraryItem = {
   slug: string;
@@ -42,30 +42,6 @@ export const libraryItems: LibraryItem[] = [
     cover: "linear-gradient(150deg, #1f1113 0%, #4b1d20 52%, #8e2f32 100%)",
     image: "/library/designing-data-intensive-applications.jpg",
     accent: "#e05a4f",
-  },
-  {
-    slug: "currently-watching",
-    kind: "watching",
-    section: "now",
-    title: "Currently watching",
-    subtitle: "On screen",
-    status: "Watching",
-    meta: "Add a show or film",
-    note: "Add a note about what you are watching right now.",
-    cover: "linear-gradient(150deg, #1a1026 0%, #3a2453 50%, #6b4d7a 100%)",
-    accent: "#d0b6e0",
-  },
-  {
-    slug: "next-episode",
-    kind: "watching",
-    section: "next",
-    title: "Next episode",
-    subtitle: "Up next",
-    status: "Queued",
-    meta: "Add a show or film",
-    note: "A spot for the next thing on the watchlist.",
-    cover: "linear-gradient(150deg, #0d1f24 0%, #1f3f46 48%, #3f6d6a 100%)",
-    accent: "#9ed1c4",
   },
 ];
 

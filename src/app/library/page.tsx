@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LibraryHub } from "@/components/library/LibraryHub";
 
 export const metadata: Metadata = {
-  title: "Library — Reading & Watching",
+  title: "Reading — Library",
   description:
-    "What Rishabh is reading, what he is watching, and the shelf that keeps growing.",
+    "What Rishabh is reading right now and what is next on the shelf.",
   alternates: {
     canonical: "/library",
   },

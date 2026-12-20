@@ -5,7 +5,6 @@ import {
   breadcrumbNode,
   collectionPageNode,
   countWords,
-  faqPageNode,
   graph,
   personNode,
   toIsoDate,
@@ -142,22 +141,6 @@ describe("collectionPageNode", () => {
     const list = node.mainEntity as { numberOfItems: number; itemListElement: { position: number }[] };
     expect(list.numberOfItems).toBe(2);
     expect(list.itemListElement.map((item) => item.position)).toEqual([1, 2]);
-  });
-});
-
-describe("faqPageNode", () => {
-  it("maps each entry to a Question with an accepted answer", () => {
-    const node = faqPageNode([{ question: "Who?", answer: "Rishabh." }]);
-    const questions = node.mainEntity as {
-      "@type": string;
-      name: string;
-      acceptedAnswer: { "@type": string; text: string };
-    }[];
-
-    expect(questions).toHaveLength(1);
-    expect(questions[0]["@type"]).toBe("Question");
-    expect(questions[0].name).toBe("Who?");
-    expect(questions[0].acceptedAnswer.text).toBe("Rishabh.");
   });
 });
 

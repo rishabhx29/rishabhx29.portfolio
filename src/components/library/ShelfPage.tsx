@@ -18,7 +18,6 @@ const COPY: Record<
     title: string;
     description: string;
     sections: Array<{ key: LibrarySection; label: string }>;
-    other: { href: string; label: string };
   }
 > = {
   reading: {
@@ -30,18 +29,6 @@ const COPY: Record<
       { key: "completed", label: "Completed" },
       { key: "next", label: "Next on the shelf" },
     ],
-    other: { href: "/library/watching", label: "Watching shelf" },
-  },
-  watching: {
-    title: "Watching.",
-    description:
-      "What's on screen now, what's finished, and what's next in the queue.",
-    sections: [
-      { key: "now", label: "Watching now" },
-      { key: "completed", label: "Completed" },
-      { key: "next", label: "Next on the shelf" },
-    ],
-    other: { href: "/library/reading", label: "Reading shelf" },
   },
 };
 
@@ -184,13 +171,6 @@ export function ShelfPage({ kind }: Readonly<{ kind: LibraryKind }>) {
           <p className="font-mono text-[10px] font-medium tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
             library / {kind}
           </p>
-          <Link
-            href={copy.other.href}
-            className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.1em] text-zinc-400 transition-colors hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200"
-          >
-            {copy.other.label.toUpperCase()}
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </Link>
         </div>
         <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] text-zinc-950 dark:text-zinc-50 sm:text-[50px]">
           {copy.title}

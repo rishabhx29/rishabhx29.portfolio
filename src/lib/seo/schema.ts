@@ -441,36 +441,6 @@ export function collectionPageNode({
   };
 }
 
-/* --------------------------------------------------------------------- FAQ */
-
-export interface FaqEntry {
-  question: string;
-  answer: string;
-}
-
-/**
- * FAQPage node. Answers must be visible on the page — schema that describes
- * content the user cannot see violates Google's structured-data policy.
- */
-export function faqPageNode(entries: FaqEntry[]): SchemaNode {
-  return {
-    "@type": "FAQPage",
-    "@id": `${siteUrl.origin}/#faq`,
-    inLanguage: siteLanguage,
-    about: { "@id": schemaIds.person },
-    isPartOf: { "@id": schemaIds.website },
-    mainEntity: entries.map((entry) => ({
-      "@type": "Question",
-      name: entry.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: entry.answer,
-        author: { "@id": schemaIds.person },
-      },
-    })),
-  };
-}
-
 /** Contact-point detail reused by the contact page. */
 export function contactPageNode(path = "/contact"): SchemaNode {
   const url = absolute(path);

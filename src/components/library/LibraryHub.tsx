@@ -22,30 +22,22 @@ export function LibraryHub() {
 
       <header className="mt-14 max-w-[680px]">
         <p className="font-mono text-[10px] font-medium tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
-          library / off-screen
+          library / reading
         </p>
         <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] text-zinc-950 dark:text-zinc-50 sm:text-[50px]">
           Library.
         </h1>
         <p className="mt-4 max-w-[540px] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-          Two shelves: what I&apos;m reading and what I&apos;m watching. Hover
-          to pull one out.
+          What I&apos;m reading now and what&apos;s queued up next on the shelf.
         </p>
       </header>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-10 max-w-[460px]">
         <ShelfPreview
           kind="reading"
           label="Reading."
           description="Now, completed, and next on the shelf."
           href="/library/reading"
-          size="large"
-        />
-        <ShelfPreview
-          kind="watching"
-          label="Watching."
-          description="On screen, completed, and next in the queue."
-          href="/library/watching"
           size="large"
         />
       </div>

@@ -13,10 +13,44 @@ function SectionLabel({ children }: Readonly<{ children: ReactNode }>) {
   );
 }
 
+function isPlaceholderItem(meta: string) {
+  return meta.toLowerCase().startsWith("add a ");
+}
+
 /** Flat shelf row for the library: covers fanned on the left, marginalia on the right. No nested cards. */
 function ShelfRow({ kind, label, blurb }: Readonly<{ kind: LibraryKind; label: string; blurb: string }>) {
-  const items = getLibraryItems(kind).slice(0, 2);
+  const realItems = getLibraryItems(kind).filter((item) => !isPlaceholderItem(item.meta));
+  const items = realItems.slice(0, 2);
   const rotations = ["-rotate-6", "rotate-3"];
+
+  if (items.length === 0) {
+    return (
+      <Link
+        href={`/library/${kind}`}
+        className="group grid grid-cols-[128px_1fr] items-center gap-5 py-5 sm:grid-cols-[172px_1fr]"
+      >
+        <div className="flex h-[84px] items-center justify-center rounded-[10px] border border-dashed border-black/[0.12] bg-black/[0.015] px-3 text-center transition-colors group-hover:border-black/20 dark:border-white/[0.14] dark:bg-white/[0.02] dark:group-hover:border-white/25 sm:h-[96px]">
+          <span className="font-mono text-[8px] tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
+            QUEUE OPEN
+          </span>
+        </div>
+        <div className="min-w-0">
+          <SectionLabel>{kind}</SectionLabel>
+          <p className="mt-1 flex items-center gap-1.5 text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+            {label}
+            <ArrowUpRight
+              className="h-3.5 w-3.5 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </p>
+          <p className="mt-0.5 text-[12px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+            Nothing logged yet — {blurb.toLowerCase()}
+          </p>
+        </div>
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={`/library/${kind}`}
@@ -90,7 +124,10 @@ export function PlaygroundBento() {
           playground / off the clock
         </p>
         <h1 className="mt-3 max-w-[700px] text-[34px] font-semibold leading-[1.02] tracking-[-0.045em] text-zinc-950 dark:text-zinc-50 sm:text-[48px]">
-          Small experiments, side quests, and the occasional detour.
+          Small experiments, side quests, and the occasional{" "}
+          <span className="font-serif font-normal italic tracking-[-0.02em]">
+            detour.
+          </span>
         </h1>
         <p className="mt-4 max-w-[570px] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
           A desk of things I make when I&apos;m not shipping. Touch things — this page
@@ -110,7 +147,7 @@ export function PlaygroundBento() {
                 Outside the editor
               </p>
               <p className="mt-0.5 text-[12px] text-zinc-500 dark:text-zinc-400">
-                Mountains, hikes, small detours — pinned on the notebook wall.
+                3 previewed here · 7 pinned on the notebook wall.
               </p>
             </div>
             <ArrowUpRight
@@ -210,7 +247,6 @@ export function PlaygroundBento() {
         </div>
         <div className="divide-y divide-black/[0.07] dark:divide-white/[0.08]">
           <ShelfRow kind="reading" label="Reading" blurb="Books, notes, and the next one." />
-          <ShelfRow kind="watching" label="Watching" blurb="Shows, films, and what's next." />
         </div>
       </section>
 
@@ -232,12 +268,12 @@ export function PlaygroundBento() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden h-[64px] w-[52px] -rotate-6 overflow-hidden border-[3px] border-white bg-zinc-200 shadow-lg transition-transform duration-300 group-hover:-rotate-12 group-hover:-translate-y-1 dark:border-zinc-800 sm:block">
             <div className="relative h-full w-full">
-              <Image src="/Playground/1.jpeg" alt="" fill priority className="object-cover" sizes="52px" />
+              <Image src="/Playground/1.jpeg" alt="" fill className="object-cover" sizes="52px" />
             </div>
           </div>
           <div className="hidden h-[64px] w-[52px] rotate-3 overflow-hidden border-[3px] border-white bg-zinc-200 shadow-lg transition-transform duration-300 group-hover:rotate-6 group-hover:-translate-y-1 dark:border-zinc-800 sm:block">
             <div className="relative h-full w-full">
-              <Image src="/Playground/5.jpeg" alt="" fill priority className="object-cover" sizes="52px" />
+              <Image src="/Playground/5.jpeg" alt="" fill className="object-cover" sizes="52px" />
             </div>
           </div>
           <span className="grid h-11 w-11 place-items-center rounded-full border border-black/[0.1] transition-all duration-300 group-hover:border-orange-500/60 group-hover:bg-orange-500 group-hover:text-white dark:border-white/[0.15] dark:group-hover:border-orange-500 dark:group-hover:bg-orange-500">
