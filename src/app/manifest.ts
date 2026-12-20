@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 15 PRs merged into Mantine, T3 Code and Celery.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0f0f10",
-    theme_color: "#0f0f10",
+    background_color: "#f4f1ea",
+    theme_color: "#f4f1ea",
     icons: [
       {
         src: "/icon.png",

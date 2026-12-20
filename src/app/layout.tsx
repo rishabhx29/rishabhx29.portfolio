@@ -43,11 +43,8 @@ const doto = Doto({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f10" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#f4f1ea",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -156,8 +153,8 @@ export default function RootLayout({
         <JsonLd data={siteJsonLd} />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <RightNavbar />

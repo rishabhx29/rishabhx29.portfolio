@@ -18,8 +18,8 @@
    * theme meant hunting through every file and inevitably missing one.
    * Declared once here and consumed as `bg-[var(--...)]`.
    */
-  --page-bg: #f7f5f0;
-  --surface-bg: #fcfaf6;
+  --page-bg: #f4f1ea;
+  --surface-bg: #faf8f3;
 
   --banner-h: 22vh;
   --profile-h: 112px;
@@ -98,16 +98,6 @@
   .banner-music-level {
     animation: none;
     transform: scaleY(0.72);
-  }
-}
-
-.banner-animated {
-  display: block;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .banner-animated {
-    display: none;
   }
 }
 
@@ -204,24 +194,24 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #f7f5f0;
-  --foreground: #1f1d1a;
-  --card: #fcfaf6;
-  --card-foreground: #1f1d1a;
-  --popover: #fcfaf6;
-  --popover-foreground: #1f1d1a;
-  --primary: #1f1d1a;
+  --background: #f4f1ea;
+  --foreground: #1a1815;
+  --card: #faf8f3;
+  --card-foreground: #1a1815;
+  --popover: #faf8f3;
+  --popover-foreground: #1a1815;
+  --primary: #1a1815;
   --primary-foreground: #faf8f3;
-  --secondary: #f1ede6;
-  --secondary-foreground: #1f1d1a;
-  --muted: #ebe5dc;
-  --muted-foreground: #6f655b;
-  --accent: #f1ede6;
-  --accent-foreground: #1f1d1a;
+  --secondary: #ece8df;
+  --secondary-foreground: #1a1815;
+  --muted: #e8e3d9;
+  --muted-foreground: #685f54;
+  --accent: #ece8df;
+  --accent-foreground: #1a1815;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #ddd6cc;
-  --input: #ddd6cc;
-  --ring: #c8beb1;
+  --border: #dcd6ca;
+  --input: #dcd6ca;
+  --ring: #c0b7a8;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -239,14 +229,14 @@
 
 /* Paper-tone remap for the light theme. The site uses zinc utilities widely;
  * scoping overrides here warms text and surfaces without touching every file. */
-html.light .text-zinc-900 { color: #1f1d1a; }
-html.light .text-zinc-800 { color: #2e2a25; }
-html.light .text-zinc-700 { color: #464039; }
-html.light .text-zinc-600 { color: #625a51; }
-html.light .text-zinc-500 { color: #7c7369; }
-html.light .text-zinc-400 { color: #958b80; }
-html.light .bg-zinc-50 { background-color: #f2eee8; }
-html.light .bg-white { background-color: #fdfbf7; }
+html.light .text-zinc-900 { color: #1a1815; }
+html.light .text-zinc-800 { color: #282420; }
+html.light .text-zinc-700 { color: #3f3932; }
+html.light .text-zinc-600 { color: #595147; }
+html.light .text-zinc-500 { color: #70665b; }
+html.light .text-zinc-400 { color: #877d71; }
+html.light .bg-zinc-50 { background-color: #f6f3ec; }
+html.light .bg-white { background-color: #faf8f3; }
 
 .dark {
   /* Dark theme greys. The page sits darker than the panels on it, so the
@@ -402,11 +392,11 @@ body {
 .dark .playground-export-button { background: #f4f4f5; color: #18181b; }
 
 .playground-viewport {
-  background-color: #fafafa;
+  background-color: var(--page-bg);
   background-image:
-    radial-gradient(520px circle at var(--field-x) var(--field-y), rgba(14, 116, 144, .075), transparent 58%),
-    linear-gradient(rgba(113, 113, 122, .10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(113, 113, 122, .10) 1px, transparent 1px);
+    radial-gradient(520px circle at var(--field-x) var(--field-y), rgba(194, 65, 12, .065), transparent 58%),
+    linear-gradient(rgba(120, 100, 76, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 100, 76, .10) 1px, transparent 1px);
   background-position: center, var(--field-grid-x) var(--field-grid-y), var(--field-grid-x) var(--field-grid-y);
   background-repeat: no-repeat, repeat, repeat;
   background-size: auto, var(--field-grid-size) var(--field-grid-size), var(--field-grid-size) var(--field-grid-size);
@@ -414,17 +404,17 @@ body {
 }
 
 .dark .playground-viewport {
-  background-color: #0c0c0f;
+  background-color: var(--page-bg);
   background-image:
-    radial-gradient(540px circle at var(--field-x) var(--field-y), rgba(103, 232, 249, .045), transparent 62%),
-    linear-gradient(rgba(161, 161, 170, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(161, 161, 170, .045) 1px, transparent 1px);
+    radial-gradient(540px circle at var(--field-x) var(--field-y), rgba(234, 88, 12, .06), transparent 62%),
+    linear-gradient(rgba(214, 190, 160, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 190, 160, .055) 1px, transparent 1px);
 }
 
 .playground-scanline {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(8,145,178,.08) 18%, rgba(8,145,178,.55) 50%, rgba(8,145,178,.08) 82%, transparent 100%);
-  animation: field-scan 7s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent 0%, rgba(194,65,12,.06) 18%, rgba(217,119,6,.36) 50%, rgba(194,65,12,.06) 82%, transparent 100%);
+  animation: field-scan 8s ease-in-out infinite;
 }
 
 .playground-layout-button { transition: background-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out; }
@@ -471,11 +461,11 @@ body {
 }
 
 .playground-object-note .playground-object-inner {
-  background-image: linear-gradient(135deg, rgba(8, 145, 178, .04), transparent 42%);
+  background-image: linear-gradient(135deg, rgba(185, 141, 95, .07), transparent 45%);
 }
 
 .dark .playground-object-note .playground-object-inner {
-  background-image: linear-gradient(135deg, rgba(103, 232, 249, .08), transparent 42%);
+  background-image: linear-gradient(135deg, rgba(214, 190, 160, .07), transparent 45%);
 }
 
 .playground-object-achievement .playground-object-inner {
@@ -490,9 +480,9 @@ body {
 }
 
 .playground-orbit {
-  border: 1px solid rgba(8, 145, 178, .18);
+  border: 1px solid rgba(194, 65, 12, .20);
   border-radius: 999px;
-  animation: field-orbit 18s linear infinite;
+  animation: field-orbit 20s linear infinite;
 }
 
 .playground-orbit::before,
@@ -503,8 +493,8 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #0891b2;
-  box-shadow: 0 0 0 4px rgba(8, 145, 178, .10);
+  background: #c2410c;
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, .10);
   content: "";
 }
 
@@ -513,7 +503,10 @@ body {
 .playground-orbit span:nth-child(1) { top: 42%; left: -4px; width: 4px; height: 4px; opacity: .55; }
 .playground-orbit span:nth-child(2) { top: 10px; right: 32px; width: 3px; height: 3px; opacity: .35; }
 .playground-orbit span:nth-child(3) { display: none; }
-.dark .playground-orbit { border-color: rgba(103, 232, 249, .13); opacity: .72; }
+.dark .playground-orbit { border-color: rgba(214, 190, 160, .18); opacity: .78; }
+.dark .playground-orbit::before,
+.dark .playground-orbit::after,
+.dark .playground-orbit span { background: #ea580c; box-shadow: 0 0 0 4px rgba(234, 88, 12, .14); }
 
 @keyframes field-object-arrive {
   from { opacity: 0; filter: blur(5px); transform: translate3d(0, 18px, 0) scale(.975); }
