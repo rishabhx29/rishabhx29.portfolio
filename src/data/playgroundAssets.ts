@@ -22,6 +22,7 @@ export interface WorkbenchObject {
   height: number;
   rotation?: number;
   variant?: "paper" | "polaroid" | "stamp" | "dark";
+  tone?: "cream" | "sand" | "sage" | "slate";
   removable?: boolean;
 }
 
@@ -186,12 +187,12 @@ export const PLAYGROUND_ASSET_CATALOG: PlaygroundAssetCatalogItem[] = [
   {
     id: "gssoc",
     type: "achievement",
-    title: "GSSoC 2024",
+    title: "GSSoC 2026",
     subtitle: "Open-source contributor",
-    src: "/Playground/Gssoc-badge.png",
+    src: "/Playground/Gssoc-badge.webp",
     alt: "GirlScript Summer of Code badge",
-    width: 210,
-    height: 240,
+    width: 196,
+    height: 214,
     variant: "stamp",
   },
   {
@@ -199,21 +200,21 @@ export const PLAYGROUND_ASSET_CATALOG: PlaygroundAssetCatalogItem[] = [
     type: "achievement",
     title: "Social Summer of Code",
     subtitle: "Community engineering",
-    src: "/Playground/ssoc-badge.png",
+    src: "/Playground/ssoc-badge.webp",
     alt: "Social Summer of Code badge",
-    width: 210,
-    height: 240,
+    width: 196,
+    height: 214,
     variant: "stamp",
   },
   {
     id: "shinchan",
     type: "photo",
-    title: "Classified side quest",
-    subtitle: "Found it? Keep it quiet.",
+    title: "Side quest",
+    subtitle: "Keep it quiet.",
     src: "/Playground/SHINCHAN IS HACKER.jpg",
     alt: "Playful Shinchan hacker illustration",
-    width: 200,
-    height: 230,
+    width: 214,
+    height: 248,
     variant: "polaroid",
   },
 ];
@@ -224,35 +225,108 @@ const item = (id: string, x: number, y: number, rotation = 0): WorkbenchObject =
   return { ...asset, x, y, rotation, removable: false };
 };
 
+/**
+ * Authored studio wall — carefully spaced on a 4-column drafting grid with
+ * generous gutters and zero overlapping cards so it opens crisp and centered.
+ * Bounding box: roughly x=[0..1296], y=[0..700].
+ */
 export const DEFAULT_WORKBENCH_OBJECTS: WorkbenchObject[] = [
-  { id: "label-build", type: "label", title: "01 / BUILD", subtitle: "things I have shipped", x: 112, y: 80, width: 260, height: 70, variant: "paper" },
-  item("field-view", 112, 170, -5),
-  item("traceon", 318, 132, 2),
-  { id: "note-systems", type: "note", title: "Systems note", content: "I care about clear boundaries, predictable failure modes, and interfaces that feel obvious after the hard work is done.", x: 706, y: 118, width: 300, height: 214, rotation: -2, variant: "paper" },
-  { id: "label-operate", type: "label", title: "02 / OPERATE", subtitle: "how I approach the work", x: 1070, y: 96, width: 280, height: 70, variant: "paper" },
-  item("rishabh-avatar", 1040, 188, 4),
-  item("field-capture-03", 1288, 164, -2),
-  { id: "note-stack", type: "note", title: "Working stack", content: "TypeScript · React · Next.js · Node.js · MongoDB\n\nA practical toolkit for thoughtful products and systems.", x: 800, y: 442, width: 292, height: 202, rotation: 2, variant: "dark" },
-  { id: "label-contribute", type: "label", title: "03 / CONTRIBUTE", subtitle: "community and momentum", x: 144, y: 620, width: 290, height: 70, variant: "paper" },
-  item("gssoc", 188, 698, -7),
-  item("ssoc", 436, 680, 5),
-  item("outside-the-editor", 680, 664, -3),
-  { id: "label-after-hours", type: "label", title: "04 / AFTER HOURS", subtitle: "small context, real person", x: 1110, y: 626, width: 310, height: 70, variant: "paper" },
-  item("shinchan", 1236, 704, 6),
+  // Row 1 headings
+  { id: "label-build", type: "label", title: "01 · BUILD", subtitle: "Things I have shipped", x: 0, y: 0, width: 616, height: 48, variant: "paper" },
+  { id: "label-operate", type: "label", title: "02 · OPERATE", subtitle: "How I work", x: 668, y: 0, width: 600, height: 48, variant: "paper" },
+
+  // Row 1 cards (y=68, generous 34–40px horizontal gutters)
+  item("field-view", 0, 68, -2),
+  item("traceon", 306, 82, 1),
+  {
+    id: "note-systems",
+    type: "note",
+    title: "Systems note",
+    content: "Clear boundaries, predictable failure modes, and interfaces that feel obvious after the hard work is done.",
+    x: 678,
+    y: 78,
+    width: 296,
+    height: 204,
+    rotation: 1,
+    variant: "paper",
+  },
+  item("rishabh-avatar", 1012, 68, 2),
+
+  // Row 2 headings
+  { id: "label-contribute", type: "label", title: "03 · CONTRIBUTE", subtitle: "Open source & community", x: 0, y: 428, width: 730, height: 48, variant: "paper" },
+  { id: "label-after-hours", type: "label", title: "04 · AFTER HOURS", subtitle: "Off the clock", x: 760, y: 428, width: 510, height: 48, variant: "paper" },
+
+  // Row 2 cards (y=492, zero overlap with Row 1 bottom <= 398)
+  item("gssoc", 0, 502, -3),
+  item("ssoc", 224, 508, 2),
+  item("outside-the-editor", 454, 492, -1.5),
+  {
+    id: "note-stack",
+    type: "note",
+    title: "Working stack",
+    content: "TypeScript · React · Next.js\nNode.js · Python · MongoDB\n\nPractical tools for thoughtful products and systems.",
+    x: 760,
+    y: 500,
+    width: 274,
+    height: 208,
+    rotation: -1,
+    variant: "dark",
+  },
+  item("shinchan", 1064, 494, 2.5),
 ];
+
+const PROJECT_WALL_POSITIONS: Record<string, { x: number; y: number; rotation: number }> = {
+  "label-build": { x: 0, y: 0, rotation: 0 },
+  "traceon": { x: 0, y: 64, rotation: 0 },
+  "field-view": { x: 376, y: 64, rotation: 0 },
+  "note-systems": { x: 688, y: 64, rotation: 0 },
+  "note-stack": { x: 1020, y: 64, rotation: 0 },
+  "label-operate": { x: 0, y: 420, rotation: 0 },
+  "label-contribute": { x: 266, y: 420, rotation: 0 },
+  "label-after-hours": { x: 760, y: 420, rotation: 0 },
+  "rishabh-avatar": { x: 0, y: 484, rotation: 0 },
+  "gssoc": { x: 266, y: 484, rotation: 0 },
+  "ssoc": { x: 498, y: 484, rotation: 0 },
+  "outside-the-editor": { x: 730, y: 484, rotation: 0 },
+  "shinchan": { x: 1028, y: 484, rotation: 0 },
+};
+
+const AFTER_HOURS_POSITIONS: Record<string, { x: number; y: number; rotation: number }> = {
+  "label-after-hours": { x: 0, y: 0, rotation: 0 },
+  "label-build": { x: 560, y: 0, rotation: 0 },
+  "label-operate": { x: 0, y: 414, rotation: 0 },
+  "label-contribute": { x: 560, y: 414, rotation: 0 },
+  "outside-the-editor": { x: 16, y: 68, rotation: -3 },
+  "shinchan": { x: 312, y: 92, rotation: 4 },
+  "field-view": { x: 568, y: 68, rotation: -2 },
+  "traceon": { x: 882, y: 102, rotation: 2 },
+  "rishabh-avatar": { x: 16, y: 482, rotation: -2 },
+  "note-systems": { x: 278, y: 496, rotation: 1.5 },
+  "gssoc": { x: 616, y: 490, rotation: -4 },
+  "ssoc": { x: 842, y: 496, rotation: 3 },
+  "note-stack": { x: 1068, y: 490, rotation: -1 },
+};
 
 export const WORKBENCH_LAYOUTS = {
   fieldNotes: DEFAULT_WORKBENCH_OBJECTS,
-  projectWall: DEFAULT_WORKBENCH_OBJECTS.map((entry, index) => ({
-    ...entry,
-    x: 120 + (index % 4) * 420,
-    y: 110 + Math.floor(index / 4) * 300,
-    rotation: 0,
-  })),
-  afterHours: DEFAULT_WORKBENCH_OBJECTS.map((entry, index) => ({
-    ...entry,
-    x: 130 + (index % 5) * 330,
-    y: 150 + Math.floor(index / 5) * 395,
-    rotation: [-4, 2, -2, 3, -1][index % 5],
-  })),
+  projectWall: DEFAULT_WORKBENCH_OBJECTS.map((entry) => {
+    const pos = PROJECT_WALL_POSITIONS[entry.id];
+    if (!pos) return { ...entry, rotation: 0 };
+    return {
+      ...entry,
+      x: pos.x,
+      y: pos.y,
+      rotation: pos.rotation,
+    };
+  }),
+  afterHours: DEFAULT_WORKBENCH_OBJECTS.map((entry) => {
+    const pos = AFTER_HOURS_POSITIONS[entry.id];
+    if (!pos) return entry;
+    return {
+      ...entry,
+      x: pos.x,
+      y: pos.y,
+      rotation: pos.rotation,
+    };
+  }),
 } as const;

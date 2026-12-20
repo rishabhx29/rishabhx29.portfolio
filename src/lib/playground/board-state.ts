@@ -10,7 +10,7 @@ import {
  * state returns null and the caller falls back to the authored defaults.
  * ------------------------------------------------------------------------- */
 
-const BOARD_STORAGE_KEY = "playground.board.v1";
+const BOARD_STORAGE_KEY = "playground.board.v2";
 const ACHIEVEMENTS_STORAGE_KEY = "playground.achievements.v1";
 
 export interface BoardCamera {
