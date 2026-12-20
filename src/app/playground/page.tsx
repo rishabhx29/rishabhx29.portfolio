@@ -1,18 +1,18 @@
 import React from "react";
 import { Metadata } from "next";
-import { PlaygroundBento } from "@/components/playground/PlaygroundBento";
+import { PlaygroundLab } from "@/components/playground/PlaygroundLab";
 
 export const metadata: Metadata = {
-  title: "Playground — Off the Clock",
+  title: "Playground",
   description:
-    "An interactive desk of experiments, field notes, side quests, and small detours by Rishabh Tripathi.",
+    "A few small interactive toys built by Rishabh Tripathi — a beat machine, boids swarm, slingshot game, reading shelf, and whiteboard.",
   alternates: {
     canonical: "/playground",
   },
   openGraph: {
-    title: "Playground — Off the Clock | Rishabh Tripathi Portfolio",
+    title: "Playground | Rishabh Tripathi Portfolio",
     description:
-      "Experiments, field notes, side quests, and small detours by Rishabh Tripathi.",
+      "A beat machine, boids swarm, slingshot game, reading shelf, and whiteboard by Rishabh Tripathi.",
     url: "/playground",
   },
 };
@@ -23,7 +23,7 @@ export default function PlaygroundPage() {
       id="main-content"
       className="min-h-screen w-full overflow-x-hidden bg-[var(--page-bg)] dark:bg-[var(--page-bg)]"
     >
-      <PlaygroundBento />
+      <PlaygroundLab />
     </main>
   );
 }
