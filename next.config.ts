@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       "canvas-confetti",
       "framer-motion",
       "gsap",
+      "three",
     ],
   },
   images: {
