@@ -3,38 +3,36 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { HOME_NAV_LINKS, activeSectionId } from "@/components/section-spy";
 
 export function RightNavbar() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
-    );
+    const updateActive = () => {
+      const sections = HOME_NAV_LINKS.map(({ id }) => {
+        const element = document.getElementById(id);
+        return element ? { id, top: element.getBoundingClientRect().top } : null;
+      }).filter((section): section is NonNullable<typeof section> => section !== null);
 
-    const sections = ["experience", "projects", "opensource", "skills"];
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
+      setActiveSection(
+        activeSectionId(sections, {
+          height: window.innerHeight,
+          scrollY: window.scrollY,
+          scrollHeight: document.documentElement.scrollHeight,
+        }),
+      );
+    };
 
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
-
-  const links = [
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Open Source", href: "#opensource" },
-    { name: "Stack", href: "#skills" },
-  ];
 
   // Only render on the homepage where the #hash sections exist
   if (pathname !== "/") return null;
@@ -46,26 +44,26 @@ export function RightNavbar() {
     >
       <nav
         aria-label="Section navigation"
-        className="absolute top-[22vh] left-[min(calc(50%+432px),calc(100%-112px))] pointer-events-auto flex flex-col gap-4 mt-2"
+        className="absolute top-[340px] left-[min(calc(50%+432px),calc(100%-116px))] pointer-events-auto flex flex-col gap-3"
       >
-        <div className="text-[10px] font-bold tracking-[0.2em] text-zinc-500 dark:text-zinc-400 uppercase mb-1" aria-hidden="true">Index</div>
-        {links.map((link) => {
-          const isActive = activeSection === link.href.slice(1);
+        <div className="mb-0.5 font-mono text-[10px] tracking-[0.16em] text-zinc-400 dark:text-zinc-500 uppercase" aria-hidden="true">Index</div>
+        {HOME_NAV_LINKS.map((link) => {
+          const isActive = activeSection === link.id;
           return (
             <Link
               key={link.name}
-              href={link.href}
+              href={`#${link.id}`}
               // Prefetching every nav destination during hydration produced a
               // ~1s main-thread task on throttled devices. These are in-page
               // anchors, so their targets are already loaded.
               prefetch={false}
-              className={`text-[12px] font-medium tracking-[0.05em] transition-all duration-300 ease-out flex items-center gap-3 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600 ${isActive
-                  ? "text-zinc-900 dark:text-zinc-100 font-semibold"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+              className={`flex items-center gap-2.5 rounded-sm py-0.5 text-[12px] tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600 ${isActive
+                  ? "font-medium text-zinc-900 dark:text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                 }`}
             >
-              <span aria-hidden="true" className={`h-[1px] transition-all duration-300 ease-out ${isActive
-                  ? "w-3 bg-zinc-400 dark:bg-zinc-600"
+              <span aria-hidden="true" className={`h-[1.5px] rounded-full transition-all duration-200 ease-out ${isActive
+                  ? "w-3.5 bg-[#8f4426] dark:bg-[#d08962]"
                   : "w-0 bg-transparent"
                 }`} />
               {link.name}

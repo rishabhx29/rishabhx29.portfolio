@@ -45,11 +45,11 @@ export function DeferredGithubGraph() {
 
 function GithubGraphFallback() {
   return (
-    <section className="relative z-10 mt-6 min-h-[236px] border-y border-black/20 py-4 dark:border-white/[.12]" aria-label="GitHub activity loading area">
-      <div className="h-5 w-32 bg-zinc-200/70 dark:bg-zinc-800/70" />
+    <section className="relative z-10 mt-6 min-h-[236px] rounded-2xl border border-black/[0.09] bg-[var(--surface-bg)]/80 p-4 dark:border-white/[0.09] dark:bg-[#151517] sm:p-5" aria-label="GitHub activity loading area">
+      <div className="h-4 w-44 rounded bg-[#e8e1d4] dark:bg-zinc-800/70" />
       <div className="mt-7 grid grid-cols-[repeat(26,minmax(0,1fr))] gap-1" aria-hidden="true">
         {Array.from({ length: 130 }, (_, index) => (
-          <span key={index} className="aspect-square bg-zinc-100 dark:bg-zinc-900" />
+          <span key={index} className="aspect-square rounded-[2px] bg-[#ebe5da] dark:bg-[#1c1a18]" />
         ))}
       </div>
     </section>

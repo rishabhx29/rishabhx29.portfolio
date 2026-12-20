@@ -14,73 +14,46 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { WelcomeBubble } from "@/components/WelcomeBubble";
 import { DottedDivider } from "@/components/DottedDivider";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageNode, graph, profilePageNode } from "@/lib/seo/schema";
-
-/**
- * FAQ entries rendered visibly below and mirrored in FAQPage JSON-LD.
- * Answers state the facts a searcher (or an answer engine) asks about this
- * person directly, so keep the visible text and the schema text identical.
- */
-const faqEntries = [
-  {
-    question: "Who is Rishabh Tripathi?",
-    answer:
-      "Rishabh Tripathi (rishabhx29) is a B.Tech Computer Science & Engineering (AI & Robotics) student at Vellore Institute of Technology, Chennai (VIT Chennai), with a CGPA of 9.01/10. He is a full-stack software engineer and open-source contributor based in Pune, India.",
-  },
-  {
-    question: "Where does Rishabh Tripathi study?",
-    answer:
-      "Rishabh Tripathi studies at Vellore Institute of Technology, Chennai (VIT Chennai), pursuing a B.Tech in Computer Science & Engineering (AI & Robotics) from August 2024 to May 2028. His CGPA is 9.01/10.00, and he has solved 100+ LeetCode problems in C++ with a weekly contest rating of 1,842.",
-  },
-  {
-    question: "Which open-source projects has Rishabh Tripathi contributed to?",
-    answer:
-      "Rishabh Tripathi has 15 pull requests merged into Mantine (32k stars, 7 PRs), T3 Code (89k stars, 5 PRs) and Celery (29k stars, 3 PRs), each fixing a root cause with a regression test. He was also a Project Admin at SSoC and a contributor at GSSoC.",
-  },
-  {
-    question: "What projects has Rishabh Tripathi built?",
-    answer:
-      "He builds local-first and distributed systems, including tessera, a Rust/Tauri local-first search engine for images and documents; edgemem, a disagreement-durable edge memory engine in Python; and lecturelens, a serverless AWS study platform. He also shipped Traceon and VeloKey.",
-  },
-  {
-    question: "What is Rishabh Tripathi's tech stack?",
-    answer:
-      "His core stack is TypeScript, Python 3.12, Rust, C++17, React 19, Next.js, Node.js, FastAPI and PostgreSQL, with AWS (Lambda, API Gateway, SQS, DynamoDB, S3, Cognito), Docker, Jenkins and GitHub Actions for cloud and DevOps.",
-  },
-  {
-    question: "Is rishabhx29.me the official portfolio of Rishabh Tripathi?",
-    answer:
-      "Yes. www.rishabhx29.me is the official portfolio of Rishabh Tripathi, the B.Tech CSE (AI & Robotics) student at VIT Chennai known online as rishabhx29. It is distinct from other engineers who share the name Rishabh Tripathi.",
-  },
-  {
-    question: "How can I contact Rishabh Tripathi or download his resume?",
-    answer:
-      "You can contact Rishabh Tripathi through the contact page at www.rishabhx29.me/contact, connect on LinkedIn or GitHub (@rishabhx29), and download his resume at www.rishabhx29.me/resume.",
-  },
-];
+import { graph, profilePageNode } from "@/lib/seo/schema";
 
 function IntroCopy() {
   return (
     <>
       I design and build fast, dependable products. I&apos;ve shipped{" "}
-      <span className="font-medium text-zinc-800 dark:text-zinc-100">
+      <span className="font-medium text-zinc-900 dark:text-zinc-100">
         Traceon, VeloKey and Tessera
       </span>
       , and I&apos;m now building{" "}
-      <span className="font-medium text-zinc-800 dark:text-zinc-100">Todoke</span>
+      <span className="font-medium text-zinc-900 dark:text-zinc-100">Todoke</span>
       . Along the way I&apos;ve contributed to open source across{" "}
-      <span className="font-medium text-zinc-800 dark:text-zinc-100">
+      <span className="font-medium text-zinc-900 dark:text-zinc-100">
         Mantine, T3Code and Celery
       </span>
       , served as a Project Admin at SSoC, and contributed through GSSoC. I&apos;m
       a B.Tech CSE (AI &amp; Robotics) student at{" "}
-      <span className="font-medium text-zinc-800 dark:text-zinc-100">
+      <span className="font-medium text-zinc-900 dark:text-zinc-100">
         VIT Chennai
       </span>{" "}
       (CGPA 9.01/10). I care about clean, readable code that people enjoy using.
     </>
   );
 }
+
+function SectionHeading({ num, title }: Readonly<{ num: string; title: string }>) {
+  return (
+    <div className="flex items-baseline gap-2.5 py-2">
+      <span className="font-mono text-[10px] tracking-[0.1em] text-[#8f4426]/80 dark:text-[#d08962]/80">
+        {num}
+      </span>
+      <h2 className="font-serif text-[21px] font-normal leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 sm:text-[23px]">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+const VIEW_ALL_PILL =
+  "group inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-[var(--surface-bg)]/90 px-4 py-2 text-[12.5px] font-medium text-zinc-700 transition-all duration-200 hover:border-black/[0.2] hover:bg-[#ece7dd] hover:text-zinc-900 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/[0.1] dark:bg-[#161618] dark:text-zinc-300 dark:hover:border-white/[0.2] dark:hover:bg-[#1f1f22] dark:hover:text-zinc-100";
 
 export default function Home() {
   return (
@@ -107,25 +80,25 @@ export default function Home() {
           />
           <WelcomeBubble />
         </div>
-        <h1 className="mt-3 font-serif text-[24px] leading-none tracking-tight text-zinc-900 dark:text-zinc-100 md:text-[30px]">
+        <h1 className="mt-3.5 font-serif text-[26px] leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 md:text-[34px]">
           Rishabh Tripathi
           <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29), VIT Chennai</span>
         </h1>
-        <div className="mt-1.5 flex flex-col">
+        <div className="mt-2 flex flex-col">
           <RoleRotator />
-          <p className="mt-0.5 text-[10px] text-zinc-400 dark:text-zinc-500 sm:text-[11px]">
-            20, Pune, India
+          <p className="mt-1 font-mono text-[10.5px] tracking-[0.02em] text-zinc-500 dark:text-zinc-500">
+            20 · Pune, India
           </p>
         </div>
-        <div className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-black/[0.07] bg-white/55 px-2.5 py-1 text-[11px] text-zinc-600 backdrop-blur-sm dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-400">
+        <div className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-black/[0.09] bg-[var(--surface-bg)]/90 px-2.5 py-1 text-[11px] text-zinc-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-400">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60 motion-reduce:animate-none" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </span>
           <span>now building</span>
-          <span className="font-medium text-zinc-800 dark:text-zinc-100">Todoke</span>
+          <span className="font-medium text-zinc-900 dark:text-zinc-100">Todoke</span>
         </div>
-        <p className="mt-4 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
+        <p className="mt-4 max-w-[66ch] text-[14px] leading-[1.68] text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
           <IntroCopy />
         </p>
       </section>
@@ -138,16 +111,16 @@ export default function Home() {
           <Link href="/contact">
             <SoftPillButton
               as="span"
-              variant="accent"
-              className="px-3 py-1.5 !text-[12px]"
+              variant="primary"
+              className="px-4 py-1.5 !text-[12.5px]"
             >
-              <div className="flex items-center gap-1.5 opacity-100">
+              <span className="flex items-center gap-1.5">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
                 Write me
-              </div>
+              </span>
             </SoftPillButton>
           </Link>
 
@@ -155,20 +128,22 @@ export default function Home() {
             <SoftPillButton
               as="span"
               variant="secondary"
-              className="px-3 py-1.5 !text-[12px]"
+              className="px-3.5 py-1.5 !text-[12.5px]"
             >
-              <div className="flex items-center gap-1.5 opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-                <Boxes aria-hidden="true" className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-1.5">
+                <Boxes aria-hidden="true" className="w-3.5 h-3.5 opacity-75 transition-opacity duration-200 group-hover:opacity-100" />
                 Explore Playground
-              </div>
+              </span>
             </SoftPillButton>
           </Link>
 
         </div>
 
         {/* Socials */}
-        <div id="contact" className="mt-6 scroll-mt-24">
-          <h2 className="text-[14px] text-zinc-600 dark:text-zinc-400 mb-2">Here are my <span className="font-medium text-zinc-800 dark:text-zinc-200">socials</span></h2>
+        <div id="contact" className="mt-7 scroll-mt-24">
+          <h2 className="mb-2.5 font-mono text-[10.5px] tracking-[0.08em] text-zinc-500 dark:text-zinc-400">
+            elsewhere
+          </h2>
           <div className="flex flex-wrap gap-1.5">
             {[
               { name: 'GitHub', href: 'https://github.com/rishabhx29', icon: <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" strokeWidth="2" fill="none"></path> },
@@ -183,14 +158,14 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"
-                  className="px-3 py-1.5 !text-[12px]"
+                  className="px-3.5 py-1.5 !text-[12px]"
                 >
-                  <div className="flex items-center gap-1.5 opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5">
+                  <span className="flex items-center gap-1.5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 opacity-75 transition-opacity duration-200 group-hover:opacity-100">
                       {social.icon}
                     </svg>
                     {social.name}
-                  </div>
+                  </span>
                 </SoftPillButton>
               </SocialHoverCard>
             ))}
@@ -198,10 +173,10 @@ export default function Home() {
               <SoftPillButton
                 as="span"
                 variant="secondary"
-                className="px-3 py-1.5 !text-[12px]"
+                className="px-3.5 py-1.5 !text-[12px]"
               >
-                <span className="flex items-center gap-1.5 opacity-70 transition-opacity duration-300 group-hover:opacity-100">
-                  <FileText aria-hidden="true" className="h-3.5 w-3.5" />
+                <span className="flex items-center gap-1.5">
+                  <FileText aria-hidden="true" className="h-3.5 w-3.5 opacity-75 transition-opacity duration-200 group-hover:opacity-100" />
                   Resume
                 </span>
               </SoftPillButton>
@@ -212,25 +187,20 @@ export default function Home() {
         <DottedDivider />
 
         {/* Experiences */}
-        <div id="experience" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
-          <div className="py-2 relative">
-            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">Experiences</h2>
-          </div>
+        <div id="experience" className="mt-4 flex flex-col relative z-10 scroll-mt-24">
+          <SectionHeading num="01" title="Experience" />
 
-          <div className="block mt-0">
+          <div className="mt-2 block">
             <ExperienceList />
 
             {/* View All Button */}
-            <div className="py-4 px-4 -mx-4 flex justify-center relative hover:bg-zinc-50 dark:hover:bg-zinc-900/20 transition-colors cursor-pointer rounded-b-lg mt-0">
-              <Link href="/experience" aria-label="View all work experiences" className="relative group block mt-0">
-                <div className="absolute -inset-[5px] border border-black/5 dark:border-white/5 rounded-[11px] pointer-events-none transition-colors duration-300 group-hover:border-black/10 dark:group-hover:border-white/10" />
-                <div className="relative flex items-center gap-1.5 px-4 py-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-[#171717] dark:hover:bg-[#1e1e1e] text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-[6px] text-[13px] font-medium transition-all duration-300 border border-black/5 dark:border-white/5 shadow-sm shadow-black/20 dark:shadow-lg dark:shadow-black/80">
-                  View All
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-900 dark:group-hover:text-zinc-300 transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </div>
+            <div className="mt-4 flex justify-center py-1">
+              <Link href="/experience" aria-label="View all work experiences" className={VIEW_ALL_PILL}>
+                View all
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:text-zinc-500 dark:group-hover:text-zinc-200" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
               </Link>
             </div>
           </div>
@@ -239,27 +209,22 @@ export default function Home() {
         <DottedDivider />
 
         {/* Projects */}
-        <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24">
-          <div className="py-2 relative mt-1">
-            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">Projects</h2>
-          </div>
+        <div id="projects" className="mt-4 flex flex-col relative z-10 scroll-mt-24">
+          <SectionHeading num="02" title="Projects" />
 
           {/* Grid Container */}
-          <div className="relative pt-6 pb-12 px-0 md:px-4">
+          <div className="relative pb-6 pt-3">
             <ProjectsGrid />
           </div>
 
           {/* View All Button */}
-          <div className="flex justify-center -mt-[19px] pb-0 relative z-20">
-            <Link href="/projects" aria-label="View all featured projects" className="relative group block">
-              <div className="absolute -inset-[5px] border border-black/5 dark:border-white/5 rounded-[11px] pointer-events-none transition-colors duration-300 group-hover:border-black/10 dark:group-hover:border-white/10" />
-              <div className="relative flex items-center gap-1.5 px-4 py-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-[#171717] dark:hover:bg-[#1e1e1e] text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 rounded-[6px] text-[13px] font-medium transition-all duration-300 border border-black/5 dark:border-white/5 shadow-sm shadow-black/20 dark:shadow-lg dark:shadow-black/80">
-                View All
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-900 dark:group-hover:text-zinc-300 transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
+          <div className="relative z-20 flex justify-center pb-1">
+            <Link href="/projects" aria-label="View all featured projects" className={VIEW_ALL_PILL}>
+              View all
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:text-zinc-500 dark:group-hover:text-zinc-200" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
             </Link>
           </div>
         </div>
@@ -272,46 +237,25 @@ export default function Home() {
         <DottedDivider />
 
         {/* Open Source Contributions */}
-        <div id="opensource" className="scroll-mt-24">
+        <div id="opensource" className="mt-4 scroll-mt-24">
           <OpenSourceOrgs />
         </div>
 
         <DottedDivider />
 
         {/* Stack */}
-        <div id="skills" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="skills" className="mt-4 flex flex-col relative z-10 scroll-mt-24">
           <div id="stack" className="-top-24 absolute pointer-events-none" />
-          <div className="py-2 relative mt-1">
-            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">Stack</h2>
-          </div>
+          <SectionHeading num="04" title="Stack" />
 
           <StackSection />
         </div>
 
-        <DottedDivider />
-
-        {/* FAQ — answer-first facts about Rishabh Tripathi; mirrored in
-            FAQPage JSON-LD below so the visible and structured text match. */}
-        <div id="faq" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
-          <JsonLd data={graph([faqPageNode(faqEntries)])} />
-          <div className="py-2 relative mt-1">
-            <h2 className="font-serif text-[19px] font-medium text-zinc-900 dark:text-zinc-100 tracking-tight">FAQ</h2>
-          </div>
-          {faqEntries.map((entry) => (
-            <div key={entry.question} className="mt-3">
-              <h3 className="text-[14px] font-medium text-zinc-800 dark:text-zinc-100">{entry.question}</h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">{entry.answer}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Quote Section — oversized serif quote with a decorative quote mark.
-            The dashed rule anchors it like the reference block without turning
-            it into a card. */}
-        <div className="relative -mx-4 mt-12 flex w-[calc(100%+32px)] flex-col items-center justify-center border-b border-dashed border-black/10 px-4 py-14 dark:border-white/[0.14] sm:py-16">
+        {/* Quote Section — oversized serif quote with a decorative quote mark. */}
+        <div className="relative -mx-4 mt-14 flex w-[calc(100%+32px)] flex-col items-center justify-center border-b border-dashed border-black/[0.14] px-4 py-14 dark:border-white/[0.12] sm:py-16">
           <span
             aria-hidden="true"
-            className="font-serif text-[46px] leading-none text-zinc-300 dark:text-zinc-700 sm:text-[54px]"
+            className="font-serif text-[46px] leading-none text-[#c6bdb0] dark:text-zinc-700 sm:text-[54px]"
           >
             &rdquo;
           </span>

@@ -26,9 +26,21 @@ export const ProjectCard = ({
   const isNotStarted = project.status === "not-started" || project.title === "Inquiro";
   const isBuilding = project.status === "building" || project.title === "Blueprint" || project.title === "Scribble3D";
   const STATUS_STYLES = {
-    "not-started": { color: "bg-zinc-400", label: "Not Started" },
-    building: { color: "bg-amber-500", label: "Building" },
-    live: { color: "bg-emerald-500", label: "Live" },
+    "not-started": {
+      color: "bg-zinc-500",
+      badge: "border-[#d4cdc0] bg-[#f4f0e8] text-[#574f45] dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-zinc-300",
+      label: "Not Started",
+    },
+    building: {
+      color: "bg-amber-500",
+      badge: "border-amber-700/20 bg-amber-50 text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-300",
+      label: "Building",
+    },
+    live: {
+      color: "bg-emerald-600 dark:bg-emerald-400",
+      badge: "border-emerald-700/15 bg-emerald-500/[0.08] text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-300",
+      label: "Live",
+    },
   } as const;
   const status = isNotStarted ? STATUS_STYLES["not-started"] : isBuilding ? STATUS_STYLES.building : STATUS_STYLES.live;
 
@@ -36,18 +48,18 @@ export const ProjectCard = ({
     <Link
       href={`/projects/${project.slug}`}
       aria-label={`View project details for ${project.title}`}
-      className="flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-xl"
+      className="group flex h-full cursor-pointer flex-col rounded-2xl border border-black/[0.09] bg-[var(--surface-bg)]/80 p-2 pb-3.5 transition-[transform,border-color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-black/[0.18] hover:bg-[var(--surface-bg)] hover:shadow-[0_6px_18px_rgba(28,22,16,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:border-white/[0.09] dark:bg-[#151517] dark:hover:border-white/[0.18] dark:hover:bg-[#18181b]"
     >
-      {/* Outer Wrapper exactly like screenshot */}
+      {/* Matted gallery thumbnail */}
       <motion.div
-        className="relative w-full aspect-[1.25] rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[var(--surface-bg)]/80 dark:bg-[#171717]/90 shadow-none p-3.5 pb-0 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-sm hover:border-black/10 dark:hover:border-white/[0.16] sm:aspect-[1.4] sm:p-4 sm:pb-0 dark:shadow-sm dark:hover:shadow-md"
+        className="relative flex aspect-[1.32] w-full flex-col overflow-hidden rounded-xl bg-[#e7e1d5] p-3.5 pb-0 sm:aspect-[1.45] sm:p-4 sm:pb-0 dark:bg-[#0e0e10]"
         initial="rest"
         whileHover="hover"
         animate="rest"
       >
-        <div className="flex items-center justify-end z-10 min-h-[24px]">
-          <div className="w-6 h-6 rounded-[6px] bg-transparent border border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-center text-zinc-400 dark:text-zinc-500 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 group-hover:border-zinc-400 dark:group-hover:border-zinc-600 transition-colors duration-200">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <div className="flex items-center justify-end z-20 min-h-[24px]">
+          <div className="flex h-6 w-6 items-center justify-center rounded-full border border-black/[0.12] bg-[#fffefd]/92 text-zinc-700 shadow-sm backdrop-blur-sm transition-colors duration-200 group-hover:border-black/[0.24] group-hover:text-zinc-900 dark:border-white/[0.16] dark:bg-black/55 dark:text-zinc-200 dark:group-hover:border-white/[0.3] dark:group-hover:text-white">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 17L17 7M17 7H7M17 7V17" />
             </svg>
           </div>
@@ -70,30 +82,36 @@ export const ProjectCard = ({
           transition={{ duration: 0.3, ease: "easeOut" }}
         />
 
+        {/* Crisp inner hairline frames both bright and dark covers cleanly. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 rounded-xl ring-1 ring-inset ring-black/[0.1] dark:ring-white/[0.1]"
+        />
+
         <motion.div
-          className="absolute top-4 left-4 z-30 pointer-events-none"
+          className="pointer-events-none absolute left-1/2 top-3 z-30 -translate-x-1/2"
           variants={{
-            rest: { left: "1rem", top: "1rem", x: "0%", opacity: 0 },
-            hover: { left: "50%", top: "25%", x: "-50%", opacity: 1 },
+            rest: { opacity: 0, y: -6 },
+            hover: { opacity: 1, y: 0 },
           }}
-          transition={{ type: "spring", stiffness: 200, damping: 25 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
         >
-          <span className="px-3 py-1.5 rounded-full bg-zinc-900/90 dark:bg-white/95 backdrop-blur-md text-white dark:text-zinc-900 text-[12px] sm:text-[11px] font-semibold tracking-wider uppercase shadow-lg border border-white/10 dark:border-black/10 flex items-center gap-1.5">
-            Explore Project
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#171512] px-3 py-1.5 text-[11px] font-medium tracking-[0.02em] text-[#fffefd] shadow-md dark:bg-[#f4f1ea] dark:text-[#141414]">
+            Explore project
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 17L17 7M17 7H7M17 7V17" />
             </svg>
           </span>
         </motion.div>
 
-        {/* Floating screenshot sitting directly at the bottom of the outer wrapper */}
+        {/* Floating screenshot sitting directly at the bottom of the matted frame */}
         <motion.div
-          className="absolute bottom-0 left-1/2 w-[85%] rounded-t-[10px] bg-[var(--surface-bg)] dark:bg-[#0a0a0a] p-0 shadow-[0_-8px_24px_rgba(60,45,30,0.05)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.5)] z-20 border border-black/[0.06] dark:border-white/[0.15] border-b-0"
+          className="absolute bottom-0 left-1/2 z-20 w-[86%] rounded-t-[9px] border border-b-0 border-black/[0.12] bg-[var(--surface-bg)] p-0 shadow-[0_-8px_24px_rgba(28,22,16,0.12)] dark:border-white/[0.16] dark:bg-[#0a0a0a] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.5)]"
           variants={{
-            rest: { height: "78%", y: 0, x: "-50%" },
-            hover: { height: "72%", y: 4, x: "-50%" },
+            rest: { height: "79%", y: 0, x: "-50%" },
+            hover: { height: "73%", y: 4, x: "-50%" },
           }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22 }}
         >
           <div className="size-full overflow-hidden rounded-t-[9px]">
             <Image
@@ -122,22 +140,23 @@ export const ProjectCard = ({
         </motion.div>
       </motion.div>
 
-      {/* Content Area directly below the wrapper */}
-      <div className="mt-4 flex flex-col px-0.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
-          <h3 className="text-[15px] font-bold text-zinc-900 dark:text-zinc-100 leading-tight">{project.title}</h3>
+      {/* Content Area inside the cotton card */}
+      <div className="flex flex-1 flex-col px-1.5 pt-3.5">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-2">
+          <h3 className="text-[15.5px] font-semibold leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100">{project.title}</h3>
 
-          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-zinc-200/50 dark:border-zinc-800/50 bg-white dark:bg-zinc-900/50 w-fit shrink-0">
-            <div className={`w-1.5 h-1.5 rounded-full ${status.color}`} />
-            <span className="text-[12px] sm:text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{status.label}</span>
+          <div className={`flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 ${status.badge}`}>
+            <div className={`h-1.5 w-1.5 rounded-full ${status.color}`} />
+            <span className="text-[10.5px] font-medium leading-none">{status.label}</span>
           </div>
         </div>
 
-        <p className="mt-2 sm:mt-1.5 text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed pr-2">
+        <p className="mt-2 pr-1 text-[13px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
 
-        <div className="flex items-center justify-between gap-3 mt-3">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <div className="flex w-full items-center justify-between gap-3 border-t border-black/[0.06] pt-3 dark:border-white/[0.07]">
           <div className="flex gap-2 flex-wrap">
             {project.tech.map((item) => {
               const key = typeof item === "string" ? item : item.label;
@@ -155,10 +174,10 @@ export const ProjectCard = ({
                   {isIconItem ? (
                     (() => {
                       const TechIcon = iconMap[item];
-                      return <TechIcon className="w-4 h-4 md:w-3.5 md:h-3.5 text-zinc-400 dark:text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors" />;
+                      return <TechIcon className="w-4 h-4 md:w-3.5 md:h-3.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" />;
                     })()
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded border border-black/30 dark:border-white/[0.15] text-[9px] text-zinc-500 dark:text-zinc-400 leading-none">
+                    <span className="rounded border border-black/[0.1] bg-[#f1ede4] px-1.5 py-0.5 text-[9.5px] font-medium leading-none text-zinc-700 dark:border-white/[0.14] dark:bg-white/[0.06] dark:text-zinc-300">
                       {item.label}
                     </span>
                   )}
@@ -170,7 +189,7 @@ export const ProjectCard = ({
                         exit={{ opacity: 0, y: 5 }}
                         className="absolute -top-7 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
                       >
-                        <div className="bg-zinc-800 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 text-[10px] px-2 py-0.5 rounded shadow-xl whitespace-nowrap">
+                        <div className="bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 text-[10px] px-2 py-0.5 rounded shadow-xl whitespace-nowrap">
                           {tooltipText}
                         </div>
                       </motion.div>
@@ -182,7 +201,7 @@ export const ProjectCard = ({
           </div>
 
           <div
-            className="flex shrink-0 items-center gap-1 text-[12px] font-medium text-zinc-500 transition-colors cursor-pointer group-hover:text-zinc-800 dark:group-hover:text-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-sm"
+            className="flex shrink-0 items-center gap-1 rounded-sm text-[12px] font-medium text-zinc-700 transition-colors cursor-pointer group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
             onClick={(e) => {
               if (project.live || project.github) {
                 e.preventDefault();
@@ -203,11 +222,12 @@ export const ProjectCard = ({
             title={project.live ? `Open ${project.title} live demo` : `Open ${project.title} source code`}
             aria-label={project.live ? `Open ${project.title} live demo` : `Open ${project.title} source code`}
           >
-            View Project
-            <svg viewBox="0 0 24 24" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            View project
+            <svg viewBox="0 0 24 24" className="w-3 h-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
+          </div>
           </div>
         </div>
       </div>
@@ -230,18 +250,14 @@ export function ProjectsGrid() {
     <>
       <div className="flex flex-col relative z-10 w-full">
         {/* Row 1 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 md:gap-y-0 pb-10 md:pb-6">
+        <div className="grid grid-cols-1 gap-5 pb-5 md:grid-cols-2">
           {projectsData.slice(0, 2).map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
         </div>
 
-        {/* Middle Horizontal Line Container */}
-        <div className="relative w-full h-0 hidden md:block">
-        </div>
-
         {/* Row 2 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 md:gap-y-0 pt-0 md:pt-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {projectsData.slice(2, 4).map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}

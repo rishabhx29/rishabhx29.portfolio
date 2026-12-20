@@ -95,7 +95,7 @@ export function GithubGraph() {
 
   const contributionLevels = useMemo<ContributionLevel[]>(
     () => [
-      { cell: "bg-[#f0e9df] dark:bg-[#1c1a18]" },
+      { cell: "bg-[#ebe5da] dark:bg-[#1c1a18]" },
       { cell: "bg-[#e3d1b8] dark:bg-[#3b2f24]" },
       { cell: "bg-[#d6bea0] dark:bg-[#6b4c2f]" },
       { cell: "bg-[#b98d5f] dark:bg-[#a8753f]" },
@@ -153,15 +153,15 @@ export function GithubGraph() {
       aria-labelledby="github-activity-title"
       aria-describedby="github-activity-summary"
     >
-      <div className="rounded-2xl border border-black/[0.06] bg-white/55 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-sm dark:border-white/[0.08] dark:bg-white/[0.03] sm:p-5">
+      <div className="rounded-2xl border border-black/[0.09] bg-[var(--surface-bg)]/80 p-4 dark:border-white/[0.09] dark:bg-[#151517] sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <h2
             id="github-activity-title"
-            className="font-mono text-[11px] font-medium tracking-[0.14em] text-zinc-500 dark:text-zinc-400"
+            className="font-mono text-[11px] font-medium tracking-[0.12em] text-zinc-500 dark:text-zinc-400"
           >
             contributions
             <span className="mx-1.5 text-zinc-300 dark:text-zinc-600">/</span>
-            <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
               {loading && totalContributions === 0 ? "…" : totalContributions.toLocaleString("en-US")}
             </span>
             <span className="ml-1.5">in the last year</span>
@@ -170,7 +170,7 @@ export function GithubGraph() {
             href="https://github.com/rishabhx29"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.12em] text-zinc-400 transition-colors hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-100"
+            className="group inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.1em] text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             @rishabhx29
             <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -262,7 +262,7 @@ export function GithubGraph() {
       {tooltip &&
         createPortal(
           <div
-            className="pointer-events-none fixed z-[100] rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-lg shadow-zinc-950/10 dark:border-white/10 dark:bg-[#171717] dark:text-zinc-200 dark:shadow-black/60 backdrop-blur-md"
+            className="pointer-events-none fixed z-[100] rounded-lg border border-black/[0.1] bg-[var(--surface-bg)] px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 shadow-[0_10px_28px_rgba(40,30,20,0.12)] backdrop-blur-md dark:border-white/10 dark:bg-[#171717] dark:text-zinc-200 dark:shadow-black/60"
             style={{
               left: tooltip.x,
               top: tooltip.y,

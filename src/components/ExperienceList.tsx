@@ -10,14 +10,14 @@ export function ExperienceList() {
   const [openItem, setOpenItem] = useState<string | null>(null);
 
   return (
-    <div className="block">
+    <div className="border-y border-black/[0.08] divide-y divide-black/[0.08] dark:border-white/[0.08] dark:divide-white/[0.07]">
       {experiences.map((item) => {
         const isOpen = openItem === item.title;
 
         return (
           <div key={item.title} className="group relative">
             <div
-              className="flex flex-col items-start gap-2.5 py-3.5 px-4 -mx-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/20 transition-colors cursor-pointer relative z-20 rounded-lg sm:gap-3 sm:py-4 2xl:flex-row 2xl:items-center 2xl:justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+              className="flex flex-col items-start gap-2.5 px-3 -mx-3 py-4 hover:bg-[var(--surface-bg)]/80 dark:hover:bg-white/[0.03] transition-colors cursor-pointer relative z-20 rounded-xl sm:flex-row sm:items-center sm:justify-between sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
               onClick={() => setOpenItem(isOpen ? null : item.title)}
               role="button"
               tabIndex={0}
@@ -30,9 +30,9 @@ export function ExperienceList() {
                 }
               }}
             >
-              <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
-                <div className="size-10 shrink-0 rounded-[10px] border border-black/10 bg-zinc-50 p-[2px] shadow-sm shadow-black/15 dark:border-zinc-800 dark:bg-[#111111] dark:shadow-md dark:shadow-black/50">
-                  <div className="w-full h-full rounded-[7px] border border-black/5 dark:border-black/20 bg-white flex items-center justify-center overflow-hidden relative">
+              <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
+                <div className="size-10 shrink-0 rounded-[10px] border border-black/[0.09] bg-[var(--surface-bg)] p-[2px] dark:border-white/[0.1] dark:bg-[#1c1c1e]">
+                  <div className="w-full h-full rounded-[7px] border border-black/[0.05] dark:border-white/[0.06] bg-[#faf8f3] dark:bg-[#222224] flex items-center justify-center overflow-hidden relative">
                     {item.srcDark ? (
                       <>
                         <Image
@@ -72,7 +72,7 @@ export function ExperienceList() {
                 </div>
                 <div className="flex flex-col gap-0.5 min-w-0 pr-2 sm:pr-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[14px] font-bold leading-tight text-zinc-900 dark:text-zinc-100 sm:text-[17px]">
+                    <span className="text-[15px] font-semibold tracking-[-0.015em] leading-tight text-zinc-900 dark:text-zinc-100 sm:text-[16px]">
                       {item.title === "Vercel OSS Program x VengenceUI" ? (
                         <>
                           <span className="sm:hidden">Vercel OSS Program x VengenceUI</span>
@@ -84,8 +84,8 @@ export function ExperienceList() {
                               x
                             </span>
                             <span className="inline-flex h-10 items-center gap-2 leading-none">
-                              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-black/10 bg-zinc-50 p-[2px] shadow-sm shadow-black/15 dark:border-zinc-800 dark:bg-[#111111] dark:shadow-md dark:shadow-black/50">
-                                <span className="inline-flex size-full items-center justify-center overflow-hidden rounded-[7px] border border-black/5 bg-white dark:border-black/20">
+                              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-black/[0.08] bg-[var(--surface-bg)] p-[2px] shadow-[0_1px_2px_rgba(40,30,20,0.05)] dark:border-white/[0.1] dark:bg-[#161618] dark:shadow-none">
+                                <span className="inline-flex size-full items-center justify-center overflow-hidden rounded-[7px] border border-black/[0.05] bg-[#fdfbf7] dark:border-white/[0.06] dark:bg-[#1c1c1e]">
                                   <Image
                                     src="/Experience-image/vengenceui-title-bg-less.png"
                                     alt=""
@@ -109,34 +109,34 @@ export function ExperienceList() {
                       )}
                     </span>
                     {item.type && (
-                      <span className="self-center px-1.5 py-[1px] rounded-[4px] text-[12px] sm:text-[11px] font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-200/50 dark:bg-zinc-800/50 border border-zinc-300/50 dark:border-zinc-700/50 whitespace-nowrap">
+                      <span className="self-center rounded-full border border-black/[0.08] bg-[#ece8df] px-2 py-[1.5px] text-[10.5px] font-medium leading-none text-zinc-700 whitespace-nowrap dark:border-white/[0.09] dark:bg-white/[0.06] dark:text-zinc-300">
                         {item.type}
                       </span>
                     )}
                   </div>
                   <span
-                    className={`${item.title === "Vercel OSS Program x VengenceUI" ? "sm:-mt-2" : ""} text-[14px] sm:text-[15px] text-zinc-600 dark:text-zinc-400 truncate`}
+                    className={`${item.title === "Vercel OSS Program x VengenceUI" ? "sm:-mt-2" : ""} text-[13.5px] sm:text-[14px] text-zinc-600 dark:text-zinc-400 truncate`}
                   >
                     {item.role}
                   </span>
                 </div>
               </div>
-              <div className="flex flex-col items-start gap-0.5 text-left pr-5 pl-[52px] shrink-0 sm:pl-[56px] 2xl:mt-0 2xl:items-end 2xl:pl-0 2xl:text-right">
-                <div className="flex items-center text-[13px] sm:text-[14px] font-medium text-zinc-900 dark:text-zinc-100 relative">
+              <div className="flex flex-col items-start gap-0.5 text-left pr-5 pl-[52px] shrink-0 sm:mt-0 sm:items-end sm:pl-0 sm:text-right">
+                <div className="relative flex items-center text-[12.5px] font-medium text-zinc-700 dark:text-zinc-200 sm:text-[13px] tabular-nums">
                   <span>{item.dates}</span>
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
-                    className={`w-3.5 h-3.5 text-zinc-500 absolute -right-5 top-1/2 -translate-y-1/2 -mt-[1.5px] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                    className={`w-3.5 h-3.5 text-zinc-400 absolute -right-5 top-1/2 -translate-y-1/2 -mt-[0.5px] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
                       }`}
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="2.2"
                   >
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
-                <span className="text-[13px] sm:text-[14px] text-zinc-500 dark:text-zinc-400">
+                <span className="text-[12px] text-zinc-500 dark:text-zinc-500 sm:text-[12.5px]">
                   {item.location}
                 </span>
               </div>
@@ -144,17 +144,17 @@ export function ExperienceList() {
 
             {/* Expandable Details Section */}
             <div
-              className={`-mx-4 grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
             >
               <div className="overflow-hidden">
                 <div
-                  className={`${isOpen ? "pb-4 pt-0 opacity-100 translate-y-0" : "pb-0 pt-0 opacity-0 -translate-y-2"
-                    } transition-all duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] pl-6 pr-8 text-[14px] text-zinc-600 dark:text-zinc-400`}
+                  className={`${isOpen ? "pb-5 pt-1 opacity-100 translate-y-0" : "pb-0 pt-0 opacity-0 -translate-y-2"
+                    } transition-all duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] px-3 sm:pl-[56px] sm:pr-4 text-[14px] text-zinc-600 dark:text-zinc-400`}
                 >
                   {item.metrics && (
                     <div className="relative -ml-6 -mr-8 mb-4">
-                      <div className="grid max-w-full grid-cols-2 pl-6 pr-8 2xl:grid-cols-4">
+                      <div className="grid max-w-full grid-cols-2 pl-6 pr-8 sm:grid-cols-4">
                         {item.metrics.map((metric) => (
                           <div
                             key={metric.label}
@@ -195,7 +195,7 @@ export function ExperienceList() {
                       {item.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 rounded-[4px] border border-zinc-200/50 dark:border-zinc-800/50 bg-zinc-50 dark:bg-[#111111] text-[12px] sm:text-[11px] font-medium text-zinc-500 dark:text-zinc-400"
+                          className="rounded-full border border-black/[0.09] bg-[var(--surface-bg)] px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-zinc-400"
                         >
                           {tech}
                         </span>

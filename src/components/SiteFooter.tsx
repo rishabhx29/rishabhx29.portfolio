@@ -278,7 +278,7 @@ export function SiteFooter() {
             }`}
           >
             Press
-            <kbd className="flex h-5 items-center rounded-[6px] bg-zinc-200/70 px-1.5 font-mono text-[11px] leading-none text-zinc-600 dark:bg-white/[0.08] dark:text-zinc-400">
+            <kbd className="flex h-5 items-center rounded-[5px] border border-black/[0.08] bg-[#ebe5da] px-1.5 font-mono text-[11px] leading-none text-zinc-700 dark:border-white/[0.08] dark:bg-white/[0.08] dark:text-zinc-400">
               /
             </kbd>
             to open command bar

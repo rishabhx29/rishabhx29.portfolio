@@ -42,7 +42,7 @@ export function ProfileAvatar({
       onClick={toggle}
       aria-label="Switch profile photo"
       aria-pressed={index === 1}
-      className="relative block h-full w-full cursor-pointer overflow-hidden rounded-[26%] border-2 border-zinc-300/90 outline outline-1 outline-offset-2 outline-black/10 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.06] active:scale-[0.94] dark:border-zinc-700/90 dark:outline-white/15 data-[phase=shrink]:scale-[0.7] data-[phase=shrink]:rotate-[-4deg]"
+      className="relative block h-full w-full cursor-pointer overflow-hidden rounded-[26%] border border-black/[0.1] bg-[var(--surface-bg)] ring-4 ring-[var(--page-bg)] shadow-[0_8px_22px_rgba(40,30,20,0.12)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.06] active:scale-[0.94] dark:border-white/[0.14] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] data-[phase=shrink]:scale-[0.7] data-[phase=shrink]:rotate-[-4deg]"
       data-phase={phase}
     >
       <Image
