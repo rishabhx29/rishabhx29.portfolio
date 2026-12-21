@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { ExperienceList } from "@/components/ExperienceList";
 import { OpenSourceOrgs } from "@/components/OpenSourceOrgs";
@@ -55,6 +56,12 @@ function SectionHeading({ num, title }: Readonly<{ num: string; title: string }>
 const VIEW_ALL_PILL =
   "group inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-[var(--surface-bg)]/90 px-4 py-2 text-[12.5px] font-medium text-zinc-700 transition-all duration-200 hover:border-black/[0.2] hover:bg-[#ece7dd] hover:text-zinc-900 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/[0.1] dark:bg-[#161618] dark:text-zinc-300 dark:hover:border-white/[0.2] dark:hover:bg-[#1f1f22] dark:hover:text-zinc-100";
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function Home() {
   return (
     <div className="home-page min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
@@ -69,44 +76,43 @@ export default function Home() {
         <TopStatusBar />
       </div>
 
-      {/* One shared hero for both breakpoints: the same avatar overlaps the
-          banner edge, and a single H1 owns the route. */}
-      <section className="relative z-10 mx-auto w-full max-w-[800px] px-4 pt-[calc(var(--home-banner-h)_-_var(--home-avatar-overlap))]">
-        <div className="relative h-16 w-16 md:h-20 md:w-20">
-          <ProfileAvatar
-            alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Avatar"
-            priority
-            sizes="(min-width: 768px) 80px, 64px"
-          />
-          <WelcomeBubble />
-        </div>
-        <h1 className="mt-3.5 font-serif text-[26px] leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 md:text-[34px]">
-          Rishabh Tripathi
-          <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29), VIT Chennai</span>
-        </h1>
-        <div className="mt-2 flex flex-col">
-          <RoleRotator />
-          <p className="mt-1 font-mono text-[10.5px] tracking-[0.02em] text-zinc-500 dark:text-zinc-500">
-            20 · Pune, India
+      {/* Single main landmark wrapping hero + content so "Skip to main content"
+          lands directly on the H1, bio, and primary actions. */}
+      <main id="main-content" className="page-column relative z-10 flex min-h-screen flex-col px-4 pb-0 pt-[calc(var(--home-banner-h)_-_var(--home-avatar-overlap))]">
+        <section className="w-full">
+          <div className="relative h-16 w-16 md:h-20 md:w-20">
+            <ProfileAvatar
+              alt="Rishabh Tripathi — Full-Stack Software Engineer Portfolio Avatar"
+              priority
+              sizes="(min-width: 768px) 80px, 64px"
+            />
+            <WelcomeBubble />
+          </div>
+          <h1 className="mt-3.5 font-serif text-[26px] leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 md:text-[34px]">
+            Rishabh Tripathi
+            <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29), VIT Chennai</span>
+          </h1>
+          <div className="mt-2 flex flex-col">
+            <RoleRotator />
+            <p className="mt-1 font-mono text-[10.5px] tracking-[0.02em] text-zinc-500 dark:text-zinc-500">
+              20 · Pune, India
+            </p>
+          </div>
+          <div className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-black/[0.09] bg-[var(--surface-bg)]/90 px-2.5 py-1 text-[11px] text-zinc-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-400">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            </span>
+            <span>now building</span>
+            <span className="font-medium text-zinc-900 dark:text-zinc-100">Todoke</span>
+          </div>
+          <p className="mt-4 max-w-[66ch] text-[14px] leading-[1.68] text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
+            <IntroCopy />
           </p>
-        </div>
-        <div className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-black/[0.09] bg-[var(--surface-bg)]/90 px-2.5 py-1 text-[11px] text-zinc-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-400">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          </span>
-          <span>now building</span>
-          <span className="font-medium text-zinc-900 dark:text-zinc-100">Todoke</span>
-        </div>
-        <p className="mt-4 max-w-[66ch] text-[14px] leading-[1.68] text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
-          <IntroCopy />
-        </p>
-      </section>
-
-      <main id="main-content" className="page-column relative z-10 flex min-h-screen flex-col px-4 pb-0 pt-4">
+        </section>
 
         {/* Buttons */}
-        <div className="flex flex-wrap items-center gap-2 mt-4">
+        <div className="flex flex-wrap items-center gap-2 mt-6">
 
           <Link href="/contact">
             <SoftPillButton

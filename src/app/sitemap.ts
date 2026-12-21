@@ -13,7 +13,7 @@ import { toIsoDate } from "@/lib/seo/schema";
  * every URL had changed every time the sitemap was fetched. Engines learn to
  * ignore a `lastmod` that is always "now", so the signal was worth nothing.
  */
-const SITE_CONTENT_UPDATED = "2026-12-11";
+const SITE_CONTENT_UPDATED = "2026-12-20";
 
 /** Newest article date, used as the freshness signal for the writing hub. */
 function latestPostDate(): string {

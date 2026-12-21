@@ -6,7 +6,7 @@ import { CurrentTime } from "@/components/CurrentTime";
 import { FooterBackground } from "@/components/FooterBackground";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { aboutPageNode, breadcrumbNode, graph } from "@/lib/seo/schema";
+import { aboutPageNode, breadcrumbNode, faqPageNode, graph, type FaqItem } from "@/lib/seo/schema";
 import {
   absoluteUrl,
   siteDescription,
@@ -72,14 +72,39 @@ const explore: { label: string; href: string; note: string }[] = [
   { label: "Experience", href: "/experience", note: "Internship and open-source leadership" },
   { label: "Open-source contributions", href: "/pull-requests", note: "Merged PRs grouped by organization" },
   { label: "Writing", href: "/blogs", note: "Long-form notes on engineering and open source" },
+  { label: "Playground", href: "/playground", note: "Interactive beat machine, swarm, slingshot, reading shelf, whiteboard" },
+  { label: "Reading list", href: "/library/reading", note: "Books currently being read and queued next" },
   { label: "Resume", href: "/resume", note: "Downloadable PDF resume" },
   { label: "Contact", href: "/contact", note: "Email and enquiry form" },
+];
+
+const faqs: readonly FaqItem[] = [
+  {
+    question: "Who is Rishabh Tripathi?",
+    answer:
+      "Rishabh Tripathi (handle: rishabhx29) is a B.Tech CSE (AI & Robotics) student at VIT Chennai (CGPA 9.01/10) and a full-stack software engineer based in Pune, India.",
+  },
+  {
+    question: "What projects has Rishabh Tripathi built?",
+    answer:
+      "He has shipped Tessera (local-first semantic search for images and documents), Traceon (codebase analysis and timeline tool), VeloKey (typing performance platform), and Mitra (offline voice assistant), and is currently building Todoke.",
+  },
+  {
+    question: "What open-source projects has Rishabh Tripathi contributed to?",
+    answer:
+      "He has 15 pull requests merged upstream into Mantine, T3 Code, and Celery, served as a Project Admin at Social Summer of Code (SSoC), and contributed through GirlScript Summer of Code (GSSoC).",
+  },
+  {
+    question: "How can I contact Rishabh Tripathi or download his resume?",
+    answer: `You can reach him at ${siteEmail}, submit a message on /contact, or download his PDF resume from /resume.`,
+  },
 ];
 
 export default function AboutPage() {
   const jsonLd = graph([
     aboutPageNode(),
     breadcrumbNode([{ name: "About", path: "/about" }]),
+    faqPageNode("/about", faqs),
   ]);
 
   return (
@@ -178,6 +203,25 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+
+        <h2 className="mt-10 text-[17px] font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Frequently asked questions
+        </h2>
+        <dl className="mt-3 max-w-[640px] border-t border-dashed border-black/10 dark:border-white/[0.12]">
+          {faqs.map((item) => (
+            <div
+              key={item.question}
+              className="border-b border-dashed border-black/10 py-3.5 dark:border-white/[0.12]"
+            >
+              <dt className="text-[14px] font-semibold text-zinc-900 dark:text-zinc-100">
+                {item.question}
+              </dt>
+              <dd className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {item.answer}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <h2 className="mt-10 text-[17px] font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           Explore this portfolio

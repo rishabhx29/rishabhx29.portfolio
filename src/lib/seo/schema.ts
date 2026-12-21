@@ -169,7 +169,7 @@ export function profilePageNode(): SchemaNode {
     mainEntity: { "@id": schemaIds.person },
     inLanguage: siteLanguage,
     primaryImageOfPage: { "@id": absolute("/Rishabh-Avatar.jpg#image") },
-    dateModified: "2026-12-11",
+    dateModified: "2026-12-20",
   };
 }
 
@@ -186,7 +186,56 @@ export function aboutPageNode(): SchemaNode {
     about: { "@id": schemaIds.person },
     mainEntity: { "@id": schemaIds.person },
     inLanguage: siteLanguage,
-    dateModified: "2026-12-11",
+    dateModified: "2026-12-20",
+  };
+}
+
+export interface WebPageInput {
+  name: string;
+  description: string;
+  path: string;
+}
+
+/** Generic WebPage node wired into the shared `@id` graph. */
+export function webPageNode({ name, description, path }: WebPageInput): SchemaNode {
+  const url = absolute(path);
+  return {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: siteLanguage,
+    isPartOf: { "@id": schemaIds.website },
+    about: { "@id": schemaIds.person },
+    author: { "@id": schemaIds.person },
+    dateModified: "2026-12-20",
+  };
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/** FAQPage node for answer-engine / rich-result extraction. Must match visible text. */
+export function faqPageNode(path: string, items: readonly FaqItem[]): SchemaNode {
+  const url = absolute(path);
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    inLanguage: siteLanguage,
+    isPartOf: { "@id": schemaIds.website },
+    about: { "@id": schemaIds.person },
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
 

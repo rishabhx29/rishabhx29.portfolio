@@ -70,7 +70,7 @@ const skills: StackItem[] = [
 export function StackSection() {
   return (
     <div className="relative pt-7 pb-2">
-      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+      <ul aria-label="Technology stack" className="flex flex-wrap items-center gap-2 sm:gap-2.5">
         {skills.map((item) => {
           const Icon = item.icon;
           const brandStyle =
@@ -78,29 +78,27 @@ export function StackSection() {
               ? undefined
               : ({ "--brand": item.color } as CSSProperties);
           return (
-            <div
+            <li
               key={item.name}
-              role="img"
-              aria-label={item.name}
-              tabIndex={0}
               style={brandStyle}
-              className="group relative grid size-11 shrink-0 place-items-center rounded-xl border border-black/[0.09] bg-[var(--surface-bg)]/85 text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-black/[0.2] hover:bg-[var(--surface-bg)] hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/[0.09] dark:bg-[#151517] dark:text-zinc-400 dark:hover:border-white/[0.2] dark:hover:bg-[#1c1c1f] dark:hover:text-zinc-100 dark:focus-visible:ring-zinc-500"
+              className="group relative grid size-11 shrink-0 place-items-center rounded-xl border border-black/[0.09] bg-[var(--surface-bg)]/85 text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-black/[0.2] hover:bg-[var(--surface-bg)] hover:text-zinc-900 dark:border-white/[0.09] dark:bg-[#151517] dark:text-zinc-400 dark:hover:border-white/[0.2] dark:hover:bg-[#1c1c1f] dark:hover:text-zinc-100"
             >
+              <span className="sr-only">{item.name}</span>
               <Icon
                 aria-hidden="true"
                 size={19}
-                className="transition-colors duration-200 group-hover:text-[var(--brand,currentColor)] group-focus-visible:text-[var(--brand,currentColor)]"
+                className="transition-colors duration-200 group-hover:text-[var(--brand,currentColor)]"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-black/5 bg-[#1f1d1a] px-2.5 py-1 text-[10px] font-medium text-[#faf8f3] opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 dark:border-white/10 dark:bg-[#f4f1ea] dark:text-[#141414]"
+                className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-black/5 bg-[#1f1d1a] px-2.5 py-1 text-[10px] font-medium text-[#faf8f3] opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 dark:border-white/10 dark:bg-[#f4f1ea] dark:text-[#141414]"
               >
                 {item.name}
               </span>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }

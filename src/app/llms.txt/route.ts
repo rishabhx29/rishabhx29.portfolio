@@ -1,4 +1,5 @@
 import { allBlogPosts } from "@/data/blogsData";
+import { libraryItems } from "@/data/libraryData";
 import { projectsData } from "@/data/projectsData";
 import { experiences } from "@/data/experienceData";
 import { absoluteUrl, siteDescription, siteEducation, siteLocation, siteName, siteSocials, siteUrl } from "@/lib/site";
@@ -57,8 +58,20 @@ export function GET() {
     `- [Open Source Contributions](${absoluteUrl("/pull-requests")}): pull requests grouped by organization.`,
   );
   lines.push(`- [Writing](${absoluteUrl("/blogs")}): long-form articles and notes.`);
+  lines.push(`- [Playground](${absoluteUrl("/playground")}): interactive toys (beat machine, boids swarm, slingshot game, reading shelf, whiteboard).`);
+  lines.push(`- [Reading](${absoluteUrl("/library/reading")}): current reading list and book notes.`);
   lines.push(`- [Resume](${absoluteUrl("/resume")}): downloadable PDF resume.`);
   lines.push(`- [Contact](${absoluteUrl("/contact")}): how to get in touch.`);
+  lines.push("");
+
+  lines.push("## Currently building & reading");
+  lines.push("");
+  lines.push("- Building: Todoke");
+  const readingNow = libraryItems.filter((item) => item.status === "Reading");
+  for (const book of readingNow) {
+    const bookUrl = absoluteUrl(`/library/${book.kind}/${book.slug}`);
+    lines.push(`- Reading: ${book.title} by ${book.subtitle} (${bookUrl})`);
+  }
   lines.push("");
 
   lines.push("## Projects");

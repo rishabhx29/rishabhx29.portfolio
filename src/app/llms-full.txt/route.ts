@@ -1,6 +1,8 @@
 import { blogPosts } from "@/data/blogsData";
+import { experiences } from "@/data/experienceData";
+import { libraryItems } from "@/data/libraryData";
 import { projectsData } from "@/data/projectsData";
-import { absoluteUrl, siteName, siteUrl } from "@/lib/site";
+import { absoluteUrl, siteEducation, siteLocation, siteName, siteSocials, siteTagline, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -28,6 +30,35 @@ function blockToMarkdown(block: (typeof blogPosts)[number]["content"][number]): 
   }
 }
 
+function profileLines(): string[] {
+  const lines: string[] = [
+    "## Profile",
+    "",
+    `${siteName} (handle: rishabhx29) — ${siteTagline}`,
+    `- Education: ${siteEducation.degree}, ${siteEducation.university} (${siteEducation.shortName}), ${siteEducation.period}, CGPA ${siteEducation.cgpa}`,
+    `- Location: ${siteLocation}`,
+    "- Currently building: Todoke",
+    `- GitHub: ${siteSocials.github}`,
+    `- LinkedIn: ${siteSocials.linkedin}`,
+    `- LeetCode: ${siteSocials.leetcode}`,
+    `- X: ${siteSocials.x}`,
+    "",
+    "## Experience",
+    "",
+  ];
+  for (const role of experiences) {
+    lines.push(`- **${role.role}** at ${role.title} (${role.dates}, ${role.location})`);
+  }
+  lines.push("", "## Reading list", "");
+  for (const item of libraryItems) {
+    const itemUrl = absoluteUrl(`/library/${item.kind}/${item.slug}`);
+    const note = item.note ? ` — ${item.note}` : "";
+    lines.push(`- [${item.title}](${itemUrl}) by ${item.subtitle} (${item.status})${note}`);
+  }
+  lines.push("");
+  return lines;
+}
+
 /**
  * `/llms-full.txt` — the whole corpus in one plain-text document.
  *
@@ -42,6 +73,7 @@ export function GET() {
   parts.push("");
   parts.push(`Source: ${siteUrl.origin}`);
   parts.push("");
+  parts.push(...profileLines());
 
   parts.push("---");
   parts.push("");

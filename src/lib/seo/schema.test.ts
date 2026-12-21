@@ -5,10 +5,12 @@ import {
   breadcrumbNode,
   collectionPageNode,
   countWords,
+  faqPageNode,
   graph,
   personNode,
   toIsoDate,
   toIsoDuration,
+  webPageNode,
 } from "./schema";
 
 const samplePost: Blog = {
@@ -185,5 +187,33 @@ describe("graph", () => {
     const serialised = JSON.stringify(graph([blogPostingNode({ post: samplePost, url: "https://www.rishabhx29.me/blogs/sample" })]));
     expect(serialised).not.toContain("undefined");
     expect(JSON.parse(serialised)["@context"]).toBe("https://schema.org");
+  });
+});
+
+describe("webPageNode and faqPageNode", () => {
+  it("builds a WebPage node linked to the shared @id graph", () => {
+    const node = webPageNode({
+      name: "Playground",
+      description: "Interactive toys.",
+      path: "/playground",
+    });
+    expect(node["@type"]).toBe("WebPage");
+    expect(node["@id"]).toBe("https://www.rishabhx29.me/playground#webpage");
+    expect(node.isPartOf).toEqual({ "@id": "https://www.rishabhx29.me/#website" });
+    expect(node.about).toEqual({ "@id": "https://www.rishabhx29.me/#person" });
+  });
+
+  it("builds a FAQPage node with Question and acceptedAnswer entries", () => {
+    const node = faqPageNode("/about", [
+      { question: "Who is Rishabh?", answer: "A developer." },
+    ]);
+    expect(node["@type"]).toBe("FAQPage");
+    const entities = node.mainEntity as { "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }[];
+    expect(entities).toHaveLength(1);
+    expect(entities[0]).toMatchObject({
+      "@type": "Question",
+      name: "Who is Rishabh?",
+      acceptedAnswer: { "@type": "Answer", text: "A developer." },
+    });
   });
 });
