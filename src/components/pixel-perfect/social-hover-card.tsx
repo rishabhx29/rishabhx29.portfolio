@@ -2,11 +2,10 @@
 
 import React, { useState } from "react";
 import * as HoverCard from "@radix-ui/react-hover-card";
-import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
-const darkBannerImage = "/Moonlit Canyon Wanderer and Waterfall.png";
+const darkBannerImage = "bg-gradient-to-br from-[#1b2436] via-[#31425f] to-[#8a6a48]";
 
 interface SocialProfile {
   name: string;
@@ -101,28 +100,17 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
       <HoverCard.Trigger asChild>
         <span className="inline-block">{children}</span>
       </HoverCard.Trigger>
-      <AnimatePresence>
-        {isOpen && (
-          <HoverCard.Portal forceMount>
+      {isOpen ? (
+          <HoverCard.Portal>
             <HoverCard.Content
-              asChild
-              forceMount
               side="bottom"
               align="center"
               sideOffset={8}
-              className="z-50 select-none outline-none"
+              className={cn(
+                "z-50 w-[230px] overflow-hidden rounded-xl border border-black/5 bg-white/95 text-zinc-900 shadow-2xl backdrop-blur-md outline-none sm:w-[250px]",
+                "animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 duration-200 select-none dark:border-white/5 dark:bg-[#0c0c0e]/95 dark:text-zinc-100",
+              )}
             >
-              <motion.div
-                initial={{ opacity: 0, y: 4, scale: 0.985 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 3, scale: 0.985 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className={cn(
-                  "w-[230px] sm:w-[250px] rounded-xl shadow-2xl backdrop-blur-md overflow-hidden",
-                  "bg-white/95 dark:bg-[#0c0c0e]/95 border border-black/5 dark:border-white/5",
-                  "text-zinc-900 dark:text-zinc-100 select-none"
-                )}
-              >
                 {socialName === "GitHub" || socialName === "Discord" ? (
                   // Official flat Layout (No banner, side-by-side avatar and name/handle)
                   <div className="p-4">
@@ -136,7 +124,7 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                             alt={profile.name}
                             width={48}
                             height={48}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             quality={75}
                             sizes="48px"
@@ -234,9 +222,9 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                             alt={`${profile.name} profile banner`}
                             fill
                             sizes="280px"
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
-                            quality={75}
+                            quality={60}
                             className="object-cover object-[center_20%] opacity-95 scale-[1.15] origin-right"
                           />
                         )}
@@ -261,7 +249,7 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                             alt={profile.name}
                             width={56}
                             height={56}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             quality={75}
                             sizes="56px"
@@ -331,11 +319,9 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                     </div>
                   </>
                 )}
-              </motion.div>
             </HoverCard.Content>
           </HoverCard.Portal>
-        )}
-      </AnimatePresence>
+      ) : null}
     </HoverCard.Root>
   );
 }

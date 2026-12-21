@@ -233,10 +233,13 @@ html.light .text-zinc-900 { color: #1a1815; }
 html.light .text-zinc-800 { color: #282420; }
 html.light .text-zinc-700 { color: #3f3932; }
 html.light .text-zinc-600 { color: #595147; }
-html.light .text-zinc-500 { color: #70665b; }
-html.light .text-zinc-400 { color: #877d71; }
+html.light .text-zinc-500 { color: #534b42; }
+html.light .text-zinc-400 { color: #5c5349; }
 html.light .bg-zinc-50 { background-color: #f6f3ec; }
 html.light .bg-white { background-color: #faf8f3; }
+
+html.dark .text-zinc-500 { color: #b0b0b4; }
+html.dark .text-zinc-400 { color: #c4c4c8; }
 
 .dark {
   /* Dark theme greys. The page sits darker than the panels on it, so the

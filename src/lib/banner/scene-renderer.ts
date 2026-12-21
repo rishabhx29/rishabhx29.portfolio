@@ -11,7 +11,6 @@ import {
   interpolatePalette,
   lerp,
   mixColor,
-  mulberry32,
   rgba,
 } from "./scene-math";
 import { disposeTrainCaches, drawDetailedViaductAndTrains } from "./train-renderer";
@@ -49,7 +48,6 @@ const SKYLINE_BEACONS: readonly BeaconAnchor[] = [
 ];
 
 export class LivingBannerRenderer {
-  private grainPattern: CanvasPattern | null = null;
   private moonCanvas: HTMLCanvasElement | null = null;
   private duskCloudSprites = new Map<string, CloudSpriteEntry>();
   private nightCloudSprites = new Map<string, CloudSpriteEntry>();
@@ -59,29 +57,6 @@ export class LivingBannerRenderer {
 
   public setSkylineAssets(assets: SkylineAssets): void {
     this.assets = assets;
-  }
-
-  private ensureGrainPattern(): CanvasPattern | null {
-    if (this.grainPattern) return this.grainPattern;
-    const size = 128;
-    const off = document.createElement("canvas");
-    off.width = size;
-    off.height = size;
-    const octx = off.getContext("2d");
-    if (!octx) return null;
-
-    const img = octx.createImageData(size, size);
-    const rng = mulberry32(99173);
-    for (let i = 0; i < img.data.length; i += 4) {
-      const v = 114 + Math.floor(rng() * 44);
-      img.data[i] = v;
-      img.data[i + 1] = v - 2;
-      img.data[i + 2] = v - 4;
-      img.data[i + 3] = 10 + Math.floor(rng() * 14);
-    }
-    octx.putImageData(img, 0, 0);
-    this.grainPattern = this.ctx.createPattern(off, "repeat");
-    return this.grainPattern;
   }
 
   private ensureMoonCanvas(radius: number): HTMLCanvasElement | null {
@@ -129,11 +104,20 @@ export class LivingBannerRenderer {
     return off;
   }
 
-  private getCloudSprite(spec: CloudSpec, isNight: boolean): CloudSpriteEntry | null {
+  private cloudKey(spec: CloudSpec): string {
+    return `${spec.variant}-${spec.layer}-${Math.round(spec.width / 8) * 8}`;
+  }
+
+  private getCloudSprite(
+    spec: CloudSpec,
+    isNight: boolean,
+    create = false,
+  ): CloudSpriteEntry | null {
     const cache = isNight ? this.nightCloudSprites : this.duskCloudSprites;
-    const key = `${spec.variant}-${spec.layer}-${Math.round(spec.width / 8) * 8}`;
+    const key = this.cloudKey(spec);
     const cached = cache.get(key);
     if (cached) return cached;
+    if (!create) return null;
 
     const entry = buildVolumetricCloudSprite(
       spec,
@@ -144,10 +128,46 @@ export class LivingBannerRenderer {
     return entry;
   }
 
+  /**
+   * Builds at most `budget` missing volumetric sprites for the active theme.
+   * Spreading this across animation frames keeps the first long task under
+   * Lighthouse's 50ms TBT threshold on throttled mobile CPUs.
+   */
+  public warmCloudSprites(
+    layout: SceneLayout,
+    nightFactor: number,
+    budget = 1,
+  ): boolean {
+    const night = clamp(nightFactor, 0, 1);
+    const needDusk = night < 0.98;
+    const needNight = night > 0.02;
+    let remaining = budget;
+
+    const fill = (isNight: boolean) => {
+      if (remaining <= 0) return;
+      for (const cloud of layout.clouds) {
+        if (remaining <= 0) return;
+        if (this.getCloudSprite(cloud, isNight, false)) continue;
+        this.getCloudSprite(cloud, isNight, true);
+        remaining -= 1;
+      }
+    };
+
+    if (needDusk) fill(false);
+    if (needNight) fill(true);
+
+    if (remaining < budget) return false;
+
+    return layout.clouds.every((cloud) => {
+      const duskReady = !needDusk || Boolean(this.getCloudSprite(cloud, false, false));
+      const nightReady = !needNight || Boolean(this.getCloudSprite(cloud, true, false));
+      return duskReady && nightReady;
+    });
+  }
+
   public dispose(): void {
     this.duskCloudSprites.clear();
     this.nightCloudSprites.clear();
-    this.grainPattern = null;
     this.moonCanvas = null;
     disposeTrainCaches();
   }
@@ -211,8 +231,9 @@ export class LivingBannerRenderer {
     // 8. Low atmospheric mist blending the viaduct piers effortlessly into the page canvas
     this.drawMist(layout, palette, "low", state.time, state.parallaxX * 1.0, dusk);
 
-    // 9. Unified subtle film grain + gentle edge vignette
-    this.drawPaperGrain(width, height, night);
+    // 9. Gentle edge vignette. Film grain is skipped — the 128² pattern blit
+    // on a full banner each frame is measurable TBT on throttled mobile CPUs
+    // and invisible at banner scale.
     this.drawEdgeVignette(width, height, night);
   }
 
@@ -671,17 +692,6 @@ export class LivingBannerRenderer {
       ctx.quadraticCurveTo(bx + wingW * 0.42, by - wingH * 0.55 - 1.1 * b.scale, bx + wingW, by - wingH);
       ctx.stroke();
     }
-    ctx.restore();
-  }
-
-  private drawPaperGrain(width: number, height: number, night: number): void {
-    const pattern = this.ensureGrainPattern();
-    if (!pattern) return;
-    const ctx = this.ctx;
-    ctx.save();
-    ctx.globalAlpha = lerp(0.32, 0.2, night);
-    ctx.fillStyle = pattern;
-    ctx.fillRect(0, 0, width, height);
     ctx.restore();
   }
 

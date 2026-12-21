@@ -61,30 +61,47 @@ export function usePullRequests(): PullRequestsState {
       }
     });
 
-    TYPES.forEach((type) => {
-      void fetchPullRequests(type).then((fresh) => {
-        if (cancelled) return;
+    const refresh = () => {
+      if (cancelled) return;
+      TYPES.forEach((type) => {
+        void fetchPullRequests(type).then((fresh) => {
+          if (cancelled) return;
 
-        if (fresh) {
-          setPrsByType((prev) => ({ ...prev, [type]: fresh }));
-          try {
-            window.localStorage.setItem(cacheKey(type), JSON.stringify(fresh));
-          } catch {
-            // Storage full or blocked. The fresh data still renders.
+          if (fresh) {
+            setPrsByType((prev) => ({ ...prev, [type]: fresh }));
+            try {
+              window.localStorage.setItem(cacheKey(type), JSON.stringify(fresh));
+            } catch {
+              // Storage full or blocked. The fresh data still renders.
+            }
           }
-        }
 
-        setLoadedTypes((prev) => {
-          if (prev.has(type)) return prev;
-          const next = new Set(prev);
-          next.add(type);
-          return next;
+          setLoadedTypes((prev) => {
+            if (prev.has(type)) return prev;
+            const next = new Set(prev);
+            next.add(type);
+            return next;
+          });
         });
       });
-    });
+    };
+
+    let idleHandle: number | null = null;
+    let timeoutHandle: number | null = null;
+    if (typeof window.requestIdleCallback === "function") {
+      idleHandle = window.requestIdleCallback(refresh, { timeout: 2200 });
+    } else {
+      timeoutHandle = window.setTimeout(refresh, 400);
+    }
 
     return () => {
       cancelled = true;
+      if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+      }
     };
   }, []);
 

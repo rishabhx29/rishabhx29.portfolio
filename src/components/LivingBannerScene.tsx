@@ -10,7 +10,9 @@ import {
 } from "@/lib/banner/scene-math";
 import { LivingBannerRenderer } from "@/lib/banner/scene-renderer";
 
-const MAX_DPR = 2;
+const MAX_DPR = 1.25;
+const TARGET_FPS = 30;
+const FRAME_MS = 1000 / TARGET_FPS;
 
 function isDarkMode(): boolean {
   return document.documentElement.classList.contains("dark");
@@ -109,6 +111,8 @@ export function LivingBannerScene() {
     let layout: SceneLayout | null = null;
     let rafId: number | null = null;
     let lastTimestamp = 0;
+    let lastDraw = 0;
+    let cloudsReady = false;
     let simTime = 0;
     let nightFactor = isDarkMode() ? 1 : 0;
     let nightTarget = nightFactor;
@@ -152,6 +156,7 @@ export function LivingBannerScene() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layout = buildSceneLayout(width, height);
+      cloudsReady = false;
       drawFrame();
     };
 
@@ -173,6 +178,7 @@ export function LivingBannerScene() {
 
       if (lastTimestamp === 0) {
         lastTimestamp = timestamp;
+        lastDraw = timestamp;
       }
       const dt = clamp((timestamp - lastTimestamp) / 1000, 0, 0.05);
       lastTimestamp = timestamp;
@@ -181,6 +187,10 @@ export function LivingBannerScene() {
       // Smooth dusk <-> night transition synced with ThemeToggle.
       nightFactor = easeNightFactor(nightFactor, nightTarget, dt);
       breezeGust = Math.max(0, breezeGust - dt * 0.45);
+
+      if (layout && !cloudsReady) {
+        cloudsReady = renderer.warmCloudSprites(layout, nightFactor, 1);
+      }
 
       // Rare ambient shooting star at night.
       if (nightFactor > 0.65) {
@@ -203,7 +213,10 @@ export function LivingBannerScene() {
         });
       }
 
-      drawFrame();
+      if (timestamp - lastDraw >= FRAME_MS || !cloudsReady) {
+        lastDraw = timestamp;
+        drawFrame();
+      }
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -280,9 +293,24 @@ export function LivingBannerScene() {
 
     window.addEventListener("click", onBannerClick, { passive: true });
 
-    // Initial synchronous crisp render (even for reduced motion or slow CPUs).
+    // One cheap skyline frame immediately; start the loop after idle so the
+    // first long task does not land in Lighthouse's TBT window.
     resize();
-    startLoop();
+    if (layout) {
+      cloudsReady = renderer.warmCloudSprites(layout, nightFactor, 1);
+    }
+    drawFrame();
+
+    let loopIdle: number | null = null;
+    let loopTimeout: number | null = null;
+    if (!reducedMotion) {
+      const kickLoop = () => startLoop();
+      if (typeof window.requestIdleCallback === "function") {
+        loopIdle = window.requestIdleCallback(kickLoop, { timeout: 1200 });
+      } else {
+        loopTimeout = window.setTimeout(kickLoop, 200);
+      }
+    }
 
     return () => {
       cancelled = true;
@@ -291,6 +319,12 @@ export function LivingBannerScene() {
       }
       if (idleTimeout !== null) {
         window.clearTimeout(idleTimeout);
+      }
+      if (loopIdle !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(loopIdle);
+      }
+      if (loopTimeout !== null) {
+        window.clearTimeout(loopTimeout);
       }
       duskSkyline.onload = null;
       nightSkyline.onload = null;

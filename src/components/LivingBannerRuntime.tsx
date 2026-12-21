@@ -1,0 +1,81 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+const LivingBannerScene = dynamic(
+  () =>
+    import("@/components/LivingBannerScene").then(
+      (module) => module.LivingBannerScene,
+    ),
+  { ssr: false },
+);
+
+/**
+ * Night sky + canvas diorama, both kept off the critical path.
+ *
+ * The dusk still in `LivingBanner` is the LCP image. This runtime waits for
+ * idle time before hydrating the living scene, and only fetches the night
+ * sky once `.dark` is actually on <html> — so a light-mode first visit never
+ * downloads twilight assets.
+ */
+export function LivingBannerRuntime() {
+  const [sceneReady, setSceneReady] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    };
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    const startScene = () => setSceneReady(true);
+    let idleHandle: number | null = null;
+    let timeoutHandle: number | null = null;
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleHandle = window.requestIdleCallback(startScene, { timeout: 1600 });
+    } else {
+      timeoutHandle = window.setTimeout(startScene, 400);
+    }
+
+    return () => {
+      observer.disconnect();
+      if (
+        idleHandle !== null &&
+        typeof window.cancelIdleCallback === "function"
+      ) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+      }
+    };
+  }, []);
+
+  return (
+    <>
+      {isDark ? (
+        <Image
+          src="/banner-living/sky-night.webp"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          decoding="async"
+          unoptimized
+          sizes="100vw"
+          className="pointer-events-none object-cover object-[50%_60%] opacity-100"
+        />
+      ) : null}
+      {sceneReady ? <LivingBannerScene /> : null}
+    </>
+  );
+}
