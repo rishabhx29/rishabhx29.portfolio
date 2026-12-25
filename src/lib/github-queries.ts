@@ -57,6 +57,20 @@ export const USER_PROFILE_QUERY = `
     }
   `;
 
+export const LATEST_PUSH_QUERY = `
+    query {
+      user(login: "rishabhx29") {
+        repositories(first: 1, orderBy: { field: PUSHED_AT, direction: DESC }, privacy: PUBLIC, ownerAffiliations: OWNER) {
+          nodes {
+            name
+            url
+            pushedAt
+          }
+        }
+      }
+    }
+  `;
+
 export const CONTRIBUTION_CALENDAR_QUERY = `
     query {
       user(login: "rishabhx29") {
@@ -129,6 +143,7 @@ export function normalizeQuery(query: string): string {
 const ALLOWED = new Set(
   [
     USER_PROFILE_QUERY,
+    LATEST_PUSH_QUERY,
     CONTRIBUTION_CALENDAR_QUERY,
     ...Object.values(PULL_REQUEST_SEARCH_QUERIES),
   ].map(normalizeQuery),

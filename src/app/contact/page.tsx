@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useCallback, useRef, useState } from "react";
-import { TopControls } from "@/components/TopControls";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import { FlightButton } from "@/components/FlightButton";
 import { Keyboard, type KeyboardInteractionEvent } from "@/components/ui/keyboard";
 import { recordAchievement } from "@/lib/playground/use-achievements";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { Check } from "lucide-react";
 
 const SOCIALS = [
   {
@@ -57,6 +56,7 @@ export default function ContactPage() {
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(
     null
   );
+  const [discordCopied, setDiscordCopied] = useState(false);
 
   const keyTallyRef = useRef(new Set<string>());
   const handleKeyboardEvent = useCallback((event: KeyboardInteractionEvent) => {
@@ -166,37 +166,14 @@ export default function ContactPage() {
       `}} />
 
 
-      {/* Header with Back Button + Title + Controls */}
-      <div className="absolute left-0 right-0 page-band top-14 md:top-0 h-[112px] flex items-center px-4 z-40">
-        <div className="flex w-full items-center justify-between">
-          {/* Left: Back + Title */}
-          <div className="flex items-center gap-5">
-            <Link
-              href="/"
-              aria-label="Back to home"
-              className="group flex items-center justify-center w-8 h-8 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all hover:bg-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
-            </Link>
-            <div className="flex flex-col justify-center">
-              <h1 className="text-[20px] sm:text-[24px] font-bold text-zinc-800 dark:text-zinc-100 tracking-tight leading-none mb-0.5 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)]">
-                Contact
-              </h1>
-               <p className="text-[12px] text-zinc-500 dark:text-zinc-400">
-                Let&apos;s build something great together.
-               </p>
-            </div>
-          </div>
-
-          {/* Right: Controls */}
-          <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1 max-md:hidden">
-            <TopControls />
-          </div>
-        </div>
-      </div>
+      <SubpageHeader
+        kicker="contact"
+        title="Contact"
+        subtitle="Let's build something great together."
+      />
 
       {/* Content Section */}
-      <main id="main-content" className="ml-0 mr-0 page-column pt-[calc(3.5rem+112px)] md:pt-[calc(var(--profile-h)+24px)] pb-16 px-8 md:px-4 flex flex-col z-10 relative">
+      <main id="main-content" className="ml-0 mr-0 page-column pt-[var(--content-offset)] pb-16 px-8 md:px-4 flex flex-col z-10 relative">
         <div className="md:hidden">
         {/* Message card — dashed framed panel, centered like the design reference */}
         <div className="mt-6 flex w-full flex-col items-center gap-8">
@@ -254,12 +231,12 @@ export default function ContactPage() {
 
               {submitStatus === "success" && (
                 <div className="w-full rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-center text-[13px] text-emerald-600 animate-fade-in dark:text-emerald-400">
-                  Mensaje enviado, te responderé pronto.
+                  Message sent successfully! I&apos;ll get back to you soon.
                 </div>
               )}
               {submitStatus === "error" && (
                 <div className="w-full rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-center text-[13px] text-red-600 animate-fade-in dark:text-red-400">
-                  Algo salió mal. Escríbeme a rishabh.j.tripathi2903@gmail.com
+                  Something went wrong. Reach out directly at rishabh.j.tripathi2903@gmail.com
                 </div>
               )}
             </form>
@@ -270,19 +247,46 @@ export default function ContactPage() {
               Connect with me on socials
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-black/[0.03] text-zinc-600 transition-colors hover:bg-black/[0.06] hover:text-zinc-900 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white"
-                >
-                  <span aria-hidden="true" className="h-5 w-5">{s.icon}</span>
-                </a>
-              ))}
+              {SOCIALS.map((s) =>
+                s.label === "Discord" ? (
+                  <button
+                    key={s.label}
+                    type="button"
+                    aria-label={discordCopied ? "Copied Discord username @rishabhx29" : "Copy Discord username @rishabhx29"}
+                    title={discordCopied ? "Copied @rishabhx29" : "Copy @rishabhx29"}
+                    onClick={() => {
+                      navigator.clipboard?.writeText("rishabhx29").then(() => {
+                        setDiscordCopied(true);
+                        window.setTimeout(() => setDiscordCopied(false), 1800);
+                      }).catch(() => {});
+                    }}
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-black/[0.03] text-zinc-600 transition-colors hover:bg-black/[0.06] hover:text-zinc-900 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white"
+                  >
+                    {discordCopied ? (
+                      <Check aria-hidden="true" className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <span aria-hidden="true" className="h-5 w-5">{s.icon}</span>
+                    )}
+                  </button>
+                ) : (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-black/[0.03] text-zinc-600 transition-colors hover:bg-black/[0.06] hover:text-zinc-900 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white"
+                  >
+                    <span aria-hidden="true" className="h-5 w-5">{s.icon}</span>
+                  </a>
+                ),
+              )}
             </div>
+            {discordCopied && (
+              <p role="status" className="mt-2 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+                Copied Discord: @rishabhx29
+              </p>
+            )}
           </div>
         </div>
         </div>

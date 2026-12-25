@@ -26,8 +26,39 @@ function makeObject(overrides: Partial<WorkbenchObject> = {}): WorkbenchObject {
   };
 }
 
+function createMemoryStorage(): Storage {
+  const store = new Map<string, string>();
+  return {
+    get length() {
+      return store.size;
+    },
+    clear() {
+      store.clear();
+    },
+    getItem(key: string) {
+      return store.get(key) ?? null;
+    },
+    key(index: number) {
+      return [...store.keys()][index] ?? null;
+    },
+    removeItem(key: string) {
+      store.delete(key);
+    },
+    setItem(key: string, value: string) {
+      store.set(key, String(value));
+    },
+  };
+}
+
 describe("board state persistence", () => {
   beforeEach(() => {
+    if (typeof window.localStorage?.clear !== "function") {
+      Object.defineProperty(window, "localStorage", {
+        value: createMemoryStorage(),
+        configurable: true,
+        writable: true,
+      });
+    }
     window.localStorage.clear();
   });
 

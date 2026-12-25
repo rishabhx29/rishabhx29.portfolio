@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { TopControls } from "@/components/TopControls";
-import { CurrentTime } from "@/components/CurrentTime";
-import { FooterBackground } from "@/components/FooterBackground";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import { projectsData, iconMap, techNames, TechItem, TechKey } from "@/data/projectsData";
-import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ExternalLink, ArrowLeft } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -91,43 +88,14 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
     <div className="min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <JsonLd data={projectJsonLd} />
 
-      {/* Cell 1: Dot Matrix Background */}
-      <div className="absolute left-0 right-0 page-band top-0 h-[var(--banner-h)] -z-0 pointer-events-auto">
-        <FooterBackground />
-        <div className="absolute bottom-3 right-2 z-10 pointer-events-auto">
-          <CurrentTime />
-        </div>
-      </div>
-
-      {/* Cell 2: Header with Back Button + Title + Controls */}
-      <div className="absolute left-0 right-0 page-band top-[var(--banner-h)] h-[var(--profile-h)] flex items-center px-4 z-50">
-        <div className="flex w-full items-center justify-between">
-          {/* Left: Back + Title */}
-          <div className="flex items-center gap-5">
-            <Link
-              href="/"
-              aria-label="Back to home"
-              className="group flex items-center justify-center w-8 h-8 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all hover:bg-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
-            </Link>
-            <div className="flex flex-col justify-center">
-              {/* A <p>, not an <h1>: the article title below is the page's only H1. */}
-              <p className="text-[20px] sm:text-[24px] font-bold text-zinc-800 dark:text-zinc-100 tracking-tight leading-none mb-0.5 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)]">
-                {project.title}
-              </p>
-              <p className="text-[12px] text-zinc-500 dark:text-zinc-400 font-medium">
-                Projects/{project.title}
-              </p>
-            </div>
-          </div>
-
-          {/* Right: Controls */}
-          <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1 max-md:hidden">
-            <TopControls />
-          </div>
-        </div>
-      </div>
+      <SubpageHeader
+        kicker="projects"
+        title={project.title}
+        subtitle={`Projects/${project.slug}`}
+        backHref="/projects"
+        backLabel="Back to all projects"
+        titleAs="p"
+      />
 
       {/* Content Section */}
       <main id="main-content" className="ml-0 mr-0 page-column pt-[var(--content-offset)] pb-16 px-4 flex flex-col z-10 relative">

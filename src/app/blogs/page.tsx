@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react";
-import { TopControls } from "@/components/TopControls";
-import { CurrentTime } from "@/components/CurrentTime";
-import { FooterBackground } from "@/components/FooterBackground";
+import { ArrowUpRight, Calendar, Clock } from "lucide-react";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { allBlogPosts } from "@/data/blogsData";
@@ -66,40 +64,11 @@ export default function BlogsIndexPage() {
     <div className="min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <JsonLd data={jsonLd} />
 
-      {/* Cell 1: Dot Matrix Background */}
-      <div className="absolute left-0 right-0 page-band top-0 h-[var(--banner-h)] -z-0 pointer-events-auto">
-        <FooterBackground />
-        <div className="absolute bottom-3 right-2 z-10 pointer-events-auto">
-          <CurrentTime />
-        </div>
-      </div>
-
-      {/* Cell 2: Header with Back Button + Title + Controls */}
-      <div className="absolute left-0 right-0 page-band top-[var(--banner-h)] h-[var(--profile-h)] flex items-center px-4 z-50">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-5">
-            <Link
-              href="/"
-              aria-label="Back to home"
-              className="group flex items-center justify-center w-8 h-8 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all hover:bg-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
-            </Link>
-            <div className="flex flex-col justify-center">
-              <h1 className="text-[20px] sm:text-[24px] font-bold text-zinc-800 dark:text-zinc-100 tracking-tight leading-none mb-0.5 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)]">
-                Writing
-              </h1>
-              <p className="text-[12px] text-zinc-500 dark:text-zinc-400">
-                Notes on engineering, open source &amp; AI
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1 max-md:hidden">
-            <TopControls />
-          </div>
-        </div>
-      </div>
+      <SubpageHeader
+        kicker="writing"
+        title="Writing"
+        subtitle="Notes on engineering, open source & AI"
+      />
 
       {/* Content Section */}
       <main

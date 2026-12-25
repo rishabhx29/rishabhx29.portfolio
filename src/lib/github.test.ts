@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 let fetchContributionCalendar: typeof import("./github").fetchContributionCalendar;
 let fetchPullRequests: typeof import("./github").fetchPullRequests;
 let fetchGithubProfile: typeof import("./github").fetchGithubProfile;
+let fetchLatestPush: typeof import("./github").fetchLatestPush;
 
 beforeEach(async () => {
   vi.resetModules();
@@ -10,6 +11,7 @@ beforeEach(async () => {
   fetchContributionCalendar = mod.fetchContributionCalendar;
   fetchPullRequests = mod.fetchPullRequests;
   fetchGithubProfile = mod.fetchGithubProfile;
+  fetchLatestPush = mod.fetchLatestPush;
 });
 
 afterEach(() => {
@@ -225,5 +227,65 @@ describe("fetchGithubProfile", () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
 
     await expect(fetchGithubProfile()).resolves.toBeNull();
+  });
+});
+
+describe("fetchLatestPush", () => {
+  it("returns the latest pushed repo from GraphQL when available", async () => {
+    stubFetch({
+      data: {
+        user: {
+          repositories: {
+            nodes: [
+              {
+                name: "todoke",
+                url: "https://github.com/rishabhx29/todoke",
+                pushedAt: "2026-12-25T12:00:00Z",
+              },
+            ],
+          },
+        },
+      },
+    });
+
+    await expect(fetchLatestPush()).resolves.toEqual({
+      repo: "todoke",
+      url: "https://github.com/rishabhx29/todoke",
+      pushedAt: "2026-12-25T12:00:00Z",
+    });
+  });
+
+  it("falls back to REST when /api/github returns fallback", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string) => {
+        if (input === "/api/github") {
+          return {
+            ok: true,
+            status: 200,
+            headers: { get: () => "application/json" },
+            json: async () => ({ data: null, fallback: true }),
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => [
+            {
+              name: "todoke",
+              html_url: "https://github.com/rishabhx29/todoke",
+              pushed_at: "2026-12-25T12:00:00Z",
+            },
+          ],
+        };
+      }),
+    );
+
+    await expect(fetchLatestPush()).resolves.toEqual({
+      repo: "todoke",
+      url: "https://github.com/rishabhx29/todoke",
+      pushedAt: "2026-12-25T12:00:00Z",
+    });
   });
 });

@@ -31,6 +31,7 @@ import {
   SiElectron,
   SiSqlite,
   SiOllama,
+  SiSvelte,
 } from "react-icons/si";
 
 export type TechIcon = ComponentType<{ className?: string }>;
@@ -38,7 +39,7 @@ export type TechKey =
   | "next" | "ts" | "react" | "three" | "prisma" | "cloud" | "langchain" | "langgraph" | "rag"
   | "node" | "motion" | "tailwind" | "bun" | "eslint" | "radixui" | "charts" | "github" | "fastapi"
   | "redis" | "celery" | "tldraw" | "css3" | "python" | "anthropic" | "claude" | "gemini" | "llama"
-  | "rust" | "tauri" | "electron" | "sqlite" | "ollama";
+  | "rust" | "tauri" | "electron" | "sqlite" | "ollama" | "svelte";
 
 export type TechItem = TechKey | { label: string; tooltip?: string; };
 
@@ -69,7 +70,7 @@ export const iconMap: Record<TechKey, TechIcon> = {
   charts: SiChartdotjs, github: SiGithub, fastapi: SiFastapi, redis: SiRedis, celery: SiCelery,
   tldraw: SiTldraw, css3: SiCss, python: SiPython, anthropic: SiAnthropic, claude: SiClaude,
   gemini: SiGooglegemini, llama: SiMeta, rust: SiRust, tauri: SiTauri, electron: SiElectron,
-  sqlite: SiSqlite, ollama: SiOllama,
+  sqlite: SiSqlite, ollama: SiOllama, svelte: SiSvelte,
 };
 
 export const techNames: Record<TechKey, string> = {
@@ -79,7 +80,7 @@ export const techNames: Record<TechKey, string> = {
   radixui: "Radix UI", charts: "Charts", github: "GitHub API", fastapi: "FastAPI", redis: "Redis",
   celery: "Celery", tldraw: "tldraw", css3: "CSS3", python: "Python", anthropic: "Anthropic",
   claude: "Claude", gemini: "Gemini", llama: "LLaMA", rust: "Rust", tauri: "Tauri",
-  electron: "Electron", sqlite: "SQLite", ollama: "Ollama",
+  electron: "Electron", sqlite: "SQLite", ollama: "Ollama", svelte: "Svelte",
 };
 
 export const projectsData: Project[] = [
@@ -143,5 +144,20 @@ export const projectsData: Project[] = [
     backgroundImage: "/project-bg/mitra.webp",
     hasPin: true,
     status: "live",
+  },
+  {
+    slug: "todoke",
+    title: "Todoke",
+    imageTitle: "Verified LAN File Sharing",
+    src: "/project-image/Todoke.png",
+    video: "",
+    description: "Free, open-source cross-platform file sharing over LAN — parallel QUIC streams with BLAKE3 receipts.",
+    detailedDescription: "Cross-platform desktop and CLI file transfer built in Rust and Tauri 2. Streams files over parallel QUIC (quinn) channels with mDNS discovery, content-defined chunking (fastcdc), BLAKE3 verification per chunk, Ed25519 TOFU device identities, and reconcile-from-disk resume.",
+    tech: ["rust", "tauri", "svelte", "ts", { label: "QUIC" }, { label: "BLAKE3" }],
+    github: "https://github.com/rishabhx29/todoke",
+    live: "https://todokeweb.vercel.app",
+    backgroundImage: "/project-bg/tessera.webp",
+    hasPin: false,
+    status: "building",
   },
 ];

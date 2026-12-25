@@ -2,16 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowUpRight,
   Calendar,
   Clock,
 } from "lucide-react";
 import { BlogLikeButton } from "@/components/BlogLikeButton";
 import { BlogImage } from "@/components/BlogImage";
-import { CurrentTime } from "@/components/CurrentTime";
 import { FooterBackground } from "@/components/FooterBackground";
-import { TopControls } from "@/components/TopControls";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import {
   BlogBlock,
   blogPosts,
@@ -170,39 +168,14 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
       
 
 
-      <div className="absolute left-0 right-0 top-0 h-[var(--banner-h)] pointer-events-auto -z-0 page-band">
-        <FooterBackground />
-        <div className="absolute bottom-3 right-2 z-10 pointer-events-auto">
-          <CurrentTime />
-        </div>
-      </div>
-
-      <div className="absolute left-0 right-0 top-[var(--banner-h)] z-50 flex h-[var(--profile-h)] items-center px-4 page-band">
-        <div className="flex w-full items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-5">
-            <Link
-              href="/blogs"
-              className="group flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-200/50 bg-zinc-100 text-zinc-400 transition-all hover:bg-zinc-200 hover:text-zinc-900 dark:border-zinc-800/50 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-              aria-label="Back to all writing"
-            >
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-            </Link>
-            <div className="flex min-w-0 flex-col justify-center">
-              {/* Not an <h1>: the article title below owns the page's single H1. */}
-              <p className="text-[20px] font-bold leading-none tracking-tight text-zinc-800 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:text-zinc-100 dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
-                Writing
-              </p>
-              <p className="mt-1 truncate text-[12px] font-medium text-zinc-500 dark:text-zinc-400">
-                Writing/{post.slug}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex h-20 items-start justify-end gap-2 py-1 sm:h-24 sm:gap-3 max-md:hidden">
-            <TopControls />
-          </div>
-        </div>
-      </div>
+      <SubpageHeader
+        kicker="writing"
+        title="Writing"
+        subtitle={`Writing/${post.slug}`}
+        backHref="/blogs"
+        backLabel="Back to all writing"
+        titleAs="p"
+      />
 
       <main id="main-content" className="relative z-10 ml-0 mr-0 flex flex-col px-4 pb-16 pt-[var(--content-offset)] page-column">
         <article className="relative">

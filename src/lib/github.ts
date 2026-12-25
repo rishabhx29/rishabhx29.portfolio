@@ -13,6 +13,7 @@
 
 import {
   CONTRIBUTION_CALENDAR_QUERY,
+  LATEST_PUSH_QUERY,
   PULL_REQUEST_SEARCH_QUERIES,
   USER_PROFILE_QUERY,
   type PRFilterType,
@@ -41,6 +42,12 @@ export interface GithubProfile {
   publicRepos: number;
   totalContributions: number | null;
   pinnedRepos: GithubPinnedRepo[];
+}
+
+export interface GithubLatestPush {
+  repo: string;
+  url: string;
+  pushedAt: string;
 }
 
 export interface ContributionCalendar {
@@ -147,6 +154,7 @@ type RestRepo = {
   stargazers_count?: number;
   language?: string | null;
   fork?: boolean;
+  pushed_at?: string;
 };
 
 const GITHUB_USERNAME = "rishabhx29";
@@ -250,6 +258,47 @@ export async function fetchGithubProfile(): Promise<GithubProfile | null> {
   }
 
   return fetchPublicRestProfile();
+}
+
+/**
+ * Most recently pushed public repository for the status bar, or null when offline.
+ */
+export async function fetchLatestPush(): Promise<GithubLatestPush | null> {
+  const data = await runQuery(LATEST_PUSH_QUERY);
+  const node = (
+    data as {
+      user?: {
+        repositories?: {
+          nodes?: Array<{ name?: string; url?: string; pushedAt?: string } | null>;
+        };
+      };
+    } | null
+  )?.user?.repositories?.nodes?.[0];
+
+  if (node?.name && node?.url && node?.pushedAt) {
+    return { repo: node.name, url: node.url, pushedAt: node.pushedAt };
+  }
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=1&type=owner`,
+      {
+        headers: { Accept: "application/vnd.github+json" },
+        signal: AbortSignal.timeout(6_000),
+      },
+    );
+    if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) {
+      return null;
+    }
+    const repos = (await res.json()) as RestRepo[];
+    const latest = Array.isArray(repos) ? repos[0] : undefined;
+    if (latest?.name && latest?.html_url && latest?.pushed_at) {
+      return { repo: latest.name, url: latest.html_url, pushedAt: latest.pushed_at };
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 /** PRs that shouldn't appear in the open-source timeline. */

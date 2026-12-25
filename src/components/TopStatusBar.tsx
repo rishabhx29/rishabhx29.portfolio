@@ -1,4 +1,5 @@
 import { CurrentTime } from "@/components/CurrentTime";
+import { LatestPushChip } from "@/components/LatestPushChip";
 import { ProfileViews } from "@/components/ProfileViews";
 import { TopControls } from "@/components/TopControls";
 
@@ -14,6 +15,7 @@ export function TopStatusBar() {
         <CurrentTime variant="compact" />
         <span aria-hidden="true" className="opacity-45">·</span>
         <ProfileViews variant="chip" className="text-zinc-700 dark:text-zinc-200" />
+        <LatestPushChip />
       </div>
       <nav
         aria-label="Site controls"

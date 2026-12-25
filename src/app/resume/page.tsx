@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
-import { CurrentTime } from "@/components/CurrentTime";
-import { FooterBackground } from "@/components/FooterBackground";
+import { Download, ExternalLink, FileText } from "lucide-react";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
-import { TopControls } from "@/components/TopControls";
 
 import { siteUrl } from "@/lib/site";
 
@@ -53,38 +50,12 @@ export default function ResumePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeJsonLd) }}
       />
 
-      <div className="pointer-events-auto absolute left-0 right-0 top-0 h-[var(--banner-h)] page-band">
-        <FooterBackground />
-        <div className="pointer-events-auto absolute bottom-3 right-2 z-10">
-          <CurrentTime />
-        </div>
-      </div>
-
-      <header className="absolute left-0 right-0 top-[var(--banner-h)] z-50 flex h-[var(--profile-h)] items-center px-4 page-band">
-        <div className="flex w-full items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-            <Link
-              href="/"
-              aria-label="Back to home"
-              className="group flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-zinc-200/50 bg-zinc-100 text-zinc-400 transition-all hover:bg-zinc-200 hover:text-zinc-900 dark:border-zinc-800/50 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-            >
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-            </Link>
-            <div className="flex min-w-0 flex-col justify-center">
-              <h1 className="truncate text-[20px] font-bold leading-none text-zinc-800 [text-shadow:-1.5px_0_0_rgba(0,200,255,0.3),1.5px_0_0_rgba(255,80,0,0.3)] dark:text-zinc-100 dark:[text-shadow:-1.5px_0_0_rgba(0,200,255,0.6),1.5px_0_0_rgba(255,80,0,0.6)] sm:text-[24px]">
-                Resume
-              </h1>
-              <p className="mt-0.5 truncate text-[14px] text-zinc-500 dark:text-zinc-400">
-                Rishabh Tripathi
-              </p>
-            </div>
-          </div>
-
-          <div className="flex h-20 shrink-0 items-start justify-end gap-2 py-1 sm:h-24 sm:gap-3 max-md:hidden">
-            <TopControls />
-          </div>
-        </div>
-      </header>
+      <SubpageHeader
+        kicker="resume"
+        title="Resume"
+        subtitle="Rishabh Tripathi"
+        headerAs="header"
+      />
 
       <section className="relative z-10 ml-0 mr-0 flex min-h-screen flex-col px-4 pb-12 pt-[var(--content-offset)] page-column">
         <div className="flex flex-wrap items-center justify-between gap-3 py-4">
