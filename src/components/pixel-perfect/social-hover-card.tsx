@@ -10,7 +10,7 @@ import { experiences } from "@/data/experienceData";
 import { projectsData } from "@/data/projectsData";
 import { siteEducation, siteLocation, siteName, siteSocials } from "@/lib/site";
 
-const PROFILE_CACHE_KEY = "github_profile_v1";
+const PROFILE_CACHE_KEY = "github_profile_v2";
 const PROFILE_CACHE_TTL_MS = 10 * 60 * 1000;
 
 interface CachedProfile {
@@ -151,7 +151,7 @@ function GithubCardContent({
               alt={profile?.name || siteName}
               width={44}
               height={44}
-              quality={80}
+              unoptimized
               sizes="44px"
               className="h-full w-full object-cover"
             />
@@ -263,17 +263,39 @@ function XCardContent() {
       <div className="relative h-12 w-full overflow-hidden border-b border-black/[0.06] bg-[var(--page-bg)] dark:border-white/[0.08]">
         <Image
           src="/banner-living/sky-dusk.webp"
-          alt="Portfolio banner artwork"
+          alt=""
+          aria-hidden="true"
           fill
+          unoptimized
           sizes="292px"
           className="object-cover object-[50%_62%] dark:hidden"
         />
         <Image
-          src="/banner-city-still.webp"
-          alt="Portfolio night skyline artwork"
+          src="/banner-living/skyline-dusk.webp"
+          alt=""
+          aria-hidden="true"
           fill
+          unoptimized
           sizes="292px"
-          className="hidden object-cover object-center dark:block"
+          className="object-cover object-bottom dark:hidden"
+        />
+        <Image
+          src="/banner-living/sky-night.webp"
+          alt=""
+          aria-hidden="true"
+          fill
+          unoptimized
+          sizes="292px"
+          className="hidden object-cover object-[50%_60%] dark:block"
+        />
+        <Image
+          src="/banner-living/skyline-night.webp"
+          alt=""
+          aria-hidden="true"
+          fill
+          unoptimized
+          sizes="292px"
+          className="hidden object-cover object-bottom dark:block"
         />
       </div>
 
@@ -299,7 +321,7 @@ function XCardContent() {
           {siteName}
         </h3>
         <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-          @RishabhTri8805
+          @rishabhx29
         </p>
 
         <p className="mt-2 text-[12px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
@@ -317,7 +339,7 @@ function XCardContent() {
           ))}
         </div>
 
-        <CardFooterLink href={siteSocials.x} label="x.com/RishabhTri8805" />
+        <CardFooterLink href={siteSocials.x} label="x.com/rishabhx29" />
       </div>
     </div>
   );
@@ -389,7 +411,7 @@ function LinkedInCardContent() {
 
 function DiscordCardContent() {
   const [copied, setCopied] = useState(false);
-  const handle = "jiraya_sensei2139";
+  const handle = "rishabhx29";
 
   const handleCopy = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();

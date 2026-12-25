@@ -64,7 +64,7 @@ const profiles: { label: string; href: string }[] = [
   { label: "GitHub — @rishabhx29", href: siteSocials.github },
   { label: "LinkedIn — Rishabh Tripathi", href: siteSocials.linkedin },
   { label: "LeetCode — Rishabh2903", href: siteSocials.leetcode },
-  { label: "X — @RishabhTri8805", href: siteSocials.x },
+  { label: "X — @rishabhx29", href: siteSocials.x },
 ];
 
 const explore: { label: string; href: string; note: string }[] = [

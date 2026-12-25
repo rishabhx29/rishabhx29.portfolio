@@ -32,7 +32,7 @@ export const USER_PROFILE_QUERY = `
         following {
           totalCount
         }
-        repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
+        repositories(privacy: PUBLIC, ownerAffiliations: OWNER) {
           totalCount
         }
         contributionsCollection {
