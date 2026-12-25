@@ -11,7 +11,7 @@ const resumePath = "/Rishabh-Tripathi-Resume.pdf";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. 15 PRs merged into Mantine, T3 Code and Celery; full-stack engineer in Rust, Python and TypeScript.",
+    "Resume of Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. 17 upstream PRs merged into Mantine, T3 Code, Celery and MetaSSR; full-stack engineer in Rust, Python and TypeScript.",
   alternates: {
     canonical: "/resume",
   },
@@ -110,8 +110,8 @@ export default function ResumePage() {
             alt="Rishabh Tripathi resume"
             fill
             priority={true}
-            sizes="(min-width: 768px) 40vw, 100vw"
-            quality={75}
+            sizes="(min-width: 768px) 800px, 100vw"
+            quality={90}
             className="object-contain"
           />
         </div>

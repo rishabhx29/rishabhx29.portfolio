@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BannerParallax } from "@/components/BannerParallax";
 import { LivingBannerRuntime } from "@/components/LivingBannerRuntime";
 
 /**
@@ -11,17 +12,19 @@ import { LivingBannerRuntime } from "@/components/LivingBannerRuntime";
 export function LivingBanner() {
   return (
     <div className="absolute inset-0 h-full w-full overflow-hidden bg-[var(--page-bg)]">
-      <Image
-        src="/banner-living/sky-dusk.webp"
-        alt="Illustrated city skyline at golden-hour dusk with drifting clouds, distant hills, and a glowing commuter train"
-        fill
-        priority
-        fetchPriority="high"
-        unoptimized
-        sizes="100vw"
-        className="pointer-events-none object-cover object-[50%_62%] opacity-100 transition-opacity duration-700 ease-in-out motion-reduce:transition-none dark:opacity-0"
-      />
-      <LivingBannerRuntime />
+      <BannerParallax>
+        <Image
+          src="/banner-living/sky-dusk.webp"
+          alt="Illustrated city skyline at golden-hour dusk with drifting clouds, distant hills, and a glowing commuter train"
+          fill
+          priority
+          fetchPriority="high"
+          unoptimized
+          sizes="100vw"
+          className="pointer-events-none object-cover object-[50%_62%] opacity-100 transition-opacity duration-700 ease-in-out motion-reduce:transition-none dark:opacity-0"
+        />
+        <LivingBannerRuntime />
+      </BannerParallax>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"

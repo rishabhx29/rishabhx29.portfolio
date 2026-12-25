@@ -1,4 +1,5 @@
 import { DescriptionPointList } from "./rich-description";
+import { ExperienceAccordion } from "./ExperienceAccordion";
 import Image from "next/image";
 
 import { experiences } from "@/data/experienceData";
@@ -8,12 +9,12 @@ export function ExperienceList() {
     <div className="border-y border-black/[0.08] divide-y divide-black/[0.08] dark:border-white/[0.08] dark:divide-white/[0.07]">
       {experiences.map((item) => {
         return (
-          <details key={item.title} className="group relative">
-            <summary
-              className="flex cursor-pointer list-none flex-col items-start gap-2.5 rounded-xl px-3 py-4 -mx-3 transition-colors hover:bg-[var(--surface-bg)]/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 relative z-20 sm:flex-row sm:items-center sm:justify-between sm:gap-4 dark:hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden"
-              aria-label={`Toggle details for ${item.role} at ${item.title}`}
-            >
-              <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
+          <ExperienceAccordion
+            key={item.title}
+            ariaLabel={`Toggle details for ${item.role} at ${item.title}`}
+            summary={
+              <>
+                <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
                 <div className="size-10 shrink-0 rounded-[10px] border border-black/[0.09] bg-[var(--surface-bg)] p-[2px] dark:border-white/[0.1] dark:bg-[#1c1c1e]">
                   <div className="w-full h-full rounded-[7px] border border-black/[0.05] dark:border-white/[0.06] bg-[#faf8f3] dark:bg-[#222224] flex items-center justify-center overflow-hidden relative">
                     {item.srcDark ? (
@@ -110,7 +111,7 @@ export function ExperienceList() {
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
-                    className="absolute -right-5 top-1/2 mt-[-0.5px] h-3.5 w-3.5 -translate-y-1/2 text-zinc-400 transition-transform duration-300 group-open:rotate-180"
+                    className="absolute -right-5 top-1/2 mt-[-0.5px] h-3.5 w-3.5 -translate-y-1/2 text-zinc-400 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-aria-expanded:rotate-180 motion-reduce:transition-none"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2.2"
@@ -122,7 +123,9 @@ export function ExperienceList() {
                   {item.location}
                 </span>
               </div>
-            </summary>
+              </>
+            }
+          >
 
             <div className="px-3 pb-5 pt-1 text-[14px] text-zinc-600 sm:pl-[56px] sm:pr-4 dark:text-zinc-400">
                   {item.metrics && (
@@ -176,7 +179,7 @@ export function ExperienceList() {
                     </div>
                   )}
             </div>
-          </details>
+          </ExperienceAccordion>
         );
       })}
     </div>

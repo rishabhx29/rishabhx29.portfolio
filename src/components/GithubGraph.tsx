@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight } from "lucide-react";
-import { fetchContributionCalendar } from "@/lib/github";
+import { computeContributionStats, fetchContributionCalendar } from "@/lib/github";
 
 interface ContributionDay {
   contributionCount: number;
@@ -96,10 +96,10 @@ export function GithubGraph() {
   const contributionLevels = useMemo<ContributionLevel[]>(
     () => [
       { cell: "bg-[#ebe5da] dark:bg-[#1c1a18]" },
-      { cell: "bg-[#e3d1b8] dark:bg-[#3b2f24]" },
-      { cell: "bg-[#d6bea0] dark:bg-[#6b4c2f]" },
-      { cell: "bg-[#b98d5f] dark:bg-[#a8753f]" },
-      { cell: "bg-[#8c5a2f] dark:bg-[#d6bea0]" },
+      { cell: "bg-[#e5cbb8] dark:bg-[#3b261d]" },
+      { cell: "bg-[#d29b7a] dark:bg-[#6e3b26]" },
+      { cell: "bg-[#b36a46] dark:bg-[#a55b3b]" },
+      { cell: "bg-[#8f4426] dark:bg-[#d08962]" },
     ],
     []
   );
@@ -134,6 +134,16 @@ export function GithubGraph() {
       y: rect.top,
     });
   };
+
+  const stats = useMemo(() => computeContributionStats(weeks), [weeks]);
+  const isInitialLoading = loading && weeks.length === 0;
+  const busiestDateLabel = useMemo(() => {
+    if (!stats.busiestDay) return null;
+    return new Intl.DateTimeFormat("en", {
+      month: "short",
+      day: "numeric",
+    }).format(new Date(`${stats.busiestDay.date}T00:00:00`));
+  }, [stats.busiestDay]);
 
   const defaultMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const graphWeeks = weeks.length > 0 ? weeks : emptyWeeks;
@@ -224,7 +234,7 @@ export function GithubGraph() {
                               <div
                                 key={day.date}
                                 aria-hidden="true"
-                                className={`aspect-square w-full rounded-[2px] opacity-85 outline-none transition-[opacity,transform] hover:scale-125 hover:opacity-100 dark:opacity-75 dark:hover:opacity-100 ${color.cell}`}
+                                className={`aspect-square w-full rounded-[2px] opacity-90 outline-none transition-[opacity,transform] duration-150 hover:scale-125 hover:opacity-100 dark:opacity-85 dark:hover:opacity-100 ${color.cell}`}
                                 onMouseEnter={(event) => showTooltip(day, event)}
                                 onMouseLeave={() => setTooltip(null)}
                               />
@@ -244,18 +254,70 @@ export function GithubGraph() {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">LESS</span>
-          <div className="flex shrink-0 items-center gap-1.5">
-            {contributionLevels.map((level) => (
-              <div
-                key={level.cell}
-                aria-hidden="true"
-                className={`size-2 rounded-[2px] opacity-85 dark:opacity-75 ${level.cell}`}
-              />
-            ))}
+        <div className="mt-4 flex flex-col gap-2.5 border-t border-black/[0.06] pt-3 dark:border-white/[0.07] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.04em] text-zinc-500 dark:text-zinc-400 tabular-nums">
+            <span className="inline-flex items-center gap-1.5">
+              {stats.currentStreak > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#8f4426] dark:bg-[#d08962]"
+                />
+              )}
+              <span>streak</span>
+              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                {isInitialLoading ? "…" : `${stats.currentStreak}d`}
+              </span>
+            </span>
+
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">
+              ·
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span>best</span>
+              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                {isInitialLoading ? "…" : `${stats.longestStreak}d`}
+              </span>
+            </span>
+
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">
+              ·
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span>peak</span>
+              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                {isInitialLoading
+                  ? "…"
+                  : stats.busiestDay
+                    ? stats.busiestDay.count
+                    : 0}
+              </span>
+              {!isInitialLoading && busiestDateLabel && (
+                <span className="text-zinc-400 dark:text-zinc-500">
+                  ({busiestDateLabel})
+                </span>
+              )}
+            </span>
           </div>
-          <span className="font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">MORE</span>
+
+          <div className="flex items-center justify-between gap-2.5 sm:justify-end">
+            <span className="font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
+              LESS
+            </span>
+            <div className="flex shrink-0 items-center gap-1.5">
+              {contributionLevels.map((level) => (
+                <div
+                  key={level.cell}
+                  aria-hidden="true"
+                  className={`size-2 rounded-[2px] opacity-90 dark:opacity-85 ${level.cell}`}
+                />
+              ))}
+            </div>
+            <span className="font-mono text-[9px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
+              MORE
+            </span>
+          </div>
         </div>
       </div>
 

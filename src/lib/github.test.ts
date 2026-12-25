@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let fetchContributionCalendar: typeof import("./github").fetchContributionCalendar;
+let computeContributionStats: typeof import("./github").computeContributionStats;
 let fetchPullRequests: typeof import("./github").fetchPullRequests;
 let fetchGithubProfile: typeof import("./github").fetchGithubProfile;
 let fetchLatestPush: typeof import("./github").fetchLatestPush;
@@ -9,6 +10,7 @@ beforeEach(async () => {
   vi.resetModules();
   const mod = await import("./github");
   fetchContributionCalendar = mod.fetchContributionCalendar;
+  computeContributionStats = mod.computeContributionStats;
   fetchPullRequests = mod.fetchPullRequests;
   fetchGithubProfile = mod.fetchGithubProfile;
   fetchLatestPush = mod.fetchLatestPush;
@@ -286,6 +288,77 @@ describe("fetchLatestPush", () => {
       repo: "todoke",
       url: "https://github.com/rishabhx29/todoke",
       pushedAt: "2026-12-25T12:00:00Z",
+    });
+  });
+});
+
+describe("computeContributionStats", () => {
+  it("returns zeros and null busiestDay when empty or all zero", () => {
+    expect(computeContributionStats([])).toEqual({
+      currentStreak: 0,
+      longestStreak: 0,
+      busiestDay: null,
+    });
+
+    expect(
+      computeContributionStats([
+        {
+          contributionDays: [
+            { date: "2026-12-24", contributionCount: 0 },
+            { date: "2026-12-25", contributionCount: 0 },
+          ],
+        },
+      ]),
+    ).toEqual({
+      currentStreak: 0,
+      longestStreak: 0,
+      busiestDay: null,
+    });
+  });
+
+  it("computes longest streak, busiest day, and preserves active streak when today is 0", () => {
+    const stats = computeContributionStats([
+      {
+        contributionDays: [
+          { date: "2026-12-18", contributionCount: 4 },
+          { date: "2026-12-19", contributionCount: 12 },
+          { date: "2026-12-20", contributionCount: 3 },
+          { date: "2026-12-21", contributionCount: 1 },
+          { date: "2026-12-22", contributionCount: 0 },
+        ],
+      },
+      {
+        contributionDays: [
+          { date: "2026-12-23", contributionCount: 2 },
+          { date: "2026-12-24", contributionCount: 12 },
+          { date: "2026-12-25", contributionCount: 0 },
+        ],
+      },
+    ]);
+
+    expect(stats).toEqual({
+      currentStreak: 2,
+      longestStreak: 4,
+      busiestDay: { count: 12, date: "2026-12-24" },
+    });
+  });
+
+  it("counts today in currentStreak when today has contributions", () => {
+    const stats = computeContributionStats([
+      {
+        contributionDays: [
+          { date: "2026-12-22", contributionCount: 0 },
+          { date: "2026-12-23", contributionCount: 1 },
+          { date: "2026-12-24", contributionCount: 5 },
+          { date: "2026-12-25", contributionCount: 3 },
+        ],
+      },
+    ]);
+
+    expect(stats).toEqual({
+      currentStreak: 3,
+      longestStreak: 3,
+      busiestDay: { count: 5, date: "2026-12-24" },
     });
   });
 });

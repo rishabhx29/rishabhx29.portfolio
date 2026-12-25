@@ -6,6 +6,13 @@ export function DottedDivider() {
       </div>
       <span className="absolute inset-y-0 left-0 border-l border-dashed border-black/[0.12] dark:border-white/[0.14]" />
       <span className="absolute inset-y-0 right-0 border-r border-dashed border-black/[0.12] dark:border-white/[0.14]" />
+      <span className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] leading-none text-[#8f4426]/65 dark:text-[#d08962]/65">
+        +
+      </span>
+      <span className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 font-mono text-[10px] leading-none text-[#8f4426]/65 dark:text-[#d08962]/65">
+        +
+      </span>
+      <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8f4426]/45 dark:bg-[#d08962]/50" />
     </div>
   );
 }

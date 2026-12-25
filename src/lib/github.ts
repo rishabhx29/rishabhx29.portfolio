@@ -61,6 +61,65 @@ export interface ContributionCalendar {
   }>;
 }
 
+export interface ContributionStats {
+  currentStreak: number;
+  longestStreak: number;
+  busiestDay: {
+    count: number;
+    date: string;
+  } | null;
+}
+
+/**
+ * Derive current streak, longest streak, and busiest day directly from calendar
+ * weeks. If today (the final entry) has 0 contributions yet, an ongoing streak
+ * ending yesterday still counts as the current streak.
+ */
+export function computeContributionStats(
+  weeks: ContributionCalendar["weeks"],
+): ContributionStats {
+  const days = weeks
+    .flatMap((week) => week.contributionDays)
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (days.length === 0) {
+    return { currentStreak: 0, longestStreak: 0, busiestDay: null };
+  }
+
+  let longestStreak = 0;
+  let running = 0;
+  let busiestDay: ContributionStats["busiestDay"] = null;
+
+  for (const day of days) {
+    if (day.contributionCount > 0) {
+      running += 1;
+      if (running > longestStreak) longestStreak = running;
+      if (!busiestDay || day.contributionCount >= busiestDay.count) {
+        busiestDay = { count: day.contributionCount, date: day.date };
+      }
+    } else {
+      running = 0;
+    }
+  }
+
+  let endIndex = days.length - 1;
+  if (days[endIndex].contributionCount === 0 && endIndex > 0) {
+    endIndex -= 1;
+  }
+
+  let currentStreak = 0;
+  for (let i = endIndex; i >= 0; i -= 1) {
+    if (days[i].contributionCount > 0) {
+      currentStreak += 1;
+    } else {
+      break;
+    }
+  }
+
+  return { currentStreak, longestStreak, busiestDay };
+}
+
 export interface PullRequest {
   id: number;
   title: string;
