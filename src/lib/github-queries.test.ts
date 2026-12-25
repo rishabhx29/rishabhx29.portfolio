@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CONTRIBUTION_CALENDAR_QUERY,
   PULL_REQUEST_SEARCH_QUERIES,
+  USER_PROFILE_QUERY,
   isAllowedQuery,
   normalizeQuery,
 } from "./github-queries";
@@ -18,6 +19,7 @@ import {
 
 describe("isAllowedQuery", () => {
   it("accepts every query the site itself sends", () => {
+    expect(isAllowedQuery(USER_PROFILE_QUERY)).toBe(true);
     expect(isAllowedQuery(CONTRIBUTION_CALENDAR_QUERY)).toBe(true);
 
     for (const query of Object.values(PULL_REQUEST_SEARCH_QUERIES)) {

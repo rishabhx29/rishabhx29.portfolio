@@ -1,80 +1,453 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import * as HoverCard from "@radix-ui/react-hover-card";
-import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { ArrowUpRight, Check, Copy, MapPin, Star } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { fetchGithubProfile, type GithubProfile } from "@/lib/github";
+import { experiences } from "@/data/experienceData";
+import { projectsData } from "@/data/projectsData";
+import { siteEducation, siteLocation, siteName, siteSocials } from "@/lib/site";
 
-const darkBannerImage = "bg-gradient-to-br from-[#1b2436] via-[#31425f] to-[#8a6a48]";
+const PROFILE_CACHE_KEY = "github_profile_v1";
+const PROFILE_CACHE_TTL_MS = 10 * 60 * 1000;
 
-interface SocialProfile {
-  name: string;
-  handle: string;
-  avatar: string;
-  bio: string;
-  location: string;
-  banner?: string;
-  stats: {
-    label: string;
-    value: string | number;
-  }[];
+interface CachedProfile {
+  fetchedAt: number;
+  profile: GithubProfile;
 }
 
-const socialProfiles: Record<string, SocialProfile> = {
-  GitHub: {
-    name: "Rishabh Tripathi",
-    handle: "rishabhx29",
-    avatar: "https://github.com/rishabhx29.png",
-    bio: "Full-stack dev • Open-source Project Admin • Building Traceon, VeloKey, Tessera & Mitra",
-    location: "India",
-    stats: [
-      { value: "50+", label: "Repositories" },
-      { value: "100+", label: "Followers" },
-    ],
-  },
-  X: {
-    name: "Rishabh Tripathi",
-    handle: "@RishabhTri8805",
-    avatar: "https://unavatar.io/twitter/RishabhTri8805",
-    banner: darkBannerImage,
-    bio: "Shipping code and sharing the journey. React, Next.js, and everything in between.",
-    location: "India",
-    stats: [
-      { value: "100+", label: "Following" },
-      { value: "500+", label: "Followers" },
-    ],
-  },
-  LinkedIn: {
-    name: "Rishabh Tripathi",
-    handle: "in/rishabh-tripathi-728a77317",
-    avatar: "https://github.com/rishabhx29.png",
-    banner: darkBannerImage,
-    bio: "Software Engineer | Full-Stack Developer | Open-Source Contributor",
-    location: "India",
-    stats: [
-      { value: "500+", label: "Connections" },
-    ],
-  },
-  Medium: {
-    name: "Rishabh Tripathi",
-    handle: "@rishabhx29",
-    avatar: "https://github.com/rishabhx29.png",
-    bio: "Writing about modern web engineering, pixel-perfect design systems, and frontend optimizations.",
-    location: "India",
-    stats: [
-      { value: "12", label: "Stories" },
-      { value: "85", label: "Followers" },
-    ],
-  },
-  Discord: {
-    name: "Rishabh",
-    handle: "jiraya_sensei2139",
-    avatar: "/Rishabh-Avatar.jpg",
-    bio: "Building stuff, breaking stuff, shipping anyway.",
-    location: "",
-    stats: [],
-  },
-};
+const FALLBACK_GITHUB_REPOS = projectsData.slice(0, 2).map((project) => ({
+  name: project.slug,
+  url: project.github,
+  stargazerCount: 0,
+  primaryLanguage: null,
+}));
+
+function readCachedGithubProfile(): GithubProfile | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(PROFILE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CachedProfile>;
+    if (
+      !parsed?.profile ||
+      typeof parsed.fetchedAt !== "number" ||
+      Date.now() - parsed.fetchedAt > PROFILE_CACHE_TTL_MS
+    ) {
+      return null;
+    }
+    return parsed.profile;
+  } catch {
+    return null;
+  }
+}
+
+function readCachedTotalContributions(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem("github_contributions");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { totalContributions?: unknown };
+    return typeof parsed.totalContributions === "number" ? parsed.totalContributions : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedGithubProfile(profile: GithubProfile) {
+  if (typeof window === "undefined") return;
+  try {
+    const payload: CachedProfile = { fetchedAt: Date.now(), profile };
+    window.localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore quota/storage errors; live state still renders.
+  }
+}
+
+function useLiveGithubProfile(enabled: boolean) {
+  const [profile, setProfile] = useState<GithubProfile | null>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "live" | "offline">("idle");
+  const inFlightRef = useRef(false);
+
+  const load = useCallback(() => {
+    if (!enabled) return;
+
+    const cached = readCachedGithubProfile();
+    if (cached) {
+      setProfile((prev) =>
+        prev ?? {
+          ...cached,
+          totalContributions: cached.totalContributions ?? readCachedTotalContributions(),
+        },
+      );
+      setStatus("live");
+      return;
+    }
+
+    if (inFlightRef.current || status === "live") return;
+
+    inFlightRef.current = true;
+    setStatus("loading");
+    void fetchGithubProfile()
+      .then((fresh) => {
+        if (fresh) {
+          const enriched: GithubProfile = {
+            ...fresh,
+            totalContributions: fresh.totalContributions ?? readCachedTotalContributions(),
+          };
+          setProfile(enriched);
+          writeCachedGithubProfile(enriched);
+          setStatus("live");
+        } else {
+          setStatus("offline");
+        }
+      })
+      .finally(() => {
+        inFlightRef.current = false;
+      });
+  }, [enabled, status]);
+
+  return { profile, status, load };
+}
+
+function CardFooterLink({ href, label }: Readonly<{ href: string; label: string }>) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group/link mt-3 flex items-center justify-between border-t border-black/[0.07] pt-2.5 font-mono text-[10.5px] text-zinc-500 transition-colors hover:text-[#8f4426] dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-[#d08962]"
+    >
+      <span className="truncate">{label}</span>
+      <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+    </a>
+  );
+}
+
+function GithubCardContent({
+  profile,
+  status,
+}: Readonly<{
+  profile: GithubProfile | null;
+  status: "idle" | "loading" | "live" | "offline";
+}>) {
+  const isLive = status === "live" && profile !== null;
+  const isLoading = status === "loading" && profile === null;
+  const repos = isLive && profile.pinnedRepos.length > 0 ? profile.pinnedRepos : FALLBACK_GITHUB_REPOS;
+  const displayBio =
+    profile?.bio?.trim() ||
+    "Full-stack & local-first tools — building Todoke, Tessera, Traceon & VeloKey.";
+  const displayLocation = profile?.location?.trim() || siteLocation;
+
+  return (
+    <div className="p-3.5">
+      <div className="flex items-center justify-between gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-black/[0.08] bg-[var(--page-bg)] dark:border-white/[0.12]">
+            <Image
+              src={profile?.avatarUrl || "https://github.com/rishabhx29.png"}
+              alt={profile?.name || siteName}
+              width={44}
+              height={44}
+              quality={80}
+              sizes="44px"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="min-w-0">
+            <h3 className="truncate text-[13.5px] font-semibold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">
+              {profile?.name || siteName}
+            </h3>
+            <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              @{profile?.login || "rishabhx29"}
+            </p>
+          </div>
+        </div>
+
+        {isLive && (
+          <span
+            title="Live data from GitHub"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-emerald-700 dark:border-emerald-400/20 dark:text-emerald-300"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            live
+          </span>
+        )}
+      </div>
+
+      <p className="mt-2.5 text-[12px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
+        {displayBio}
+      </p>
+
+      <div className="mt-2 flex items-center gap-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+        <MapPin aria-hidden="true" className="h-3 w-3 shrink-0 opacity-75" />
+        <span className="truncate">{displayLocation}</span>
+      </div>
+
+      <div className="mt-2.5 flex flex-col gap-1">
+        {repos.map((repo) => (
+          <a
+            key={repo.name}
+            href={repo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/repo flex items-center justify-between gap-2 rounded-lg border border-black/[0.06] bg-black/[0.02] px-2.5 py-1.5 text-[11.5px] transition-colors hover:border-black/[0.14] hover:bg-black/[0.04] dark:border-white/[0.07] dark:bg-white/[0.03] dark:hover:border-white/[0.15] dark:hover:bg-white/[0.06]"
+          >
+            <span className="truncate font-mono font-medium text-zinc-800 group-hover/repo:text-[#8f4426] dark:text-zinc-200 dark:group-hover/repo:text-[#d08962]">
+              {repo.name}
+            </span>
+            <span className="flex shrink-0 items-center gap-2 font-mono text-[10.5px] text-zinc-500 dark:text-zinc-400">
+              {repo.primaryLanguage && (
+                <span className="flex items-center gap-1">
+                  {repo.primaryLanguage.color && (
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: repo.primaryLanguage.color }}
+                    />
+                  )}
+                  {repo.primaryLanguage.name}
+                </span>
+              )}
+              {repo.stargazerCount > 0 && (
+                <span className="inline-flex items-center gap-0.5 tabular-nums">
+                  <Star aria-hidden="true" className="h-2.5 w-2.5" />
+                  {repo.stargazerCount}
+                </span>
+              )}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {isLoading ? (
+        <div className="mt-3 flex items-center gap-3 border-t border-black/[0.07] pt-2.5 dark:border-white/[0.08]">
+          <div className="h-3 w-16 animate-pulse rounded bg-black/[0.08] dark:bg-white/[0.08]" />
+          <div className="h-3 w-20 animate-pulse rounded bg-black/[0.08] dark:bg-white/[0.08]" />
+        </div>
+      ) : isLive ? (
+        <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-black/[0.07] pt-2.5 text-[11.5px] tabular-nums text-zinc-500 dark:border-white/[0.08] dark:text-zinc-400">
+          <span>
+            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+              {profile.publicRepos}
+            </strong>{" "}
+            repos
+          </span>
+          <span>
+            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+              {profile.followers}
+            </strong>{" "}
+            followers
+          </span>
+          {profile.totalContributions !== null && (
+            <span>
+              <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                {profile.totalContributions}
+              </strong>{" "}
+              contribs
+            </span>
+          )}
+        </div>
+      ) : (
+        <CardFooterLink href={siteSocials.github} label="github.com/rishabhx29" />
+      )}
+    </div>
+  );
+}
+
+function XCardContent() {
+  return (
+    <div>
+      <div className="relative h-12 w-full overflow-hidden border-b border-black/[0.06] bg-[var(--page-bg)] dark:border-white/[0.08]">
+        <Image
+          src="/banner-living/sky-dusk.webp"
+          alt="Portfolio banner artwork"
+          fill
+          sizes="292px"
+          className="object-cover object-[50%_62%] dark:hidden"
+        />
+        <Image
+          src="/banner-city-still.webp"
+          alt="Portfolio night skyline artwork"
+          fill
+          sizes="292px"
+          className="hidden object-cover object-center dark:block"
+        />
+      </div>
+
+      <div className="p-3.5 pt-0">
+        <div className="relative mb-1.5 h-7">
+          <div className="absolute -top-6 left-0 h-12 w-12 overflow-hidden rounded-full border-2 border-[var(--surface-bg)] bg-[var(--page-bg)] shadow-sm dark:border-[#161618]">
+            <Image
+              src="/Rishabh-photo.jpg"
+              alt={siteName}
+              width={48}
+              height={48}
+              quality={80}
+              sizes="48px"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <span className="absolute right-0 top-1.5 font-mono text-[10px] tracking-[0.06em] text-[#8f4426] dark:text-[#d08962]">
+            build in public
+          </span>
+        </div>
+
+        <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">
+          {siteName}
+        </h3>
+        <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+          @RishabhTri8805
+        </p>
+
+        <p className="mt-2 text-[12px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
+          Shipping notes, UI craft, and engineering updates while building Todoke, Tessera &amp; Traceon.
+        </p>
+
+        <div className="mt-2.5 flex flex-wrap gap-1">
+          {["Todoke", "TypeScript", "Rust", "Open Source"].map((topic) => (
+            <span
+              key={topic}
+              className="rounded-full border border-black/[0.07] bg-black/[0.025] px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-zinc-300"
+            >
+              {topic}
+            </span>
+          ))}
+        </div>
+
+        <CardFooterLink href={siteSocials.x} label="x.com/RishabhTri8805" />
+      </div>
+    </div>
+  );
+}
+
+function LinkedInCardContent() {
+  const internship = experiences[0];
+  const ossRole = experiences[1];
+
+  return (
+    <div className="p-3.5">
+      <div className="flex items-center gap-2.5">
+        <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-black/[0.08] bg-[var(--page-bg)] dark:border-white/[0.12]">
+          <Image
+            src="/Rishabh-photo.jpg"
+            alt={siteName}
+            width={44}
+            height={44}
+            quality={80}
+            sizes="44px"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="min-w-0">
+          <h3 className="truncate text-[13.5px] font-semibold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">
+            {siteName}
+          </h3>
+          <p className="mt-0.5 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+            Full-Stack Engineer · {siteLocation}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-1.5 border-t border-black/[0.07] pt-2.5 dark:border-white/[0.08]">
+        {internship && (
+          <div className="flex items-baseline justify-between gap-2 text-[11.5px]">
+            <span className="truncate font-medium text-zinc-800 dark:text-zinc-200">
+              {internship.role}
+            </span>
+            <span className="shrink-0 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+              Ecera System
+            </span>
+          </div>
+        )}
+        {ossRole && (
+          <div className="flex items-baseline justify-between gap-2 text-[11.5px]">
+            <span className="truncate font-medium text-zinc-800 dark:text-zinc-200">
+              {ossRole.role} ({ossRole.title})
+            </span>
+            <span className="shrink-0 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+              &amp; GSSoC
+            </span>
+          </div>
+        )}
+        <div className="flex items-baseline justify-between gap-2 text-[11.5px]">
+          <span className="truncate text-zinc-600 dark:text-zinc-300">
+            {siteEducation.shortName} · CSE (AI &amp; Robotics)
+          </span>
+          <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#8f4426] dark:text-[#d08962]">
+            {siteEducation.cgpa}
+          </span>
+        </div>
+      </div>
+
+      <CardFooterLink href={siteSocials.linkedin} label="linkedin.com/in/rishabh-tripathi" />
+    </div>
+  );
+}
+
+function DiscordCardContent() {
+  const [copied, setCopied] = useState(false);
+  const handle = "jiraya_sensei2139";
+
+  const handleCopy = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(handle);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable; ignore gracefully.
+    }
+  };
+
+  return (
+    <div className="p-3.5">
+      <div className="flex items-center gap-2.5">
+        <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-black/[0.08] bg-[var(--page-bg)] dark:border-white/[0.12]">
+          <Image
+            src="/Rishabh-Avatar.jpg"
+            alt={siteName}
+            width={44}
+            height={44}
+            quality={80}
+            sizes="44px"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="min-w-0">
+          <h3 className="truncate text-[13.5px] font-semibold tracking-[-0.01em] text-zinc-900 dark:text-zinc-50">
+            Rishabh
+          </h3>
+          <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+            @{handle}
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-2.5 text-[12px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
+        Best place for quick dev chats, open-source collabs, or pair debugging.
+      </p>
+
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="mt-3 flex w-full cursor-pointer items-center justify-between rounded-lg border border-black/[0.09] bg-black/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-zinc-700 transition-colors hover:border-black/[0.18] hover:bg-black/[0.06] active:scale-[0.98] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/[0.18] dark:hover:bg-white/[0.08]"
+      >
+        <span>{copied ? "Copied username" : `Copy @${handle}`}</span>
+        {copied ? (
+          <Check aria-hidden="true" className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+        ) : (
+          <Copy aria-hidden="true" className="h-3.5 w-3.5 opacity-70" />
+        )}
+      </button>
+    </div>
+  );
+}
+
+const SUPPORTED_SOCIALS = new Set(["GitHub", "X", "LinkedIn", "Discord"]);
 
 type SocialHoverCardProps = Readonly<{
   socialName: string;
@@ -83,244 +456,49 @@ type SocialHoverCardProps = Readonly<{
 
 export default function SocialHoverCard({ socialName, children }: SocialHoverCardProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const profile = socialProfiles[socialName];
+  const isGithub = socialName === "GitHub";
+  const { profile, status, load } = useLiveGithubProfile(isGithub);
 
-  // If there's no profile configuration for this social name, just render the child as-is
-  if (!profile) {
+  if (!SUPPORTED_SOCIALS.has(socialName)) {
     return <>{children}</>;
   }
+
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open);
+    if (open && isGithub) {
+      load();
+    }
+  };
 
   return (
     <HoverCard.Root
       open={isOpen}
-      onOpenChange={setIsOpen}
-      openDelay={80}
-      closeDelay={120}
+      onOpenChange={handleOpenChange}
+      openDelay={90}
+      closeDelay={140}
     >
-      <HoverCard.Trigger asChild>
+      <HoverCard.Trigger asChild onPointerEnter={isGithub ? load : undefined} onFocus={isGithub ? load : undefined}>
         <span className="inline-block">{children}</span>
       </HoverCard.Trigger>
       {isOpen ? (
-          <HoverCard.Portal>
-            <HoverCard.Content
-              side="bottom"
-              align="center"
-              sideOffset={8}
-              className={cn(
-                "z-50 w-[230px] overflow-hidden rounded-xl border border-black/5 bg-white/95 text-zinc-900 shadow-2xl backdrop-blur-md outline-none sm:w-[250px]",
-                "animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 duration-200 select-none dark:border-white/5 dark:bg-[#0c0c0e]/95 dark:text-zinc-100",
-              )}
-            >
-                {socialName === "GitHub" || socialName === "Discord" ? (
-                  // Official flat Layout (No banner, side-by-side avatar and name/handle)
-                  <div className="p-4">
-                    {/* Top Row: Avatar & Name side-by-side */}
-                    <div className="flex items-center gap-3">
-                      {/* Circular Avatar Container with status dot */}
-                      <div className="relative shrink-0">
-                        <div className="w-12 h-12 rounded-full overflow-hidden border border-black/5 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900">
-                          <Image
-                            src={profile.avatar}
-                            alt={profile.name}
-                            width={48}
-                            height={48}
-                            loading="lazy"
-                            decoding="async"
-                            quality={75}
-                            sizes="48px"
-                            className="w-full h-full object-cover grayscale opacity-90 contrast-100 mix-blend-multiply dark:mix-blend-normal"
-                          />
-                        </div>
-                        {/* Discord active green dot indicator */}
-                        {socialName === "Discord" && (
-                          <div aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#0c0c0e] bg-green-500 shadow-sm" />
-                        )}
-                      </div>
-
-                      {/* Name and Handle */}
-                      <div className="flex flex-col min-w-0">
-                        <h3 className="text-[13.5px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 truncate leading-tight">
-                          {profile.name}
-                        </h3>
-                        <span className={cn(
-                          "text-[11.5px] mt-0.5 leading-none",
-                          socialName === "Discord"
-                            ? "text-zinc-400 dark:text-zinc-500 font-sans"
-                            : "text-zinc-400 dark:text-zinc-500 font-mono"
-                        )}>
-                          {profile.handle}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Bio Section */}
-                    <div className="mt-3">
-                      <p className="text-[12px] leading-relaxed text-zinc-800 dark:text-zinc-300">
-                        {profile.bio}
-                      </p>
-                    </div>
-
-                    {/* Discord Status Footer */}
-                    {socialName === "Discord" && (
-                      <div className="mt-3.5 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11.5px]">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
-                          <span className="text-zinc-700 dark:text-zinc-300 font-semibold">Online</span>
-                        </div>
-                        <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-sans uppercase tracking-wider font-semibold">Active Status</span>
-                      </div>
-                    )}
-
-                    {/* Location Section */}
-                    {profile.location && (
-                      <div className="mt-2.5 flex items-center gap-1.5">
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                        <span className="text-[10.5px] text-zinc-400 dark:text-zinc-500">
-                          {profile.location}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Stats Section */}
-                    {profile.stats && profile.stats.length > 0 && (
-                      <div className="mt-3.5 flex items-center gap-5 text-[12px] text-zinc-400 dark:text-zinc-500 pt-3 border-t border-black/5 dark:border-white/5">
-                        {profile.stats.map((stat) => (
-                          <div key={stat.label} className="flex items-center gap-1">
-                            <span className="font-extrabold text-zinc-950 dark:text-zinc-100">
-                              {stat.value}
-                            </span>
-                            <span className="text-zinc-400 dark:text-zinc-500">
-                              {stat.label}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  // Twitter / LinkedIn / Others stacked banner layout
-                  <>
-                    {/* Banner Section */}
-                    {profile.banner ? (
-                      <div className="relative w-full h-[64px] bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-                        {profile.banner.startsWith("bg-") ? (
-                          <div className={cn("w-full h-full", profile.banner)} />
-                        ) : (
-                          <Image
-                            src={profile.banner}
-                            alt={`${profile.name} profile banner`}
-                            fill
-                            sizes="280px"
-                            loading="lazy"
-                            decoding="async"
-                            quality={60}
-                            className="object-cover object-[center_20%] opacity-95 scale-[1.15] origin-right"
-                          />
-                        )}
-                      </div>
-                    ) : (
-                      // Fallback dark gradient banner for cards without a customized banner
-                      <div className="relative w-full h-[36px] bg-gradient-to-r from-zinc-100 to-zinc-200 dark:from-zinc-900 dark:to-zinc-950 border-b border-black/5 dark:border-white/5" />
-                    )}
-
-                    {/* Card Content Container */}
-                    <div className="p-3.5 pt-0">
-                      {/* Avatar Section (with absolute overlap) */}
-                      <div className="relative h-9 mb-1.5">
-                        <div className={cn(
-                          "absolute -top-7 left-0 rounded-full overflow-hidden border-2 bg-zinc-100 dark:bg-zinc-900 shadow-sm shrink-0",
-                          profile.banner
-                            ? "w-14 h-14 border-white dark:border-[#0c0c0e]"
-                            : "w-12 h-12 border-black/5 dark:border-white/10 -top-4"
-                        )}>
-                          <Image
-                            src={profile.avatar}
-                            alt={profile.name}
-                            width={56}
-                            height={56}
-                            loading="lazy"
-                            decoding="async"
-                            quality={75}
-                            sizes="56px"
-                            className="w-full h-full object-cover grayscale opacity-90 contrast-100 mix-blend-multiply dark:mix-blend-normal"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Name and Handle Section */}
-                      <div className="flex flex-col min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-[13.5px] font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 truncate leading-none">
-                            {profile.name}
-                          </h3>
-                          {/* verified blue badge for X */}
-                          {socialName === "X" && (
-                            <svg aria-hidden="true" viewBox="0 0 24 24" className="w-[13.5px] h-[13.5px] text-[#1d9bf0] fill-current shrink-0 select-none">
-                              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.99-3.818-3.99-.48 0-.94.1-1.348.27C14.825 2.515 13.512 1.5 12 1.5s-2.825 1.015-3.422 2.28c-.408-.17-.867-.27-1.348-.27-2.108 0-3.818 1.78-3.818 3.99 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 1.58.875 2.95 2.148 3.6-.154.435-.238.905-.238 1.4 0 2.21 1.71 3.99 3.818 3.99.48 0 .94-.1 1.348-.27.597 1.265 1.91 2.28 3.422 2.28s2.825-1.015 3.422-2.28c.408.17.867.27 1.348.27 2.108 0 3.818-1.78 3.818-3.99 0-.495-.084-.965-.238-1.4 1.273-.65 2.148-2.02 2.148-3.6zm-12.72 3.28L6.47 12.5c-.39-.39-.39-1.03 0-1.42s1.02-.39 1.41 0l2.2 2.2 5.09-5.09c.39-.39 1.03-.39 1.42 0s.39 1.03 0 1.42l-5.8 5.8c-.2.2-.46.3-.71.3s-.51-.1-.71-.3z" />
-                            </svg>
-                          )}
-                        </div>
-                        <span className="text-[10.5px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5 leading-none">
-                          {profile.handle}
-                        </span>
-                      </div>
-
-                      {/* Bio Section */}
-                      <div className="mt-2.5">
-                        <p className="text-[12px] leading-[16px] text-zinc-600 dark:text-zinc-300 font-sans">
-                          {profile.bio}
-                        </p>
-                      </div>
-
-                      {/* Location Section */}
-                      <div className="mt-2 flex items-center gap-1">
-                        <svg
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                          className="w-2.5 h-2.5 text-zinc-400 dark:text-zinc-500 shrink-0"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                        <span className="text-[10.5px] text-zinc-400 dark:text-zinc-500">
-                          {profile.location}
-                        </span>
-                      </div>
-
-                      {/* Stats Section */}
-                      <div className="mt-3.5 flex items-center gap-4 text-[11.5px] text-zinc-400 dark:text-zinc-500 border-t border-black/5 dark:border-white/5 pt-2.5">
-                        {profile.stats.map((stat) => (
-                          <div key={stat.label} className="flex items-center gap-1">
-                            <span className="font-extrabold text-zinc-950 dark:text-zinc-100">
-                              {stat.value}
-                            </span>
-                            <span className="text-zinc-400 dark:text-zinc-500">
-                              {stat.label}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-            </HoverCard.Content>
-          </HoverCard.Portal>
+        <HoverCard.Portal>
+          <HoverCard.Content
+            side="bottom"
+            align="center"
+            sideOffset={8}
+            collisionPadding={12}
+            className={cn(
+              "z-50 w-[272px] overflow-hidden rounded-xl border border-black/[0.09] bg-[var(--surface-bg)]/95 text-zinc-900 shadow-[0_14px_38px_rgba(31,29,26,0.12)] backdrop-blur-md outline-none sm:w-[292px]",
+              "origin-[var(--radix-hover-card-content-transform-origin)] animate-in fade-in-0 zoom-in-[0.97] slide-in-from-top-1 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:animate-none",
+              "dark:border-white/[0.09] dark:bg-[#161618]/95 dark:text-zinc-100 dark:shadow-[0_18px_44px_rgba(0,0,0,0.55)]",
+            )}
+          >
+            {socialName === "GitHub" && <GithubCardContent profile={profile} status={status} />}
+            {socialName === "X" && <XCardContent />}
+            {socialName === "LinkedIn" && <LinkedInCardContent />}
+            {socialName === "Discord" && <DiscordCardContent />}
+          </HoverCard.Content>
+        </HoverCard.Portal>
       ) : null}
     </HoverCard.Root>
   );

@@ -18,6 +18,45 @@
 
 export type PRFilterType = "merged" | "open" | "closed";
 
+export const USER_PROFILE_QUERY = `
+    query {
+      user(login: "rishabhx29") {
+        name
+        login
+        avatarUrl
+        bio
+        location
+        followers {
+          totalCount
+        }
+        following {
+          totalCount
+        }
+        repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
+          totalCount
+        }
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+          }
+        }
+        pinnedItems(first: 2, types: REPOSITORY) {
+          nodes {
+            ... on Repository {
+              name
+              url
+              stargazerCount
+              primaryLanguage {
+                name
+                color
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
 export const CONTRIBUTION_CALENDAR_QUERY = `
     query {
       user(login: "rishabhx29") {
@@ -88,7 +127,11 @@ export function normalizeQuery(query: string): string {
 }
 
 const ALLOWED = new Set(
-  [CONTRIBUTION_CALENDAR_QUERY, ...Object.values(PULL_REQUEST_SEARCH_QUERIES)].map(normalizeQuery),
+  [
+    USER_PROFILE_QUERY,
+    CONTRIBUTION_CALENDAR_QUERY,
+    ...Object.values(PULL_REQUEST_SEARCH_QUERIES),
+  ].map(normalizeQuery),
 );
 
 /** True only for the exact documents this site is allowed to execute. */

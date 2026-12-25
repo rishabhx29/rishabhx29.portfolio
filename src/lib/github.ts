@@ -14,10 +14,34 @@
 import {
   CONTRIBUTION_CALENDAR_QUERY,
   PULL_REQUEST_SEARCH_QUERIES,
+  USER_PROFILE_QUERY,
   type PRFilterType,
 } from "./github-queries";
 
 export type { PRFilterType };
+
+export interface GithubPinnedRepo {
+  name: string;
+  url: string;
+  stargazerCount: number;
+  primaryLanguage: {
+    name: string;
+    color: string | null;
+  } | null;
+}
+
+export interface GithubProfile {
+  name: string;
+  login: string;
+  avatarUrl: string;
+  bio: string | null;
+  location: string | null;
+  followers: number;
+  following: number;
+  publicRepos: number;
+  totalContributions: number | null;
+  pinnedRepos: GithubPinnedRepo[];
+}
 
 export interface ContributionCalendar {
   totalContributions: number;
@@ -82,6 +106,150 @@ export async function fetchContributionCalendar(): Promise<ContributionCalendar 
   )?.user?.contributionsCollection?.contributionCalendar;
 
   return calendar ?? null;
+}
+
+type GraphQLUserProfile = {
+  name?: string | null;
+  login?: string;
+  avatarUrl?: string;
+  bio?: string | null;
+  location?: string | null;
+  followers?: { totalCount?: number };
+  following?: { totalCount?: number };
+  repositories?: { totalCount?: number };
+  contributionsCollection?: {
+    contributionCalendar?: { totalContributions?: number };
+  };
+  pinnedItems?: {
+    nodes?: Array<{
+      name?: string;
+      url?: string;
+      stargazerCount?: number;
+      primaryLanguage?: { name?: string; color?: string | null } | null;
+    } | null>;
+  };
+};
+
+type RestUserProfile = {
+  name?: string | null;
+  login?: string;
+  avatar_url?: string;
+  bio?: string | null;
+  location?: string | null;
+  followers?: number;
+  following?: number;
+  public_repos?: number;
+};
+
+type RestRepo = {
+  name?: string;
+  html_url?: string;
+  stargazers_count?: number;
+  language?: string | null;
+  fork?: boolean;
+};
+
+const GITHUB_USERNAME = "rishabhx29";
+
+async function fetchPublicRestProfile(): Promise<GithubProfile | null> {
+  try {
+    const [userRes, reposRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, {
+        headers: { Accept: "application/vnd.github+json" },
+        signal: AbortSignal.timeout(6_000),
+      }),
+      fetch(
+        `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=12&type=owner`,
+        {
+          headers: { Accept: "application/vnd.github+json" },
+          signal: AbortSignal.timeout(6_000),
+        },
+      ),
+    ]);
+
+    if (!userRes.ok || !userRes.headers.get("content-type")?.includes("application/json")) {
+      return null;
+    }
+
+    const user = (await userRes.json()) as RestUserProfile;
+    if (!user?.login || typeof user.followers !== "number" || typeof user.public_repos !== "number") {
+      return null;
+    }
+
+    let pinnedRepos: GithubPinnedRepo[] = [];
+    if (reposRes.ok && reposRes.headers.get("content-type")?.includes("application/json")) {
+      const repos = (await reposRes.json()) as RestRepo[];
+      if (Array.isArray(repos)) {
+        pinnedRepos = repos
+          .filter((repo) => !repo.fork && repo.name && repo.html_url)
+          .sort((a, b) => (b.stargazers_count ?? 0) - (a.stargazers_count ?? 0))
+          .slice(0, 2)
+          .map((repo) => ({
+            name: repo.name!,
+            url: repo.html_url!,
+            stargazerCount: repo.stargazers_count ?? 0,
+            primaryLanguage: repo.language ? { name: repo.language, color: null } : null,
+          }));
+      }
+    }
+
+    return {
+      name: user.name?.trim() || user.login,
+      login: user.login,
+      avatarUrl: user.avatar_url || `https://github.com/${GITHUB_USERNAME}.png`,
+      bio: user.bio ?? null,
+      location: user.location ?? null,
+      followers: user.followers,
+      following: user.following ?? 0,
+      publicRepos: user.public_repos,
+      totalContributions: null,
+      pinnedRepos,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Live GitHub profile summary for the hover card, or null when offline.
+ * Uses `/api/github` first (server token + cache) and falls back to GitHub's
+ * public REST endpoint when the server token is unconfigured.
+ */
+export async function fetchGithubProfile(): Promise<GithubProfile | null> {
+  const data = await runQuery(USER_PROFILE_QUERY);
+  const user = (data as { user?: GraphQLUserProfile | null } | null)?.user;
+
+  if (user?.login && typeof user.followers?.totalCount === "number") {
+    const pinnedRepos: GithubPinnedRepo[] = (user.pinnedItems?.nodes ?? []).flatMap((node) => {
+      if (!node?.name || !node?.url) return [];
+      return [
+        {
+          name: node.name,
+          url: node.url,
+          stargazerCount: node.stargazerCount ?? 0,
+          primaryLanguage: node.primaryLanguage?.name
+            ? { name: node.primaryLanguage.name, color: node.primaryLanguage.color ?? null }
+            : null,
+        },
+      ];
+    });
+
+    return {
+      name: user.name?.trim() || user.login,
+      login: user.login,
+      avatarUrl: user.avatarUrl || `https://github.com/${GITHUB_USERNAME}.png`,
+      bio: user.bio ?? null,
+      location: user.location ?? null,
+      followers: user.followers.totalCount,
+      following: user.following?.totalCount ?? 0,
+      publicRepos: user.repositories?.totalCount ?? 0,
+      totalContributions:
+        user.contributionsCollection?.contributionCalendar?.totalContributions ?? null,
+      pinnedRepos,
+    };
+  }
+
+  return fetchPublicRestProfile();
 }
 
 /** PRs that shouldn't appear in the open-source timeline. */

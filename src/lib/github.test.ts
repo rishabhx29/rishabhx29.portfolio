@@ -2,12 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let fetchContributionCalendar: typeof import("./github").fetchContributionCalendar;
 let fetchPullRequests: typeof import("./github").fetchPullRequests;
+let fetchGithubProfile: typeof import("./github").fetchGithubProfile;
 
 beforeEach(async () => {
   vi.resetModules();
   const mod = await import("./github");
   fetchContributionCalendar = mod.fetchContributionCalendar;
   fetchPullRequests = mod.fetchPullRequests;
+  fetchGithubProfile = mod.fetchGithubProfile;
 });
 
 afterEach(() => {
@@ -95,5 +97,133 @@ describe("fetchPullRequests", () => {
     stubFetch({ data: null, fallback: true });
 
     await expect(fetchPullRequests("open")).resolves.toBeNull();
+  });
+});
+
+describe("fetchGithubProfile", () => {
+  it("parses GraphQL user profile and pinned repos when /api/github responds", async () => {
+    stubFetch({
+      data: {
+        user: {
+          name: "Rishabh Tripathi",
+          login: "rishabhx29",
+          avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4",
+          bio: "Building local-first tools",
+          location: "Pune, India",
+          followers: { totalCount: 42 },
+          following: { totalCount: 15 },
+          repositories: { totalCount: 28 },
+          contributionsCollection: { contributionCalendar: { totalContributions: 610 } },
+          pinnedItems: {
+            nodes: [
+              {
+                name: "tessera",
+                url: "https://github.com/rishabhx29/tessera",
+                stargazerCount: 19,
+                primaryLanguage: { name: "Rust", color: "#dea584" },
+              },
+            ],
+          },
+        },
+      },
+    });
+
+    await expect(fetchGithubProfile()).resolves.toEqual({
+      name: "Rishabh Tripathi",
+      login: "rishabhx29",
+      avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4",
+      bio: "Building local-first tools",
+      location: "Pune, India",
+      followers: 42,
+      following: 15,
+      publicRepos: 28,
+      totalContributions: 610,
+      pinnedRepos: [
+        {
+          name: "tessera",
+          url: "https://github.com/rishabhx29/tessera",
+          stargazerCount: 19,
+          primaryLanguage: { name: "Rust", color: "#dea584" },
+        },
+      ],
+    });
+  });
+
+  it("falls back to public REST profile when /api/github returns fallback", async () => {
+    const fetchMock = vi.fn(async (input: string) => {
+      if (input === "/api/github") {
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => ({ data: null, fallback: true }),
+        };
+      }
+      if (input === "https://api.github.com/users/rishabhx29") {
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => ({
+            name: "Rishabh Tripathi",
+            login: "rishabhx29",
+            avatar_url: "https://avatars.githubusercontent.com/u/1?v=4",
+            bio: "Full-stack engineer",
+            location: "India",
+            followers: 37,
+            following: 12,
+            public_repos: 24,
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: async () => [
+          {
+            name: "forked-repo",
+            html_url: "https://github.com/rishabhx29/forked-repo",
+            stargazers_count: 99,
+            language: "TypeScript",
+            fork: true,
+          },
+          {
+            name: "Traceon",
+            html_url: "https://github.com/rishabhx29/Traceon",
+            stargazers_count: 14,
+            language: "TypeScript",
+            fork: false,
+          },
+        ],
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(fetchGithubProfile()).resolves.toEqual({
+      name: "Rishabh Tripathi",
+      login: "rishabhx29",
+      avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4",
+      bio: "Full-stack engineer",
+      location: "India",
+      followers: 37,
+      following: 12,
+      publicRepos: 24,
+      totalContributions: null,
+      pinnedRepos: [
+        {
+          name: "Traceon",
+          url: "https://github.com/rishabhx29/Traceon",
+          stargazerCount: 14,
+          primaryLanguage: { name: "TypeScript", color: null },
+        },
+      ],
+    });
+  });
+
+  it("resolves null when both /api/github and REST fail", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
+
+    await expect(fetchGithubProfile()).resolves.toBeNull();
   });
 });
