@@ -85,23 +85,11 @@ export function LivingBannerScene() {
       nightSkyline.src = "/banner-living/skyline-night.webp";
     };
 
-    // Load only the active theme's skyline immediately; prefetch the other
-    // theme during idle time (or right away on theme toggle).
+    // Load only the active theme's skyline; the theme observer below loads
+    // the opposite skyline if the user toggles dark/light mode.
     const startsDark = isDarkMode();
     if (startsDark) ensureNightSkyline();
     else ensureDuskSkyline();
-
-    const prefetchOther = () => {
-      if (startsDark) ensureDuskSkyline();
-      else ensureNightSkyline();
-    };
-    let idleHandle: number | null = null;
-    let idleTimeout: number | null = null;
-    if (typeof window.requestIdleCallback === "function") {
-      idleHandle = window.requestIdleCallback(prefetchOther, { timeout: 2500 });
-    } else {
-      idleTimeout = window.setTimeout(prefetchOther, 1500);
-    }
 
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion = reducedMotionQuery.matches;
@@ -118,6 +106,7 @@ export function LivingBannerScene() {
     let nightTarget = nightFactor;
     let isVisible = true;
     let isDocVisible = !document.hidden;
+    let loopArmed = false;
 
     // Ambient delight state.
     let breezeGust = 0;
@@ -160,7 +149,7 @@ export function LivingBannerScene() {
       drawFrame();
     };
 
-    const shouldRun = () => !reducedMotion && isVisible && isDocVisible;
+    const shouldRun = () => loopArmed && !reducedMotion && isVisible && isDocVisible;
 
     const stopLoop = () => {
       if (rafId !== null) {
@@ -304,7 +293,10 @@ export function LivingBannerScene() {
     let loopIdle: number | null = null;
     let loopTimeout: number | null = null;
     if (!reducedMotion) {
-      const kickLoop = () => startLoop();
+      const kickLoop = () => {
+        loopArmed = true;
+        startLoop();
+      };
       if (typeof window.requestIdleCallback === "function") {
         loopIdle = window.requestIdleCallback(kickLoop, { timeout: 1200 });
       } else {
@@ -314,12 +306,6 @@ export function LivingBannerScene() {
 
     return () => {
       cancelled = true;
-      if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleHandle);
-      }
-      if (idleTimeout !== null) {
-        window.clearTimeout(idleTimeout);
-      }
       if (loopIdle !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(loopIdle);
       }

@@ -84,7 +84,7 @@ export function LatestPushChip() {
       >
         <GitCommitHorizontal aria-hidden="true" className="h-3 w-3 shrink-0 opacity-75" />
         <span className="max-w-[110px] truncate">{push.repo}</span>
-        <span className="opacity-65 tabular-nums">{formatRelativeTime(push.pushedAt)}</span>
+        <span className="tabular-nums text-zinc-600 dark:text-zinc-300">{formatRelativeTime(push.pushedAt)}</span>
       </a>
     </>
   );

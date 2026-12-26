@@ -40,7 +40,7 @@ export function GET() {
     "- Core stack: TypeScript, Python 3.12, Rust, C++17, React 19, Next.js, Node.js, FastAPI, PostgreSQL, AWS, Tauri, SQLite",
   );
   lines.push(
-    "- Open source: 15 PRs merged upstream into Mantine (32k stars), T3 Code (89k stars) and Celery (29k stars); Project Admin at SSoC; contributor at GSSoC",
+    "- Open source: 17 upstream PRs merged into Mantine (8 PRs, 32k+ stars), T3 Code (5 PRs, 113k+ stars), Celery (3 PRs, 29k+ stars) and fiedri (1 PR); Project Admin at SSoC; contributor at GSSoC",
   );
   lines.push("- Competitive programming: 100+ LeetCode problems in C++, weekly contest rating 1,842 (top 4.01% globally)");
   lines.push(`- Website: ${siteUrl.origin}`);

@@ -4,7 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { TopControls } from "@/components/TopControls";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getLibraryItem, libraryItems } from "@/data/libraryData";
+import { breadcrumbNode, graph, webPageNode } from "@/lib/seo/schema";
+import { absoluteUrl, schemaIds } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -64,11 +68,36 @@ export default async function LibraryDetailPage({
     notFound();
   }
 
+  const pageUrl = absoluteUrl(`/library/${item.kind}/${item.slug}`);
+  const jsonLd = graph([
+    webPageNode({
+      name: `${item.title} — Library`,
+      description: `${item.note} — on Rishabh Tripathi's ${item.kind} shelf (${item.subtitle}).`,
+      path: `/library/${item.kind}/${item.slug}`,
+    }),
+    {
+      "@type": "Book",
+      "@id": `${pageUrl}#book`,
+      name: item.title,
+      author: { "@type": "Person", name: item.subtitle },
+      description: item.note,
+      url: pageUrl,
+      ...(item.image ? { image: absoluteUrl(item.image) } : {}),
+      isPartOf: { "@id": schemaIds.website },
+    },
+    breadcrumbNode([
+      { name: "Library", path: "/library" },
+      { name: item.kind === "reading" ? "Reading" : item.kind, path: `/library/${item.kind}` },
+      { name: item.title, path: `/library/${item.kind}/${item.slug}` },
+    ]),
+  ]);
+
   return (
     <main
       id="main-content"
       className="page-column min-h-screen px-4 pb-20 pt-8"
     >
+      <JsonLd data={jsonLd} />
       <div className="flex items-center justify-between gap-3">
         <Link
           href={`/library/${item.kind}`}
@@ -83,7 +112,17 @@ export default async function LibraryDetailPage({
         <TopControls />
       </div>
 
-      <div className="mt-14 grid gap-8 md:grid-cols-[260px_1fr] md:gap-12">
+      <div className="mt-6">
+        <Breadcrumbs
+          crumbs={[
+            { name: "Library", path: "/library" },
+            { name: item.kind === "reading" ? "Reading" : item.kind, path: `/library/${item.kind}` },
+            { name: item.title, path: `/library/${item.kind}/${item.slug}` },
+          ]}
+        />
+      </div>
+
+      <div className="mt-8 grid gap-8 md:grid-cols-[260px_1fr] md:gap-12">
         <div
           className="relative aspect-[3/4] w-full max-w-[280px] overflow-hidden rounded-[18px] border border-white/[0.08] bg-zinc-900 shadow-[0_18px_50px_rgba(0,0,0,0.28)]"
           style={{ backgroundImage: item.cover }}

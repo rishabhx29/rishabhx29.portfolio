@@ -19,8 +19,8 @@ export function LivingBanner() {
           fill
           priority
           fetchPriority="high"
-          unoptimized
           sizes="100vw"
+          quality={75}
           className="pointer-events-none object-cover object-[50%_62%] opacity-100 transition-opacity duration-700 ease-in-out motion-reduce:transition-none dark:opacity-0"
         />
         <LivingBannerRuntime />

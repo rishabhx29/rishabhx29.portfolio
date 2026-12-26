@@ -16,12 +16,14 @@ const ROLES = [
 export function RoleRotator() {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const [hasCycled, setHasCycled] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const leaveTimer = window.setTimeout(() => setLeaving(true), 2400);
     const nextTimer = window.setTimeout(() => {
+      setHasCycled(true);
       setIndex((current) => (current + 1) % ROLES.length);
       setLeaving(false);
     }, 2850);
@@ -41,15 +43,19 @@ export function RoleRotator() {
         aria-hidden="true"
         className={`inline-flex overflow-hidden text-[12px] font-medium text-zinc-500 sm:text-[14px] dark:text-zinc-400 ${leaving ? "role-leaving" : ""}`}
       >
-        {Array.from(role).map((character, characterIndex) => (
-          <span
-            key={`${role}-${characterIndex}`}
-            className="role-char inline-block whitespace-pre"
-            style={{ animationDelay: `${characterIndex * 18}ms` }}
-          >
-            {character}
-          </span>
-        ))}
+        {hasCycled ? (
+          Array.from(role).map((character, characterIndex) => (
+            <span
+              key={`${role}-${characterIndex}`}
+              className="role-char inline-block whitespace-pre"
+              style={{ animationDelay: `${characterIndex * 18}ms` }}
+            >
+              {character}
+            </span>
+          ))
+        ) : (
+          <span>{role}</span>
+        )}
       </span>
     </span>
   );

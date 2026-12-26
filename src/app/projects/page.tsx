@@ -54,6 +54,7 @@ export default function AllProjectsPage() {
                           key={project.title}
                           project={project}
                           isPriority={rowIndex === 0}
+                          headingAs="h2"
                         />
                       ))}
                     </div>

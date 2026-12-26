@@ -40,14 +40,20 @@ export function LivingBannerRuntime() {
     let idleHandle: number | null = null;
     let timeoutHandle: number | null = null;
 
+    const triggerNow = () => startScene();
+    window.addEventListener("pointerdown", triggerNow, { once: true, passive: true });
+    window.addEventListener("scroll", triggerNow, { once: true, passive: true });
+
     if (typeof window.requestIdleCallback === "function") {
-      idleHandle = window.requestIdleCallback(startScene, { timeout: 1600 });
+      idleHandle = window.requestIdleCallback(startScene, { timeout: 4500 });
     } else {
-      timeoutHandle = window.setTimeout(startScene, 400);
+      timeoutHandle = window.setTimeout(startScene, 3000);
     }
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("pointerdown", triggerNow);
+      window.removeEventListener("scroll", triggerNow);
       if (
         idleHandle !== null &&
         typeof window.cancelIdleCallback === "function"

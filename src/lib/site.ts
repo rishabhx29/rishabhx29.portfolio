@@ -56,7 +56,7 @@ export const siteHandle = "@rishabhx29";
 export const siteTitle = "Rishabh Tripathi Portfolio | VIT Chennai CSE (AI & Robotics)";
 
 export const siteDescription =
-  "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 15 PRs merged into Mantine, T3 Code and Celery.";
+  "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 17 upstream PRs merged into Mantine, T3 Code, Celery and fiedri.";
 
 /** One-line entity summary reused by JSON-LD, llms.txt and social cards. */
 export const siteTagline =

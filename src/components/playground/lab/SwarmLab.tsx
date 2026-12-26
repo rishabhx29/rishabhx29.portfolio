@@ -299,13 +299,13 @@ export function SwarmLab() {
             toolMode === "obstacle" ? "cursor-copy touch-none" : "cursor-crosshair"
           }`}
         />
-        <div className="pointer-events-none absolute left-3 top-2.5 font-mono text-[9px] tracking-[0.08em] text-zinc-500/90 dark:text-zinc-400/90">
-          <span className="rounded bg-[var(--surface-bg)]/85 px-1.5 py-0.5 backdrop-blur-sm">
+        <div className="pointer-events-none absolute left-3 top-2.5 font-mono text-[9px] tracking-[0.08em] text-zinc-700 dark:text-zinc-200">
+          <span className="rounded bg-[var(--surface-bg)]/95 px-1.5 py-0.5 backdrop-blur-sm dark:bg-[#141414]/90">
             {AGENT_COUNT} boids · {toolMode === "obstacle" ? "click to drop or remove pillars" : `move pointer to ${toolMode}`}
           </span>
         </div>
-        <div className="pointer-events-none absolute right-3 top-2.5 font-mono text-[9px] tabular-nums tracking-[0.08em] text-zinc-500/90 dark:text-zinc-400/90">
-          <span className="rounded bg-[var(--surface-bg)]/85 px-1.5 py-0.5 backdrop-blur-sm">
+        <div className="pointer-events-none absolute right-3 top-2.5 font-mono text-[9px] tabular-nums tracking-[0.08em] text-zinc-700 dark:text-zinc-200">
+          <span className="rounded bg-[var(--surface-bg)]/95 px-1.5 py-0.5 backdrop-blur-sm dark:bg-[#141414]/90">
             {obstacleCount} {obstacleCount === 1 ? "pillar" : "pillars"}
           </span>
         </div>
@@ -362,7 +362,7 @@ export function SwarmLab() {
           <button
             type="button"
             onClick={handleRespawn}
-            aria-label="Respawn swarm"
+            aria-label="Reset — respawn swarm"
             className="inline-flex items-center gap-1 rounded-full border border-black/[0.1] px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] text-zinc-600 transition-colors hover:border-black/25 dark:border-white/[0.1] dark:text-zinc-400"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />

@@ -1940,7 +1940,8 @@ function WorkbenchCard({
           className="absolute right-2.5 top-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[9px] text-white opacity-0 backdrop-blur-sm transition-opacity hover:bg-black group-hover:opacity-100"
         >
           open
-          <ArrowUpRight className="h-2.5 w-2.5" />
+          <span className="sr-only"> {object.title}</span>
+          <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
         </Link>
       )}
 
@@ -1973,7 +1974,7 @@ function WorkbenchCard({
             <p className="truncate text-[12px] font-semibold tracking-tight">{object.title}</p>
             <p
               className={`mt-0.5 truncate font-mono text-[9px] ${
-                isPolaroid ? "text-zinc-500" : isDark ? "text-zinc-400" : "text-zinc-500 dark:text-zinc-400"
+                isPolaroid ? "!text-zinc-700" : isDark ? "!text-zinc-300" : "text-zinc-600 dark:text-zinc-300"
               }`}
             >
               {object.subtitle}
@@ -2037,7 +2038,11 @@ function WorkbenchCard({
               {object.content}
             </button>
           )}
-          <p className="mt-auto pt-2 font-mono text-[8px] opacity-40 transition-opacity group-hover:opacity-75">
+          <p
+            className={`mt-auto pt-2 font-mono text-[8px] transition-opacity ${
+              isDark ? "!text-zinc-300" : "text-zinc-600 dark:text-zinc-300"
+            }`}
+          >
             double-click to edit
           </p>
         </div>

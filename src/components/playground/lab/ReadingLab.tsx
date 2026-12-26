@@ -72,7 +72,7 @@ function BookCover({ book, size, flipped = false }: Readonly<BookCoverProps>) {
             />
           ) : (
             <div className="flex h-full flex-col justify-between p-3 text-white">
-              <span className="font-mono text-[8px] tracking-[0.12em] text-white/60">
+              <span className="font-mono text-[8px] tracking-[0.12em] text-white/85">
                 {book.status.toUpperCase()}
               </span>
               <span className="text-[12px] font-semibold leading-tight">{book.title}</span>
@@ -87,11 +87,11 @@ function BookCover({ book, size, flipped = false }: Readonly<BookCoverProps>) {
 
         {/* Back cover (shown on flip) */}
         <div
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-l-[6px] rounded-r-[3px] border border-black/[0.14] bg-[#f4efe4] p-3.5 text-[#2e2a25] shadow-[0_14px_26px_rgba(24,20,16,0.18)] dark:border-white/[0.14] dark:bg-[#1e1d1b] dark:text-zinc-200"
+          className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-l-[6px] rounded-r-[3px] border border-black/[0.14] bg-[#f4efe4] p-3.5 text-[#2e2a25] shadow-[0_14px_26px_rgba(24,20,16,0.18)] dark:border-white/[0.14] dark:bg-[#1e1d1b] dark:text-zinc-200 ${flipped ? "" : "invisible"}`}
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[8px] tracking-[0.12em] text-[#8f4426] dark:text-[#d08962]">
+            <span className="font-mono text-[8px] tracking-[0.12em] text-[#7d391e] dark:text-[#e09d78]">
               {book.status.toLowerCase()}
             </span>
             <span className="h-1.5 w-1.5 rounded-full bg-zinc-400/60" aria-hidden="true" />
@@ -99,7 +99,7 @@ function BookCover({ book, size, flipped = false }: Readonly<BookCoverProps>) {
           <p className="font-serif text-[12px] italic leading-relaxed">
             &ldquo;{book.note}&rdquo;
           </p>
-          <p className="font-mono text-[8px] leading-tight tracking-[0.04em] text-zinc-500 dark:text-zinc-400">
+          <p className="font-mono text-[8px] leading-tight tracking-[0.04em] text-zinc-700 dark:text-zinc-300">
             {book.subtitle}
           </p>
         </div>
@@ -229,21 +229,23 @@ export function ReadingLab() {
                   type="button"
                   onClick={() => selectBook(book.slug)}
                   aria-pressed={isActive}
-                  aria-label={`Select ${book.title}`}
                   className={`group relative flex flex-col items-start transition-transform duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 motion-reduce:transition-none ${
                     isActive
                       ? "-translate-y-2 rotate-0 scale-[1.03]"
-                      : "opacity-80 hover:-translate-y-1.5 hover:rotate-[-2deg] hover:opacity-100"
+                      : "hover:-translate-y-1.5 hover:rotate-[-2deg]"
                   }`}
                 >
+                  <span className="sr-only">Select {book.title} — </span>
                   {isSaved ? (
                     <span
                       aria-hidden="true"
                       className="absolute -top-2 right-2.5 z-20 h-5 w-2.5 rounded-b-[2px] bg-[#8f4426] shadow-sm dark:bg-[#d08962]"
                     />
                   ) : null}
-                  <BookCover book={book} size="thumb" />
-                  <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[9px] tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
+                  <span aria-hidden="true" className={isActive ? "" : "opacity-85 transition-opacity group-hover:opacity-100"}>
+                    <BookCover book={book} size="thumb" />
+                  </span>
+                  <span className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[9px] tracking-[0.06em] text-zinc-600 dark:text-zinc-300">
                     <span
                       aria-hidden="true"
                       className={`h-1.5 w-1.5 rounded-full ${
@@ -287,7 +289,9 @@ export function ReadingLab() {
                 className="absolute -top-2.5 right-3.5 z-20 h-6 w-3 rounded-b-[2px] bg-[#8f4426] shadow-sm dark:bg-[#d08962]"
               />
             ) : null}
-            <BookCover book={activeBook} size="feature" flipped={flipped} />
+            <span aria-hidden="true">
+              <BookCover book={activeBook} size="feature" flipped={flipped} />
+            </span>
           </button>
 
           <div className="flex min-w-0 flex-1 flex-col space-y-3 text-center sm:text-left">

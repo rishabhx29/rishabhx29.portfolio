@@ -46,16 +46,19 @@ export interface PullRequestsState {
   isLoaded: boolean;
 }
 
-export function usePullRequests(): PullRequestsState {
-  const [prsByType, setPrsByType] = useState<PullRequestsByType>({});
-  const [loadedTypes, setLoadedTypes] = useState<Set<PRFilterType>>(new Set());
+export function usePullRequests(initialData?: PullRequestsByType): PullRequestsState {
+  const hasInitialMerged = Boolean(initialData?.merged && initialData.merged.length > 0);
+  const [prsByType, setPrsByType] = useState<PullRequestsByType>(() => initialData ?? {});
+  const [loadedTypes, setLoadedTypes] = useState<Set<PRFilterType>>(() =>
+    hasInitialMerged ? new Set(["merged"]) : new Set(),
+  );
 
   useEffect(() => {
     let cancelled = false;
 
     TYPES.forEach((type) => {
       const cached = readCache(type);
-      if (cached) {
+      if (cached && cached.length > 0) {
         setPrsByType((prev) => ({ ...prev, [type]: cached }));
         setLoadedTypes((prev) => new Set(prev).add(type));
       }
@@ -105,5 +108,5 @@ export function usePullRequests(): PullRequestsState {
     };
   }, []);
 
-  return { prsByType, isLoaded: loadedTypes.size === TYPES.length };
+  return { prsByType, isLoaded: hasInitialMerged || loadedTypes.size === TYPES.length };
 }

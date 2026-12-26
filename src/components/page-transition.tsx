@@ -13,42 +13,30 @@ const KonamiEasterEgg = dynamic(
 export function PageTransition({ children }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
   const [canLoadExtras, setCanLoadExtras] = useState(false);
+  const [initialPath] = useState(pathname);
+  const hasNavigated = pathname !== initialPath;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || canLoadExtras) return;
 
-    type RequestIdleCallbackOptions = { timeout: number };
-    type RequestIdleCallbackFn = (
-      callback: () => void,
-      options?: RequestIdleCallbackOptions
-    ) => number;
-
-    const win = window as unknown as {
-      requestIdleCallback?: RequestIdleCallbackFn;
-      cancelIdleCallback?: (handle: number) => void;
+    const loadOnInteraction = () => setCanLoadExtras(true);
+    window.addEventListener("keydown", loadOnInteraction, { once: true, passive: true });
+    return () => {
+      window.removeEventListener("keydown", loadOnInteraction);
     };
-
-    if (typeof win.requestIdleCallback === "function") {
-      const handle = win.requestIdleCallback(() => setCanLoadExtras(true), {
-        timeout: 3000,
-      });
-      return () => {
-        if (win.cancelIdleCallback) win.cancelIdleCallback(handle);
-      };
-    }
-
-    const timer = window.setTimeout(() => setCanLoadExtras(true), 2000);
-    return () => window.clearTimeout(timer);
-  }, []);
+  }, [canLoadExtras]);
 
   return (
     <>
       {canLoadExtras && <KonamiEasterEgg />}
-      <div key={pathname} className="page-transition flex min-h-screen w-full flex-col relative">
+      <div
+        key={pathname}
+        className={`${hasNavigated ? "page-transition " : ""}flex min-h-screen w-full flex-col relative`}
+      >
         {children}
       </div>
     </>

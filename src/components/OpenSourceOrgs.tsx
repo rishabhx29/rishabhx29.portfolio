@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { groupContributions } from "@/lib/contributions";
 import { OrganizationMark } from "./OrganizationMark";
 import { MergedStats } from "./MergedStats";
-import { usePullRequests } from "./use-pull-requests";
+import { usePullRequests, type PullRequestsByType } from "./use-pull-requests";
 
 const VISIBLE_ORGS = 5;
 
@@ -14,8 +14,10 @@ const VISIBLE_ORGS = 5;
  * Homepage open-source section. One row per organization instead of a flat
  * pull request list; a row opens the detail page with that org expanded.
  */
-export function OpenSourceOrgs() {
-  const { prsByType, isLoaded } = usePullRequests();
+export function OpenSourceOrgs({
+  initialData,
+}: Readonly<{ initialData?: PullRequestsByType }>) {
+  const { prsByType, isLoaded } = usePullRequests(initialData);
   const orgs = groupContributions(prsByType);
   const visibleOrgs = orgs.slice(0, VISIBLE_ORGS);
 
@@ -47,13 +49,13 @@ export function OpenSourceOrgs() {
                   key={org.name}
                   href={`/pull-requests?org=${encodeURIComponent(org.name)}`}
                   prefetch={false}
-                  aria-label={`View pull requests for ${org.name}`}
                   className="group relative flex items-center gap-3.5 px-3 -mx-3 py-3.5 rounded-xl transition-colors hover:bg-[var(--surface-bg)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/[0.03] dark:focus-visible:ring-zinc-600"
                 >
                   <OrganizationMark name={org.name} />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="truncate text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
                       {org.name}
+                      <span className="sr-only"> — view pull requests</span>
                     </span>
                     <MergedStats
                       counts={org.counts}
@@ -80,10 +82,10 @@ export function OpenSourceOrgs() {
               <Link
                 href="/pull-requests"
                 prefetch={false}
-                aria-label="View every organization and pull request"
                 className="group inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-[var(--surface-bg)]/90 px-4 py-2 text-[12.5px] font-medium text-zinc-700 transition-all duration-200 hover:border-black/[0.2] hover:bg-[#ece7dd] hover:text-zinc-900 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/[0.1] dark:bg-[#161618] dark:text-zinc-300 dark:hover:border-white/[0.2] dark:hover:bg-[#1f1f22] dark:hover:text-zinc-100"
               >
                 All {orgs.length} organizations
+                <span className="sr-only"> — view every pull request</span>
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"

@@ -1,7 +1,9 @@
-import { blogPosts } from "@/data/blogsData";
+import { allBlogPosts, blogPosts } from "@/data/blogsData";
 import { experiences } from "@/data/experienceData";
 import { libraryItems } from "@/data/libraryData";
+import { VERIFIED_MERGED_PRS } from "@/data/openSourceFallback";
 import { projectsData } from "@/data/projectsData";
+import { groupContributions } from "@/lib/contributions";
 import { absoluteUrl, siteEducation, siteLocation, siteName, siteSocials, siteTagline, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -59,6 +61,31 @@ function profileLines(): string[] {
   return lines;
 }
 
+function openSourceLines(): string[] {
+  const orgs = groupContributions({ merged: VERIFIED_MERGED_PRS });
+  const lines = ["## Open Source Contributions", ""];
+  for (const org of orgs) {
+    lines.push(
+      `- **${org.name}**: ${org.counts.merged} merged PR${org.counts.merged === 1 ? "" : "s"} (+${org.diff.additions} / -${org.diff.deletions})`,
+    );
+  }
+  lines.push("");
+  return lines;
+}
+
+function externalWritingLines(): string[] {
+  const externalPosts = allBlogPosts.filter((p) => p.isExternal);
+  if (externalPosts.length === 0) return [];
+  return [
+    "---",
+    "",
+    "## External Writing",
+    "",
+    ...externalPosts.map((post) => `- [${post.title}](${post.link}): ${post.description ?? ""}`),
+    "",
+  ];
+}
+
 /**
  * `/llms-full.txt` — the whole corpus in one plain-text document.
  *
@@ -97,6 +124,9 @@ export function GET() {
       parts.push("");
     }
   }
+
+  parts.push(...openSourceLines());
+  parts.push(...externalWritingLines());
 
   // Only advertise an articles section while there is on-site writing to list.
   if (blogPosts.length > 0) {

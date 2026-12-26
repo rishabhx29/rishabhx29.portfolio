@@ -22,7 +22,7 @@ export function MobileTopBar() {
         href="/"
         style={{ fontFamily: "var(--font-doto), monospace" }}
         className="text-[15px] tracking-tight text-zinc-900 dark:text-zinc-100"
-        aria-label="Home"
+        aria-label="Rishabh Tripathi — Home"
       >
         Rishabh Tripathi
       </Link>

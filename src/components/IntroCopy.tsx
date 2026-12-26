@@ -24,7 +24,12 @@ function Mark({
   );
 }
 
-/** Project name as a link, underlined by a hand-drawn stroke that draws itself in. */
+/**
+ * Project name as a link, underlined by a hand-drawn stroke that draws itself in.
+ * The underline is also declared as real text decoration (invisible) so the
+ * link counts as underlined for assistive tech and forced-colors mode, where
+ * the decoration color is forced back to a visible system color.
+ */
 function ProjectLink({
   href,
   delay,
@@ -37,7 +42,7 @@ function ProjectLink({
   return (
     <Link
       href={href}
-      className={`relative whitespace-nowrap rounded-[3px] transition-colors duration-200 hover:text-[#8f4426] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4426]/50 dark:hover:text-[#d08962] dark:focus-visible:ring-[#d08962]/50 ${INK}`}
+      className={`relative whitespace-nowrap rounded-[3px] underline decoration-transparent transition-colors duration-200 hover:text-[#8f4426] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4426]/50 dark:hover:text-[#d08962] dark:focus-visible:ring-[#d08962]/50 ${INK}`}
     >
       {children}
       <svg

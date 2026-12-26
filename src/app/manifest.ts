@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Rishabh Tripathi Portfolio | VIT Chennai",
     short_name: "Rishabh Portfolio",
     description:
-      "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 15 PRs merged into Mantine, T3 Code and Celery.",
+      "Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. Full-stack engineer; 17 upstream PRs merged into Mantine, T3 Code, Celery and fiedri.",
     start_url: "/",
     display: "standalone",
     background_color: "#f4f1ea",

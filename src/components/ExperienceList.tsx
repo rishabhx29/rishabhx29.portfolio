@@ -11,7 +11,6 @@ export function ExperienceList() {
         return (
           <ExperienceAccordion
             key={item.title}
-            ariaLabel={`Toggle details for ${item.role} at ${item.title}`}
             summary={
               <>
                 <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
@@ -21,7 +20,8 @@ export function ExperienceList() {
                       <>
                         <Image
                           src={item.src}
-                          alt={item.title}
+                          alt=""
+                          aria-hidden="true"
                           width={40}
                           height={40}
                           sizes="40px"
@@ -31,7 +31,8 @@ export function ExperienceList() {
                         />
                         <Image
                           src={item.srcDark}
-                          alt={item.title}
+                          alt=""
+                          aria-hidden="true"
                           width={40}
                           height={40}
                           sizes="40px"
@@ -43,7 +44,8 @@ export function ExperienceList() {
                     ) : (
                       <Image
                         src={item.src}
-                        alt={item.title}
+                        alt=""
+                        aria-hidden="true"
                         width={40}
                         height={40}
                         sizes="40px"
@@ -141,7 +143,7 @@ export function ExperienceList() {
                             >
                               {metric.value}
                             </p>
-                            <p className="mt-1 text-[10px] font-medium uppercase text-zinc-500 dark:text-zinc-400">
+                            <p className="mt-1 text-[10px] font-medium uppercase text-zinc-600 dark:text-zinc-400">
                               {metric.label}
                             </p>
                           </div>

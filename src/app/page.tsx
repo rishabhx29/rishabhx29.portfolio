@@ -19,6 +19,9 @@ import { IntroCopy } from "@/components/IntroCopy";
 import { SectionHeading } from "@/components/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, profilePageNode } from "@/lib/seo/schema";
+import { fetchServerPullRequests } from "@/lib/github-server";
+
+export const revalidate = 3600;
 
 const VIEW_ALL_PILL =
   "group inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-[var(--surface-bg)]/90 px-4 py-2 text-[12.5px] font-medium text-zinc-700 transition-all duration-200 hover:border-black/[0.2] hover:bg-[#ece7dd] hover:text-zinc-900 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/[0.1] dark:bg-[#161618] dark:text-zinc-300 dark:hover:border-white/[0.2] dark:hover:bg-[#1f1f22] dark:hover:text-zinc-100";
@@ -29,7 +32,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const initialPrs = await fetchServerPullRequests();
+
   return (
     <div className="home-page min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <JsonLd data={graph([profilePageNode()])} />
@@ -140,6 +145,7 @@ export default function Home() {
                       {social.icon}
                     </svg>
                     {social.name}
+                    {social.name === "X" ? <span className="sr-only"> (Twitter)</span> : null}
                   </span>
                 </SoftPillButton>
               </SocialHoverCard>
@@ -223,7 +229,7 @@ export default function Home() {
 
         {/* Open Source Contributions */}
         <div id="opensource" className="mt-4 scroll-mt-24">
-          <OpenSourceOrgs />
+          <OpenSourceOrgs initialData={initialPrs} />
         </div>
 
         <DottedDivider />

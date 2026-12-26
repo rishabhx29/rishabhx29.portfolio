@@ -53,6 +53,7 @@ export function RightNavbar() {
             <Link
               key={link.name}
               href={`#${link.id}`}
+              aria-label={`${link.name} section`}
               // Prefetching every nav destination during hydration produced a
               // ~1s main-thread task on throttled devices. These are in-page
               // anchors, so their targets are already loaded.

@@ -645,11 +645,13 @@ function Key({
     releaseKey(keyCode, "pointer");
   };
 
+  const accessibleLabel = keyCode ? KEY_ACCESSIBLE_LABELS[keyCode] : undefined;
+
   return (
     <button
       type="button"
       onClick={triggerPointerHaptic}
-      aria-label={keyCode}
+      aria-label={accessibleLabel}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerRelease}
       onPointerCancel={handlePointerRelease}
@@ -860,13 +862,38 @@ const MINT_DARK_KEYS: KEYCODE[] = [
   KEYCODE.ControlRight,
 ];
 
+const KEY_ACCESSIBLE_LABELS: Partial<Record<KEYCODE, string>> = {
+  Escape: "esc (Escape)",
+  F1: "F1 brightness down",
+  F2: "F2 brightness up",
+  F3: "F3 mission control",
+  F4: "F4 search",
+  F13: "F13 screenshot",
+  Delete: "del (Delete)",
+  F14: "F14 backlight",
+  Backspace: "Backspace",
+  PageUp: "pgup (Page Up)",
+  PageDown: "pgdn (Page Down)",
+  CapsLock: "caps lock",
+  ControlLeft: "ctrl (Left Control)",
+  ControlRight: "ctrl (Right Control)",
+  MetaLeft: "Left Command",
+  MetaRight: "Right Command",
+  Space: "Spacebar",
+  Fn: "fn (Function)",
+  ArrowUp: "Arrow Up",
+  ArrowDown: "Arrow Down",
+  ArrowLeft: "Arrow Left",
+  ArrowRight: "Arrow Right",
+};
+
 // DEFINE YOUR CUSTOM THEMES HERE
 const KEYBOARD_THEMES: Record<KeyboardThemeName, KeyboardThemeDefinition> = {
   classic: {
     variants: {
-      accent: { bg: "#F57644", text: "rgba(0,0,0,0.5)" },
-      dark: { bg: "#737373", text: "rgba(255,255,255,0.7)" },
-      light: { bg: "#F5F5F5", text: "rgba(0,0,0,0.7)" },
+      accent: { bg: "#F57644", text: "rgba(0,0,0,0.85)" },
+      dark: { bg: "#525252", text: "rgba(255,255,255,0.92)" },
+      light: { bg: "#F5F5F5", text: "rgba(0,0,0,0.82)" },
     },
     keyVariantOverrides: buildKeyVariantOverrides({
       accent: [KEYCODE.Escape],

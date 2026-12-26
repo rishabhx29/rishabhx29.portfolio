@@ -52,7 +52,7 @@ const facts: { label: string; value: string }[] = [
   { label: "Role", value: "Full-Stack Software Engineer & open-source contributor" },
   {
     label: "Open source",
-    value: "15 PRs merged into Mantine, T3 Code and Celery; Project Admin at SSoC; contributor at GSSoC",
+    value: "17 upstream PRs merged into Mantine (8), T3 Code (5), Celery (3) and fiedri (1); Project Admin at SSoC; contributor at GSSoC",
   },
   { label: "Core stack", value: "TypeScript, Python, Rust, C++, React, Next.js, Node.js, FastAPI, PostgreSQL, AWS" },
   { label: "Competitive programming", value: "100+ LeetCode problems in C++, weekly contest rating 1,842" },
@@ -91,7 +91,7 @@ const faqs: readonly FaqItem[] = [
   {
     question: "What open-source projects has Rishabh Tripathi contributed to?",
     answer:
-      "He has 15 pull requests merged upstream into Mantine, T3 Code, and Celery, served as a Project Admin at Social Summer of Code (SSoC), and contributed through GirlScript Summer of Code (GSSoC).",
+      "He has 17 pull requests merged upstream into Mantine (8), T3 Code (5), Celery (3), and fiedri (1), served as a Project Admin at Social Summer of Code (SSoC), and contributed through GirlScript Summer of Code (GSSoC).",
   },
   {
     question: "How can I contact Rishabh Tripathi or download his resume?",
@@ -134,8 +134,8 @@ export default function AboutPage() {
           This is his official portfolio. It is distinct from other engineers who share
           the name Rishabh Tripathi: this Rishabh Tripathi studies at VIT Chennai and
           publishes as <span className="font-medium text-zinc-800 dark:text-zinc-100">@rishabhx29</span> on
-          GitHub, LinkedIn, LeetCode and X. He has 15 pull requests merged into Mantine,
-          T3 Code and Celery, served as a Project Admin at SSoC, and contributed through
+          GitHub, LinkedIn, LeetCode and X. He has 17 upstream pull requests merged into Mantine,
+          T3 Code, Celery and fiedri, served as a Project Admin at SSoC, and contributed through
           GSSoC, with 100+ LeetCode problems solved in C++.
         </p>
 

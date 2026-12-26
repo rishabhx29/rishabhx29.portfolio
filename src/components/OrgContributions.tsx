@@ -9,7 +9,7 @@ import {
 } from "@/lib/contributions";
 import { OrganizationMark } from "./OrganizationMark";
 import { MergedStats } from "./MergedStats";
-import { usePullRequests } from "./use-pull-requests";
+import { usePullRequests, type PullRequestsByType } from "./use-pull-requests";
 
 const STATUS_DOT: Record<ContributionStatus, string> = {
   merged: "bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)]",
@@ -21,6 +21,7 @@ const DATE = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   year: "numeric",
+  timeZone: "UTC",
 });
 
 function activityDate(pr: { mergedAt?: string; closedAt?: string; createdAt: string }): string {
@@ -32,8 +33,10 @@ function activityDate(pr: { mergedAt?: string; closedAt?: string; createdAt: str
  * Each organization expands into its pull requests; `?org=<owner>` opens and
  * scrolls to that organization, which is how the homepage rows link in.
  */
-export function OrgContributions() {
-  const { prsByType, isLoaded } = usePullRequests();
+export function OrgContributions({
+  initialData,
+}: Readonly<{ initialData?: PullRequestsByType }>) {
+  const { prsByType, isLoaded } = usePullRequests(initialData);
   const orgs = useMemo(() => groupContributions(prsByType), [prsByType]);
   const [openOrg, setOpenOrg] = useState<string | null>(null);
   const deepLinkApplied = useRef(false);

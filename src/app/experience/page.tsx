@@ -2,6 +2,7 @@
 
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { DescriptionPointList } from "@/components/rich-description";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { useState } from "react";
 import Image from "next/image";
 
@@ -24,28 +25,23 @@ export default function AllExperiencePage() {
         id="main-content"
         className="ml-0 mr-0 page-column pt-[var(--content-offset)] pb-16 px-4 flex flex-col z-10 relative"
       >
+        <Breadcrumbs crumbs={[{ name: "Experience", path: "/experience" }]} />
         <div className="relative pt-0 pb-6">
 
           {/* Experience Items */}
           <div className="flex flex-col relative z-10 w-full">
             {experiences.map((item) => {
               const isOpen = openItem === item.title;
+              const detailsId = `experience-details-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
               return (
-                <div key={item.title} className="group relative">
-                  <div
-                    className="flex flex-col items-start gap-2.5 py-3.5 px-4 -mx-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/20 transition-colors cursor-pointer relative z-20 rounded-lg sm:gap-3 sm:py-4 2xl:flex-row 2xl:items-center 2xl:justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
-                    onClick={() => setOpenItem(isOpen ? null : item.title)}
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={isOpen}
-                    aria-label={`Toggle details for ${item.role} at ${item.title}`}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setOpenItem(isOpen ? null : item.title);
-                      }
-                    }}
+              <div key={item.title} className="group relative">
+                <button
+                  type="button"
+                  className="flex w-[calc(100%+32px)] flex-col items-start gap-2.5 py-3.5 px-4 -mx-4 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900/20 transition-colors cursor-pointer relative z-20 rounded-lg sm:gap-3 sm:py-4 2xl:flex-row 2xl:items-center 2xl:justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                  onClick={() => setOpenItem(isOpen ? null : item.title)}
+                  aria-expanded={isOpen}
+                  aria-controls={detailsId}
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
                       <div className="size-10 shrink-0 rounded-[10px] border border-black/10 bg-zinc-50 p-[2px] shadow-sm shadow-black/15 dark:border-zinc-800 dark:bg-[#111111] dark:shadow-md dark:shadow-black/50">
@@ -54,7 +50,8 @@ export default function AllExperiencePage() {
                             <>
                               <Image
                                 src={item.src}
-                                alt={item.title}
+                                alt=""
+                                aria-hidden="true"
                                 width={40}
                                 height={40}
                                 sizes="40px"
@@ -64,7 +61,8 @@ export default function AllExperiencePage() {
                               />
                               <Image
                                 src={item.srcDark}
-                                alt={item.title}
+                                alt=""
+                                aria-hidden="true"
                                 width={40}
                                 height={40}
                                 sizes="40px"
@@ -76,7 +74,8 @@ export default function AllExperiencePage() {
                           ) : (
                             <Image
                               src={item.src}
-                              alt={item.title}
+                              alt=""
+                              aria-hidden="true"
                               width={40}
                               height={40}
                               sizes="40px"
@@ -156,10 +155,13 @@ export default function AllExperiencePage() {
                         {item.location}
                       </span>
                     </div>
-                  </div>
+                  </button>
 
                   {/* Expandable Details Section */}
                   <div
+                    id={detailsId}
+                    inert={!isOpen}
+                    aria-hidden={!isOpen}
                     className={`-mx-4 grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                       }`}
                   >
@@ -181,7 +183,7 @@ export default function AllExperiencePage() {
                                   >
                                     {metric.value}
                                   </p>
-                                  <p className="mt-1 text-[12px] sm:text-[10px] font-medium uppercase text-zinc-400 dark:text-zinc-600">
+                                  <p className="mt-1 text-[12px] sm:text-[10px] font-medium uppercase text-zinc-600 dark:text-zinc-400">
                                     {metric.label}
                                   </p>
                                 </div>

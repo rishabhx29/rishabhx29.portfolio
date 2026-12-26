@@ -3,6 +3,7 @@
 import React, { useCallback, useRef, useState } from "react";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { FlightButton } from "@/components/FlightButton";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Keyboard, type KeyboardInteractionEvent } from "@/components/ui/keyboard";
 import { recordAchievement } from "@/lib/playground/use-achievements";
 import { Check } from "lucide-react";
@@ -174,6 +175,7 @@ export default function ContactPage() {
 
       {/* Content Section */}
       <main id="main-content" className="ml-0 mr-0 page-column pt-[var(--content-offset)] pb-16 px-8 md:px-4 flex flex-col z-10 relative">
+        <Breadcrumbs crumbs={[{ name: "Contact", path: "/contact" }]} />
         <div className="md:hidden">
         {/* Message card — dashed framed panel, centered like the design reference */}
         <div className="mt-6 flex w-full flex-col items-center gap-8">
@@ -199,7 +201,7 @@ export default function ContactPage() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Full Name"
-                className="w-full rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-[14px] text-zinc-900 transition-colors focus:border-black/30 focus:outline-none placeholder:text-zinc-400 dark:border-white/[0.10] dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-600 dark:focus:border-white/[0.25]"
+                className="w-full rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-[14px] text-zinc-900 transition-colors focus:border-black/30 focus:outline-none placeholder:text-zinc-600 dark:border-white/[0.10] dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:border-white/[0.25]"
               />
               <input
                 aria-label="Email Address"
@@ -209,7 +211,7 @@ export default function ContactPage() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="Email Address"
-                className="w-full rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-[14px] text-zinc-900 transition-colors focus:border-black/30 focus:outline-none placeholder:text-zinc-400 dark:border-white/[0.10] dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-600 dark:focus:border-white/[0.25]"
+                className="w-full rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-[14px] text-zinc-900 transition-colors focus:border-black/30 focus:outline-none placeholder:text-zinc-600 dark:border-white/[0.10] dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:border-white/[0.25]"
               />
               <textarea
                 aria-label="Your Message"
@@ -219,7 +221,7 @@ export default function ContactPage() {
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Your Message"
-                className="w-full resize-none rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-[14px] text-zinc-900 transition-colors focus:border-black/30 focus:outline-none placeholder:text-zinc-400 dark:border-white/[0.10] dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-600 dark:focus:border-white/[0.25]"
+                className="w-full resize-none rounded-xl border border-black/10 bg-black/[0.02] px-4 py-3 text-[14px] text-zinc-900 transition-colors focus:border-black/30 focus:outline-none placeholder:text-zinc-600 dark:border-white/[0.10] dark:bg-white/[0.04] dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:border-white/[0.25]"
               />
               <button
                 type="submit"
@@ -313,7 +315,7 @@ export default function ContactPage() {
                 setFormData({ ...formData, name: e.target.value })
               }
               placeholder="Your Name"
-              className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-300 dark:placeholder:text-zinc-700"
+              className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-600 dark:placeholder:text-zinc-400"
             />
           </div>
 
@@ -331,7 +333,7 @@ export default function ContactPage() {
                 setFormData({ ...formData, email: e.target.value })
               }
               placeholder="you@example.com"
-              className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-300 dark:placeholder:text-zinc-700"
+              className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-600 dark:placeholder:text-zinc-400"
             />
           </div>
 
@@ -349,7 +351,7 @@ export default function ContactPage() {
                 setFormData({ ...formData, message: e.target.value })
               }
               placeholder="Hey Rishabh, I'd love to collaborate on..."
-              className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-300 dark:placeholder:text-zinc-700 resize-none"
+              className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-3 px-4 text-[14px] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors placeholder:text-zinc-600 dark:placeholder:text-zinc-400 resize-none"
             />
           </div>
 

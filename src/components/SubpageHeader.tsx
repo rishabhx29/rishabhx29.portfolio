@@ -51,7 +51,7 @@ export function SubpageHeader({
             </Link>
             <div className="flex min-w-0 flex-col justify-center">
               {kicker && (
-                <span className="mb-1 font-mono text-[10px] tracking-[0.1em] text-[#8f4426]/85 dark:text-[#d08962]/85">
+                <span className="mb-1 font-mono text-[10px] tracking-[0.1em] text-[#8f4426]/90 dark:text-[#d08962]/90">
                   {kicker}
                 </span>
               )}

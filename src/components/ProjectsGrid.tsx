@@ -11,10 +11,13 @@ import {
 export const ProjectCard = ({
   project,
   isPriority = false,
+  headingAs = "h3",
 }: Readonly<{
   project: Project;
   isPriority?: boolean;
+  headingAs?: "h2" | "h3";
 }>) => {
+  const HeadingTag = headingAs;
   const imageSrc = project.src;
 
   const isNotStarted = project.status === "not-started" || project.title === "Inquiro";
@@ -46,7 +49,6 @@ export const ProjectCard = ({
     >
       <Link
         href={`/projects/${project.slug}`}
-        aria-label={`View project details for ${project.title}`}
         className="flex flex-col rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500"
       >
       {/* Matted gallery thumbnail */}
@@ -59,14 +61,19 @@ export const ProjectCard = ({
           </div>
         </div>
 
-        <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-300 ease-out group-hover:scale-[1.05]"
-          style={{
-            backgroundImage: project.backgroundImage
-              ? `url('${project.backgroundImage}')`
-              : undefined,
-          }}
-        />
+        {project.backgroundImage ? (
+          <Image
+            src={project.backgroundImage}
+            alt=""
+            aria-hidden="true"
+            fill
+            priority={isPriority}
+            loading={isPriority ? "eager" : "lazy"}
+            sizes="(min-width: 768px) 380px, calc(100vw - 2rem)"
+            quality={60}
+            className="pointer-events-none object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05]"
+          />
+        ) : null}
 
         <div
           aria-hidden="true"
@@ -112,7 +119,7 @@ export const ProjectCard = ({
 
       <div className="flex flex-1 flex-col px-1.5 pt-3.5">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-2">
-          <h3 className="text-[15.5px] font-semibold leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100">{project.title}</h3>
+          <HeadingTag className="text-[15.5px] font-semibold leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100">{project.title}</HeadingTag>
 
           <div className={`flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 ${status.badge}`}>
             <div className={`h-1.5 w-1.5 rounded-full ${status.color}`} />
@@ -166,7 +173,7 @@ export const ProjectCard = ({
               target="_blank"
               rel="noopener noreferrer"
               title={project.live ? `Open ${project.title} live demo` : `Open ${project.title} source code`}
-              aria-label={project.live ? `Open ${project.title} live demo` : `Open ${project.title} source code`}
+              aria-label={`View project — ${project.title} ${project.live ? "live demo" : "source code"} (opens in a new tab)`}
               className="flex shrink-0 items-center gap-1 rounded-sm text-[12px] font-medium text-zinc-700 transition-colors hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
               View project

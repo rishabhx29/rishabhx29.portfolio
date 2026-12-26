@@ -187,7 +187,7 @@ export function ShelfPage({ kind }: Readonly<{ kind: LibraryKind }>) {
           onChange={(event) => setQuery(event.target.value)}
           placeholder={`Search ${kind}`}
           aria-label={`Search ${kind}`}
-          className="w-full bg-transparent text-[13px] text-zinc-800 outline-none placeholder:text-zinc-400 dark:text-zinc-100"
+          className="w-full bg-transparent text-[13px] text-zinc-800 outline-none placeholder:text-zinc-600 dark:text-zinc-100 dark:placeholder:text-zinc-400"
         />
         <span className="shrink-0 font-mono text-[9px] tracking-[0.1em]">
           {visible.length} ITEMS

@@ -37,10 +37,10 @@ export function MergedStats({
           className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[11px] tabular-nums"
           aria-label={`${numberFormat.format(diff.additions)} lines added, ${numberFormat.format(diff.deletions)} lines deleted`}
         >
-          <span className="text-emerald-600 dark:text-emerald-400">
+          <span className="text-emerald-700 dark:text-emerald-400">
             +{numberFormat.format(diff.additions)}
           </span>
-          <span className="text-rose-600 dark:text-rose-400">
+          <span className="text-rose-700 dark:text-rose-400">
             −{numberFormat.format(diff.deletions)}
           </span>
         </span>

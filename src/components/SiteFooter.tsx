@@ -224,7 +224,7 @@ export function SiteFooter() {
             <button
               type="button"
               onClick={scrollToTop}
-              aria-label="Back to top"
+              aria-label="rishabh — Back to top"
               className="group relative block"
             >
               <span

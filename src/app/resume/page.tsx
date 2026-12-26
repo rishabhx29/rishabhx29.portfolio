@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Download, ExternalLink, FileText } from "lucide-react";
 import { SubpageHeader } from "@/components/SubpageHeader";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
-
-import { siteUrl } from "@/lib/site";
+import { breadcrumbNode, graph, webPageNode } from "@/lib/seo/schema";
 
 const resumePath = "/Rishabh-Tripathi-Resume.pdf";
+const pageDescription =
+  "Resume of Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. 17 upstream PRs merged into Mantine, T3 Code, Celery and fiedri; full-stack engineer in Rust, Python and TypeScript.";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description:
-    "Resume of Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) at VIT Chennai, CGPA 9.01/10. 17 upstream PRs merged into Mantine, T3 Code, Celery and MetaSSR; full-stack engineer in Rust, Python and TypeScript.",
+  description: pageDescription,
   alternates: {
     canonical: "/resume",
   },
@@ -21,34 +23,26 @@ export const metadata: Metadata = {
       "Resume of Rishabh Tripathi (rishabhx29), B.Tech CSE (AI & Robotics) at VIT Chennai (CGPA 9.01/10) and full-stack software engineer.",
     url: "/resume",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resume | Rishabh Tripathi Portfolio",
+    description: pageDescription,
+  },
 };
 
-export default function ResumePage() {
-  const resumeJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteUrl.origin,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Resume",
-        item: new URL("/resume", siteUrl).href,
-      },
-    ],
-  };
+const resumeJsonLd = graph([
+  webPageNode({
+    name: "Resume — Rishabh Tripathi",
+    description: pageDescription,
+    path: "/resume",
+  }),
+  breadcrumbNode([{ name: "Resume", path: "/resume" }]),
+]);
 
+export default function ResumePage() {
   return (
     <main id="main-content" className="relative min-h-screen w-full overflow-x-hidden bg-[var(--page-bg)] transition-colors duration-300 dark:bg-[var(--page-bg)]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeJsonLd) }}
-      />
+      <JsonLd data={resumeJsonLd} />
 
       <SubpageHeader
         kicker="resume"
@@ -58,6 +52,7 @@ export default function ResumePage() {
       />
 
       <section className="relative z-10 ml-0 mr-0 flex min-h-screen flex-col px-4 pb-12 pt-[var(--content-offset)] page-column">
+        <Breadcrumbs crumbs={[{ name: "Resume", path: "/resume" }]} />
         <div className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-black/10 bg-zinc-50 text-zinc-500 dark:border-white/10 dark:bg-[#0a0a0a] dark:text-zinc-400">

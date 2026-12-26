@@ -430,9 +430,9 @@ export function AudioLab() {
 
         {/* Step Matrix */}
         <div className="overflow-x-auto pb-1">
-          <div className="min-w-[440px] space-y-2">
+          <div className="min-w-[540px] space-y-2">
             {grid.map((row, trackIdx) => (
-              <div key={trackIdx} className="grid grid-cols-[54px_repeat(16,minmax(0,1fr))] items-center gap-1">
+              <div key={trackIdx} className="grid grid-cols-[54px_repeat(16,minmax(0,1fr))] items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => triggerTrack(trackIdx, 0)}
@@ -450,7 +450,7 @@ export function AudioLab() {
                       aria-label={`${labels[trackIdx]} step ${colIdx + 1}`}
                       aria-pressed={active}
                       onClick={() => toggleCell(trackIdx, colIdx)}
-                      className={`h-7 rounded-[4px] border transition-[background-color,border-color,transform] duration-100 active:scale-90 ${
+                      className={`h-7 min-w-[24px] rounded-[4px] border transition-[background-color,border-color,transform] duration-100 active:scale-90 ${
                         beatStart ? "ml-1" : ""
                       } ${
                         active
@@ -548,13 +548,14 @@ export function AudioLab() {
         >
           {/* Vinyl platter */}
           <div
+            aria-hidden="true"
             className="absolute inset-0 rounded-full border border-black/40 bg-[#141416] shadow-[0_14px_28px_rgba(20,16,12,0.22)] transition-transform dark:border-white/15 dark:shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
             style={{
               animation: "field-orbit 5.2s linear infinite",
               animationPlayState: vinylPlaying ? "running" : "paused",
             }}
           >
-            {/* Concentric vinyl grooves */}
+            {/* Concentric vinyl grooves & center label */}
             <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
               <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.7" />
               <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="0.7" />
@@ -564,13 +565,15 @@ export function AudioLab() {
               {/* Diagonal light reflection */}
               <path d="M18 42 A48 48 0 0 1 42 18 L52 38 A22 22 0 0 0 38 52 Z" fill="rgba(255,255,255,0.06)" />
               <path d="M102 78 A48 48 0 0 1 78 102 L68 82 A22 22 0 0 0 82 68 Z" fill="rgba(255,255,255,0.05)" />
+              <circle cx="60" cy="60" r="23" fill="#f0ebe2" stroke="rgba(161,108,82,0.4)" strokeWidth="1" />
+              <text x="60" y="51" textAnchor="middle" fill="#2e2a25" fontSize="5.4" fontWeight="600" letterSpacing="0.8">
+                FLYING
+              </text>
+              <circle cx="60" cy="60" r="3.2" fill="#141416" />
+              <text x="60" y="72" textAnchor="middle" fill="#2e2a25" fontSize="5.4" fontWeight="600" letterSpacing="0.8">
+                SIDE A
+              </text>
             </svg>
-            {/* Matte sienna / cream center label */}
-            <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-[#a16c52]/40 bg-[#f0ebe2] text-[5px] font-semibold tracking-[0.14em] text-[#2e2a25]">
-              <span>FLYING</span>
-              <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#141416]" />
-              <span>SIDE A</span>
-            </div>
           </div>
 
           {/* Pivoting tonearm */}

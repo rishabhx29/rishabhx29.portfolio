@@ -1,56 +1,47 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { projectsData } from "@/data/projectsData";
-import { siteName, siteUrl } from "@/lib/site";
+import { breadcrumbNode, collectionPageNode, graph } from "@/lib/seo/schema";
+import { absoluteUrl } from "@/lib/site";
+
+const pageDescription =
+  "Featured software engineering projects by Rishabh Tripathi (rishabhx29), including Tessera (offline file search), VeloKey (typing performance platform), Traceon (codebase analysis), Mitra (offline voice assistant), and Todoke.";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Featured software engineering projects by Rishabh Tripathi (rishabhx29), including Traceon (AI codebase analysis), VeloKey (typing performance platform), Tessera (offline file search), and Mitra (offline voice assistant).",
+  description: pageDescription,
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects | Rishabh Tripathi Portfolio",
-    description:
-      "Featured software engineering projects by Rishabh Tripathi (rishabhx29), including Traceon, VeloKey, Tessera, and Mitra.",
+    description: pageDescription,
     url: "/projects",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Rishabh Tripathi Portfolio",
+    description: pageDescription,
   },
 };
 
-export default function ProjectsLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const projectsJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
+const jsonLd = graph([
+  collectionPageNode({
     name: "Projects | Rishabh Tripathi Portfolio",
-    description:
-      "Featured full-stack web applications, developer tools, and open-source projects by Rishabh Tripathi.",
-    url: new URL("/projects", siteUrl).href,
-    author: {
-      "@type": "Person",
-      name: siteName,
-      url: siteUrl.origin,
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: projectsData.map((project, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "SoftwareApplication",
-          name: project.title,
-          description: project.description,
-          url: new URL(`/projects/${project.slug}`, siteUrl).href,
-          applicationCategory: "DeveloperApplication",
-          operatingSystem: "Web",
-        },
-      })),
-    },
-  };
+    description: pageDescription,
+    path: "/projects",
+    listName: "Featured software engineering projects",
+    items: projectsData.map((project) => ({
+      name: project.title,
+      url: absoluteUrl(`/projects/${project.slug}`),
+      description: project.detailedDescription || project.description,
+    })),
+  }),
+  breadcrumbNode([{ name: "Projects", path: "/projects" }]),
+]);
 
+export default function ProjectsLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       {children}
     </>
   );

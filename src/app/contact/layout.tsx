@@ -1,45 +1,39 @@
 import type { Metadata } from "next";
-import { siteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbNode, graph, webPageNode } from "@/lib/seo/schema";
+
+const pageDescription =
+  "Get in touch with Rishabh Tripathi (rishabhx29) about software engineering opportunities, product collaborations, and open-source development.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Get in touch with Rishabh Tripathi (rishabhx29) about software engineering opportunities, product collaborations, and open-source development.",
+  description: pageDescription,
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | Rishabh Tripathi Portfolio",
-    description:
-      "Get in touch with Rishabh Tripathi about software engineering opportunities, product collaborations, and open-source development.",
+    description: pageDescription,
     url: "/contact",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | Rishabh Tripathi Portfolio",
+    description: pageDescription,
   },
 };
 
-export default function ContactLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteUrl.origin,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Contact",
-        item: new URL("/contact", siteUrl).href,
-      },
-    ],
-  };
+const jsonLd = graph([
+  webPageNode({
+    name: "Contact — Rishabh Tripathi",
+    description: pageDescription,
+    path: "/contact",
+  }),
+  breadcrumbNode([{ name: "Contact", path: "/contact" }]),
+]);
 
+export default function ContactLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       {children}
     </>
   );
