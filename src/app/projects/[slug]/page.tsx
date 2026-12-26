@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { SubpageHeader } from "@/components/SubpageHeader";
+import { DottedDivider } from "@/components/DottedDivider";
+import { SectionHeading } from "@/components/SectionHeading";
+import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
 import { projectsData, iconMap, techNames, TechItem, TechKey } from "@/data/projectsData";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -66,6 +69,7 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
   }
 
   const desc = project.detailedDescription || project.description;
+  const isBuilding = project.status === "building";
 
   // `url` is the on-site write-up, not the live app: Google matches the node to
   // the page it was found on. The app and repo get their own properties.
@@ -88,9 +92,11 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
     <div className="min-h-screen w-full bg-[var(--page-bg)] dark:bg-[var(--page-bg)] relative overflow-x-hidden transition-colors duration-300">
       <JsonLd data={projectJsonLd} />
 
+      {/* The band names the section, as on the writing detail pages; the
+          project's own title is the h1 in the body below. */}
       <SubpageHeader
-        kicker="projects"
-        title={project.title}
+        kicker="02"
+        title="Featured Projects"
         subtitle={`Projects/${project.slug}`}
         backHref="/projects"
         backLabel="Back to all projects"
@@ -107,122 +113,146 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
           ]}
         />
 
-        {/* Media (Video or Image) right at the top */}
-        <div className="w-full aspect-video relative mt-8 rounded-lg overflow-hidden border border-black/10 dark:border-white/[0.15] shadow-sm bg-black z-20">
-          {project.video ? (
-            project.video.includes('youtube') ? (
-              <iframe
-                src={project.video}
-                title={`${project.title} — demonstration video`}
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
+        {/* Media (Video or Image) in the same matted frame the project
+            cards use on the home page. */}
+        <div className="relative z-20 mt-5 rounded-2xl border border-black/[0.09] bg-[var(--surface-bg)]/80 p-2 dark:border-white/[0.09] dark:bg-[#151517]">
+          <div className={`relative aspect-video w-full overflow-hidden rounded-xl ${project.video ? "bg-black" : "bg-[#e7e1d5] dark:bg-[#0e0e10]"}`}>
+            {project.video ? (
+              project.video.includes('youtube') ? (
+                <iframe
+                  src={project.video}
+                  title={`${project.title} — demonstration video`}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              ) : (
+                <video
+                  src={project.video}
+                  className="w-full h-full object-cover"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                >
+                  <track kind="captions" label="No spoken dialogue" srcLang="en" />
+                </video>
+              )
             ) : (
-              <video
-                src={project.video}
-                className="w-full h-full object-cover"
-                controls
-                autoPlay
-                muted
-                loop
-                playsInline
-              >
-                <track kind="captions" label="No spoken dialogue" srcLang="en" />
-              </video>
-            )
-          ) : (
-            <>
-              <Image 
-                src={project.src} 
-                alt={`${project.title} — ${project.imageTitle} preview`} 
-                fill 
-                priority
-                sizes="(min-width: 768px) 40vw, 100vw"
-                quality={75}
-                className={`object-cover ${project.srcDark ? "dark:hidden" : ""}`}
-              />
-              {project.srcDark && (
+              <>
                 <Image
-                  src={project.srcDark}
+                  src={project.src}
                   alt={`${project.title} — ${project.imageTitle} preview`}
                   fill
                   priority
-                  sizes="(min-width: 768px) 40vw, 100vw"
+                  sizes="(min-width: 832px) 750px, calc(100vw - 50px)"
                   quality={75}
-                  className="hidden object-cover dark:block"
+                  className={`object-cover ${project.srcDark ? "dark:hidden" : ""}`}
                 />
-              )}
-            </>
-          )}
-        </div>
-
-        {/* Top Dashed Divider (Blueprint system) */}
-        <div className="relative mt-8">
-        </div>
-
-        {/* Action Links Grid */}
-        <div className="grid grid-cols-2 items-center justify-between py-4 relative">
-          {project.github ? (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 text-[13px] font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
-              <SiGithub aria-hidden="true" className="w-4 h-4" /> Github
-            </a>
-          ) : <div />}
-          
-          {project.live ? (
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 text-[13px] font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
-              <ExternalLink aria-hidden="true" className="w-4 h-4" /> Website
-            </a>
-          ) : <div />}
-        </div>
-
-        {/* Bottom Dashed Divider */}
-        <div className="relative mb-6">
-        </div>
-
-        {/* Title and Status */}
-        <div className="flex items-center justify-between w-full mb-4">
-          <h1 className="text-[24px] sm:text-[28px] font-bold text-zinc-900 dark:text-zinc-50 tracking-tight leading-none">
-            {project.title}
-          </h1>
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${project.status === "building" ? "bg-amber-400" : "bg-emerald-400"} opacity-75`}></span>
-              <span className={`relative inline-flex rounded-full h-2 w-2 ${project.status === "building" ? "bg-amber-500" : "bg-emerald-500"}`}></span>
-            </span>
-            <span className={`text-[13px] font-medium ${project.status === "building" ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"}`}>
-              {project.status === "building" ? "Building" : "Live"}
-            </span>
+                {project.srcDark && (
+                  <Image
+                    src={project.srcDark}
+                    alt={`${project.title} — ${project.imageTitle} preview`}
+                    fill
+                    priority
+                    sizes="(min-width: 832px) 750px, calc(100vw - 50px)"
+                    quality={75}
+                    className="hidden object-cover dark:block"
+                  />
+                )}
+              </>
+            )}
           </div>
         </div>
 
-        {/* Description */}
-        <p className="text-[14px] sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-          {project.detailedDescription || project.description}
-        </p>
+        <DottedDivider />
 
-        {/* Dashed Divider before Stack */}
-        <div className="relative mt-8 mb-6">
-        </div>
+        {/* Title, status and write-up follow the home hero: serif title,
+            status pill, then the description set like the hero copy. */}
+        <section className="w-full">
+          <h1 className="font-serif text-[30px] leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 md:text-[38px]">
+            {project.title}
+          </h1>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-black/[0.09] bg-[var(--surface-bg)]/90 px-2.5 py-1 text-[11px] text-zinc-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-400">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className={`absolute inline-flex h-full w-full animate-ping rounded-full motion-reduce:animate-none ${isBuilding ? "bg-amber-500/60" : "bg-emerald-500/60"}`} />
+                <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${isBuilding ? "bg-amber-500" : "bg-emerald-500"}`} />
+              </span>
+              <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                {isBuilding ? "building" : "live"}
+              </span>
+            </span>
+            <span className="font-mono text-[10.5px] tracking-[0.02em] text-zinc-500 dark:text-zinc-500">
+              {project.imageTitle}
+            </span>
+          </div>
+          <p className="mt-4 max-w-[66ch] text-[16px] leading-[1.7] text-zinc-600 dark:text-zinc-400 sm:text-[17px]">
+            {desc}
+          </p>
+        </section>
 
-        {/* Tech Stack */}
-        <div>
-          <h2 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-50 tracking-tight mb-4">Stack used</h2>
-          <div className="flex flex-wrap gap-2">
+        {/* Links wear the same pills as the home hero. */}
+        {(project.github || project.live) && (
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            {project.github && (
+              <SoftPillButton
+                as="a"
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code on GitHub`}
+                variant="secondary"
+                className="px-3.5 py-1.5 !text-[12.5px]"
+              >
+                <span className="flex items-center gap-1.5">
+                  <SiGithub aria-hidden="true" className="h-3.5 w-3.5" />
+                  Source
+                </span>
+              </SoftPillButton>
+            )}
+            {project.live && (
+              <SoftPillButton
+                as="a"
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live site`}
+                variant="primary"
+                className="px-4 py-1.5 !text-[12.5px]"
+              >
+                <span className="flex items-center gap-1.5">
+                  <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                  Live site
+                </span>
+              </SoftPillButton>
+            )}
+          </div>
+        )}
+
+        <DottedDivider />
+
+        <section className="mt-4 flex flex-col">
+          <SectionHeading num="01" title="Stack" />
+          <ul aria-label="Stack used" className="flex flex-wrap gap-2 pb-2">
             {project.tech.map((t: TechItem) => {
               const isKey = typeof t === "string";
               const label = isKey ? techNames[t as TechKey] : t.label;
               const Icon = isKey ? iconMap[t as TechKey] : null;
 
               return (
-                <div key={label} className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/5 rounded-md text-[12px] font-medium text-zinc-700 dark:text-zinc-300">
-                  {Icon && <Icon aria-hidden="true" className="w-3.5 h-3.5" />}
+                <li
+                  key={label}
+                  className={`inline-flex items-center gap-1.5 rounded-full border border-black/[0.09] bg-[var(--surface-bg)]/85 py-1.5 text-[12.5px] font-medium text-zinc-700 dark:border-white/[0.09] dark:bg-[#151517] dark:text-zinc-300 ${Icon ? "pl-2.5 pr-3" : "px-3"}`}
+                >
+                  {Icon && <Icon aria-hidden="true" className="h-3.5 w-3.5" />}
                   <span>{label}</span>
-                </div>
+                </li>
               );
             })}
-          </div>
-        </div>
+          </ul>
+        </section>
       </main>
     </div>
   );

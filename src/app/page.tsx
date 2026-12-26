@@ -15,44 +15,10 @@ import { StackSection } from "@/components/StackSection";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { WelcomeBubble } from "@/components/WelcomeBubble";
 import { DottedDivider } from "@/components/DottedDivider";
+import { IntroCopy } from "@/components/IntroCopy";
+import { SectionHeading } from "@/components/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graph, profilePageNode } from "@/lib/seo/schema";
-
-function IntroCopy() {
-  return (
-    <>
-      I design and build fast, dependable products. I&apos;ve shipped{" "}
-      <span className="font-medium text-zinc-900 dark:text-zinc-100">
-        Traceon, VeloKey and Tessera
-      </span>
-      , and I&apos;m now building{" "}
-      <span className="font-medium text-zinc-900 dark:text-zinc-100">Todoke</span>
-      . Along the way I&apos;ve contributed to open source across{" "}
-      <span className="font-medium text-zinc-900 dark:text-zinc-100">
-        Mantine, T3Code and Celery
-      </span>
-      , served as a Project Admin at SSoC, and contributed through GSSoC. I&apos;m
-      a B.Tech CSE (AI &amp; Robotics) student at{" "}
-      <span className="font-medium text-zinc-900 dark:text-zinc-100">
-        VIT Chennai
-      </span>{" "}
-      (CGPA 9.01/10). I care about clean, readable code that people enjoy using.
-    </>
-  );
-}
-
-function SectionHeading({ num, title }: Readonly<{ num: string; title: string }>) {
-  return (
-    <div className="flex items-baseline gap-2.5 py-2">
-      <span className="font-mono text-[10px] tracking-[0.1em] text-[#8f4426]/80 dark:text-[#d08962]/80">
-        {num}
-      </span>
-      <h2 className="font-serif text-[21px] font-normal leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 sm:text-[23px]">
-        {title}
-      </h2>
-    </div>
-  );
-}
 
 const VIEW_ALL_PILL =
   "group inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-[var(--surface-bg)]/90 px-4 py-2 text-[12.5px] font-medium text-zinc-700 transition-all duration-200 hover:border-black/[0.2] hover:bg-[#ece7dd] hover:text-zinc-900 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/[0.1] dark:bg-[#161618] dark:text-zinc-300 dark:hover:border-white/[0.2] dark:hover:bg-[#1f1f22] dark:hover:text-zinc-100";
@@ -89,7 +55,7 @@ export default function Home() {
             />
             <WelcomeBubble />
           </div>
-          <h1 className="mt-3.5 font-serif text-[26px] leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 md:text-[34px]">
+          <h1 className="mt-3.5 font-serif text-[30px] leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 md:text-[38px]">
             Rishabh Tripathi
             <span className="sr-only"> — Full-Stack Software Engineer Portfolio (rishabhx29), VIT Chennai</span>
           </h1>
@@ -110,7 +76,7 @@ export default function Home() {
             <span>now building</span>
             <span className="font-medium text-zinc-900 dark:text-zinc-100">Todoke</span>
           </Link>
-          <p className="mt-4 max-w-[66ch] text-[14px] leading-[1.68] text-zinc-600 dark:text-zinc-300 sm:text-[15px]">
+          <p className="mt-4 max-w-[66ch] text-[16px] leading-[1.7] text-zinc-600 dark:text-zinc-400 sm:text-[17px]">
             <IntroCopy />
           </p>
         </section>

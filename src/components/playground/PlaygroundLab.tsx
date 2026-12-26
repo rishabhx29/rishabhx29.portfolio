@@ -74,7 +74,7 @@ export function PlaygroundLab() {
         <p className="font-mono text-[10px] tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
           playground
         </p>
-        <h1 className="mt-2 font-serif text-[34px] font-normal leading-[1.05] tracking-[-0.02em] text-zinc-900 dark:text-zinc-50 sm:text-[42px]">
+        <h1 className="mt-2 font-serif text-[38px] font-normal leading-[1.05] tracking-[-0.02em] text-zinc-900 dark:text-zinc-50 sm:text-[46px]">
           Off the clock.
         </h1>
         <p className="mt-3 max-w-[540px] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">

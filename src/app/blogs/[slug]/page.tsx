@@ -69,7 +69,7 @@ function BlogContentBlock({ block }: { readonly block: BlogBlock }) {
       return (
         <section className="relative mt-10 pt-6">
           <div className="absolute left-0 top-0 h-[2px] w-[2px] -translate-x-1/2 -translate-y-1/2 bg-black/40 pointer-events-none dark:bg-white/[0.22]" />
-          <h2 className="text-[18px] font-bold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h2 className="font-serif text-[23px] font-normal leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 sm:text-[26px]">
             {block.text}
           </h2>
         </section>
@@ -197,7 +197,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               ))}
             </div>
 
-            <h1 className="text-[28px] font-bold leading-tight tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-[34px]">
+            <h1 className="font-serif text-[30px] font-normal leading-[1.08] tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 sm:text-[38px]">
               {post.title}
             </h1>
 

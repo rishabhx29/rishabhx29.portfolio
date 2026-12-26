@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { SectionHeading } from "@/components/SectionHeading";
 import { groupContributions } from "@/lib/contributions";
 import { OrganizationMark } from "./OrganizationMark";
 import { MergedStats } from "./MergedStats";
@@ -20,14 +21,7 @@ export function OpenSourceOrgs() {
 
   return (
     <div className="w-full flex flex-col">
-      <div className="flex items-baseline gap-2.5 py-2">
-        <span className="font-mono text-[10px] tracking-[0.1em] text-[#8f4426]/80 dark:text-[#d08962]/80">
-          03
-        </span>
-        <h2 className="font-serif text-[21px] font-normal leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 sm:text-[23px]">
-          Open source
-        </h2>
-      </div>
+      <SectionHeading num="03" title="Open source" />
 
       <div className="relative pt-1 pb-2">
         {!isLoaded && orgs.length === 0 ? (

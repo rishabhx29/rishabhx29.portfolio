@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SubpageHeader } from "@/components/SubpageHeader";
+import { SectionHeading } from "@/components/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { aboutPageNode, breadcrumbNode, faqPageNode, graph, type FaqItem } from "@/lib/seo/schema";
@@ -138,9 +139,9 @@ export default function AboutPage() {
           GSSoC, with 100+ LeetCode problems solved in C++.
         </p>
 
-        <h2 className="mt-10 text-[17px] font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Rishabh Tripathi — quick facts
-        </h2>
+        <div className="mt-8">
+          <SectionHeading num="01" title="Rishabh Tripathi — quick facts" />
+        </div>
         <dl className="mt-4 max-w-[640px] border-t border-dashed border-black/10 dark:border-white/[0.12]">
           {facts.map((fact) => (
             <div
@@ -157,9 +158,9 @@ export default function AboutPage() {
           ))}
         </dl>
 
-        <h2 className="mt-10 text-[17px] font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Profiles
-        </h2>
+        <div className="mt-8">
+          <SectionHeading num="02" title="Profiles" />
+        </div>
         <ul className="mt-3 flex max-w-[640px] flex-col gap-1.5">
           {profiles.map((profile) => (
             <li key={profile.href}>
@@ -176,9 +177,9 @@ export default function AboutPage() {
           ))}
         </ul>
 
-        <h2 className="mt-10 text-[17px] font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Frequently asked questions
-        </h2>
+        <div className="mt-8">
+          <SectionHeading num="03" title="Frequently asked questions" />
+        </div>
         <dl className="mt-3 max-w-[640px] border-t border-dashed border-black/10 dark:border-white/[0.12]">
           {faqs.map((item) => (
             <div
@@ -195,9 +196,9 @@ export default function AboutPage() {
           ))}
         </dl>
 
-        <h2 className="mt-10 text-[17px] font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Explore this portfolio
-        </h2>
+        <div className="mt-8">
+          <SectionHeading num="04" title="Explore this portfolio" />
+        </div>
         <ul className="mt-3 flex max-w-[640px] flex-col border-t border-dashed border-black/10 dark:border-white/[0.12]">
           {explore.map((item) => (
             <li

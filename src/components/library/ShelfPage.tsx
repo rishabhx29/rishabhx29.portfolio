@@ -111,7 +111,7 @@ function ShelfSection({
   return (
     <section className="mt-10">
       <div className="flex items-end justify-between gap-3">
-        <h2 className="text-[20px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 className="font-serif text-[23px] font-normal leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 sm:text-[26px]">
           {label}
         </h2>
         <span className="font-mono text-[9px] tracking-[0.1em] text-zinc-400 dark:text-zinc-500">
@@ -172,7 +172,7 @@ export function ShelfPage({ kind }: Readonly<{ kind: LibraryKind }>) {
             library / {kind}
           </p>
         </div>
-        <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] text-zinc-950 dark:text-zinc-50 sm:text-[50px]">
+        <h1 className="mt-3 font-serif text-[36px] font-normal leading-[1.02] tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 sm:text-[50px]">
           {copy.title}
         </h1>
         <p className="mt-4 max-w-[540px] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">

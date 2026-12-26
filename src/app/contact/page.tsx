@@ -178,7 +178,7 @@ export default function ContactPage() {
         {/* Message card — dashed framed panel, centered like the design reference */}
         <div className="mt-6 flex w-full flex-col items-center gap-8">
           <div className="w-full max-w-[340px] rounded-3xl border border-dashed border-black/20 p-6 dark:border-white/[0.15]">
-            <h2 className="text-center text-[26px] font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+            <h2 className="text-center font-serif text-[26px] font-normal leading-tight tracking-[-0.015em] text-zinc-800 dark:text-zinc-100">
               Send a Message
             </h2>
             <p className="mt-2 text-center text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">

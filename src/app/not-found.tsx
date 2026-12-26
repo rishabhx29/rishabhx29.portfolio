@@ -27,7 +27,7 @@ export default function NotFound() {
       <p className="font-mono text-[11px] tracking-[0.14em] text-[#8f4426] dark:text-[#d08962]">
         404
       </p>
-      <h1 className="mt-2 font-serif text-[34px] font-normal leading-tight tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 sm:text-[42px]">
+      <h1 className="mt-2 font-serif text-[38px] font-normal leading-tight tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 sm:text-[46px]">
         Page not found.
       </h1>
       <p className="mt-3 max-w-[46ch] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">

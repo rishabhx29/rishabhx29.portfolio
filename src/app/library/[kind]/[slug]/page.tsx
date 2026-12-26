@@ -136,7 +136,7 @@ export default async function LibraryDetailPage({
           <p className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
             {item.kind} / {item.meta.toLowerCase()}
           </p>
-          <h1 className="mt-3 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] text-zinc-950 dark:text-zinc-50 sm:text-[44px]">
+          <h1 className="mt-3 font-serif text-[34px] font-normal leading-[1.1] tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 sm:text-[44px]">
             {item.title}
           </h1>
           <p className="mt-4 text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">

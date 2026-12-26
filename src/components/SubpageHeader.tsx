@@ -55,7 +55,7 @@ export function SubpageHeader({
                   {kicker}
                 </span>
               )}
-              <TitleTag className="truncate font-serif text-[23px] font-normal leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 sm:text-[27px]">
+              <TitleTag className="truncate font-serif text-[25px] font-normal leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 sm:text-[30px]">
                 {title}
               </TitleTag>
               {subtitle && (

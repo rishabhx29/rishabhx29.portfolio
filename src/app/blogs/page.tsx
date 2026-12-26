@@ -111,7 +111,7 @@ export default function BlogsIndexPage() {
                     )}
                   </div>
 
-                  <h2 className="mt-2 text-[17px] font-bold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-[19px]">
+                  <h2 className="mt-2 font-serif text-[22px] font-normal leading-[1.2] tracking-[-0.01em] text-zinc-900 dark:text-zinc-50 sm:text-[24px]">
                     <Link
                       href={href}
                       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -119,7 +119,7 @@ export default function BlogsIndexPage() {
                     >
                       {post.title}
                       {isExternal && (
-                        <ArrowUpRight aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 opacity-60" />
+                        <ArrowUpRight aria-hidden="true" className="mt-1.5 h-3.5 w-3.5 shrink-0 opacity-60" />
                       )}
                     </Link>
                   </h2>

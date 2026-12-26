@@ -24,7 +24,7 @@ export function LibraryHub() {
         <p className="font-mono text-[10px] font-medium tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
           library / reading
         </p>
-        <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] text-zinc-950 dark:text-zinc-50 sm:text-[50px]">
+        <h1 className="mt-3 font-serif text-[36px] font-normal leading-[1.02] tracking-[-0.02em] text-zinc-950 dark:text-zinc-50 sm:text-[50px]">
           Library.
         </h1>
         <p className="mt-4 max-w-[540px] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
