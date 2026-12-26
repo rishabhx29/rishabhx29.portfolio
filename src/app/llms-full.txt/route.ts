@@ -98,10 +98,13 @@ export function GET() {
     }
   }
 
-  parts.push("---");
-  parts.push("");
-  parts.push("## Articles");
-  parts.push("");
+  // Only advertise an articles section while there is on-site writing to list.
+  if (blogPosts.length > 0) {
+    parts.push("---");
+    parts.push("");
+    parts.push("## Articles");
+    parts.push("");
+  }
 
   for (const post of blogPosts) {
     const postUrl = absoluteUrl(`/blogs/${post.slug}`);
