@@ -101,6 +101,7 @@ export function LivingBannerScene() {
     let lastTimestamp = 0;
     let lastDraw = 0;
     let cloudsReady = false;
+    let oppositeCloudsReady = false;
     let simTime = 0;
     let nightFactor = isDarkMode() ? 1 : 0;
     let nightTarget = nightFactor;
@@ -146,6 +147,7 @@ export function LivingBannerScene() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layout = buildSceneLayout(width, height);
       cloudsReady = false;
+      oppositeCloudsReady = false;
       drawFrame();
     };
 
@@ -169,6 +171,14 @@ export function LivingBannerScene() {
         lastTimestamp = timestamp;
         lastDraw = timestamp;
       }
+
+      // Pause canvas redraws while the GPU view transition animates.
+      if (document.documentElement.dataset.themeVt === "active") {
+        lastTimestamp = timestamp;
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
       const dt = clamp((timestamp - lastTimestamp) / 1000, 0, 0.05);
       lastTimestamp = timestamp;
       simTime += dt;
@@ -179,6 +189,8 @@ export function LivingBannerScene() {
 
       if (layout && !cloudsReady) {
         cloudsReady = renderer.warmCloudSprites(layout, nightFactor, 1);
+      } else if (layout && !oppositeCloudsReady) {
+        oppositeCloudsReady = renderer.warmCloudSprites(layout, 1 - nightTarget, 1);
       }
 
       // Rare ambient shooting star at night.
@@ -232,11 +244,30 @@ export function LivingBannerScene() {
       }
     };
 
-    const themeObserver = new MutationObserver(() => {
-      nightTarget = isDarkMode() ? 1 : 0;
+    const syncThemeSnap = (nextIsDark: boolean) => {
+      nightTarget = nextIsDark ? 1 : 0;
       if (nightTarget > 0.5) ensureNightSkyline();
       else ensureDuskSkyline();
-      if (reducedMotion) {
+      nightFactor = nightTarget;
+      oppositeCloudsReady = false;
+      if (layout) {
+        cloudsReady = renderer.warmCloudSprites(layout, nightFactor, 2);
+      }
+      drawFrame();
+    };
+
+    const onThemeSnap = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      syncThemeSnap(customEvent.detail === "dark");
+    };
+    window.addEventListener("portfolio:theme-snap", onThemeSnap);
+
+    const themeObserver = new MutationObserver(() => {
+      const nextDark = isDarkMode();
+      nightTarget = nextDark ? 1 : 0;
+      if (nightTarget > 0.5) ensureNightSkyline();
+      else ensureDuskSkyline();
+      if (reducedMotion || document.documentElement.dataset.themeVt === "active") {
         nightFactor = nightTarget;
         drawFrame();
       }
@@ -295,6 +326,10 @@ export function LivingBannerScene() {
     if (!reducedMotion) {
       const kickLoop = () => {
         loopArmed = true;
+        // Silently preload the opposite skyline after idle so the first
+        // theme toggle never stalls on image decode.
+        if (nightTarget > 0.5) ensureDuskSkyline();
+        else ensureNightSkyline();
         startLoop();
       };
       if (typeof window.requestIdleCallback === "function") {
@@ -315,6 +350,7 @@ export function LivingBannerScene() {
       duskSkyline.onload = null;
       nightSkyline.onload = null;
       stopLoop();
+      window.removeEventListener("portfolio:theme-snap", onThemeSnap);
       themeObserver.disconnect();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();

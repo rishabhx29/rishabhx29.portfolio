@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { aboutPageNode, breadcrumbNode, faqPageNode, graph, type FaqItem } from "@/lib/seo/schema";
+import { projectsData } from "@/data/projectsData";
 import {
   absoluteUrl,
   siteDescription,
@@ -14,6 +16,28 @@ import {
   siteLocation,
   siteSocials,
 } from "@/lib/site";
+
+const serumStars = projectsData.find((project) => project.slug === "serumui")?.starsText;
+
+function SerumMark() {
+  return (
+    <>
+      SerumUI
+      {serumStars ? (
+        <>
+          {" "}
+          (
+          <span className="inline-flex items-center gap-0.5 tabular-nums">
+            {serumStars}
+            <Star aria-hidden="true" className="h-3 w-3 fill-current" />
+            <span className="sr-only">stars</span>
+          </span>
+          )
+        </>
+      ) : null}
+    </>
+  );
+}
 
 const pageDescription =
   "About Rishabh Tripathi (rishabhx29) — B.Tech CSE (AI & Robotics) student at VIT Chennai, CGPA 9.01/10, full-stack engineer and open-source contributor based in Pune, India.";
@@ -64,10 +88,19 @@ const profiles: { label: string; href: string }[] = [
   { label: "LinkedIn — Rishabh Tripathi", href: siteSocials.linkedin },
   { label: "LeetCode — Rishabh2903", href: siteSocials.leetcode },
   { label: "X — @rishabhx29", href: siteSocials.x },
+  { label: "Buy Me a Coffee — rishabhx29", href: siteSocials.buyMeACoffee },
 ];
 
-const explore: { label: string; href: string; note: string }[] = [
-  { label: "Projects", href: "/projects", note: "Shipped work: Tessera, Traceon, VeloKey, Todoke and more" },
+const explore: { label: string; href: string; note: ReactNode }[] = [
+  {
+    label: "Projects",
+    href: "/projects",
+    note: (
+      <>
+        Shipped work: <SerumMark />, Tessera, Traceon, VeloKey, Todoke and more
+      </>
+    ),
+  },
   { label: "Experience", href: "/experience", note: "Internship and open-source leadership" },
   { label: "Open-source contributions", href: "/pull-requests", note: "Merged PRs grouped by organization" },
   { label: "Writing", href: "/blogs", note: "Long-form notes on engineering and open source" },
@@ -86,7 +119,9 @@ const faqs: readonly FaqItem[] = [
   {
     question: "What projects has Rishabh Tripathi built?",
     answer:
-      "He has shipped Tessera (local-first semantic search for images and documents), Traceon (codebase analysis and timeline tool), VeloKey (typing performance platform), and Mitra (offline voice assistant), and is currently building Todoke.",
+      serumStars
+        ? `He has shipped SerumUI (${serumStars} stars), a copy-paste component library for the Blood language, Tessera (local-first semantic search for images and documents), Traceon (codebase analysis and timeline tool), and VeloKey (typing performance platform), and is currently building Todoke.`
+        : "He has shipped SerumUI (copy-paste component library for the Blood language), Tessera (local-first semantic search for images and documents), Traceon (codebase analysis and timeline tool), and VeloKey (typing performance platform), and is currently building Todoke.",
   },
   {
     question: "What open-source projects has Rishabh Tripathi contributed to?",
@@ -127,8 +162,9 @@ export default function AboutPage() {
           (AI &amp; Robotics) student at Vellore Institute of Technology, Chennai
           (VIT Chennai), with a CGPA of 9.01/10. He is a full-stack software engineer
           and open-source contributor based in Pune, India, who builds local-first and
-          distributed systems in Rust, Python and TypeScript — including Tessera, a
-          local-first search engine for images and documents.
+          distributed systems in Rust, Python and TypeScript — including <SerumMark />, a
+          copy-paste component library for Blood, and Tessera, a local-first search
+          engine for images and documents.
         </p>
         <p className="mt-3 max-w-[640px] text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300">
           This is his official portfolio. It is distinct from other engineers who share
@@ -190,7 +226,16 @@ export default function AboutPage() {
                 {item.question}
               </dt>
               <dd className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-                {item.answer}
+                {item.question === "What projects has Rishabh Tripathi built?" ? (
+                  <>
+                    He has shipped <SerumMark />, a copy-paste component library for the Blood
+                    language, Tessera (local-first semantic search for images and documents),
+                    Traceon (codebase analysis and timeline tool), and VeloKey (typing performance
+                    platform), and is currently building Todoke.
+                  </>
+                ) : (
+                  item.answer
+                )}
               </dd>
             </div>
           ))}

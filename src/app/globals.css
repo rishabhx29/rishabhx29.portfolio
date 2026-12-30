@@ -575,9 +575,17 @@ body {
   html {
     @apply font-sans;
   }
+  html[data-theme-vt="active"] *,
+  html[data-theme-vt="active"] *::before,
+  html[data-theme-vt="active"] *::after {
+    transition: none !important;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
   ::view-transition-group(root) {
-    animation-duration: 700ms;
-    animation-timing-function: ease-in-out;
+    animation-duration: 580ms;
+    animation-timing-function: cubic-bezier(0.25, 0.85, 0.3, 1);
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -589,6 +597,7 @@ body {
   }
   ::view-transition-new(root) {
     z-index: 2;
+    will-change: clip-path;
   }
 
   @media (prefers-reduced-motion: reduce) {

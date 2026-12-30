@@ -9,7 +9,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const runtime = "nodejs";
 
-const PROJECTS = ["Tessera", "VeloKey", "Traceon", "Todoke"];
+const PROJECTS = ["SerumUI", "Tessera", "VeloKey", "Todoke"];
 
 const serifFont = readFile(join(process.cwd(), "src/assets/InstrumentSerif-Regular.ttf"));
 const bannerImage = readFile(join(process.cwd(), "src/assets/og-banner.jpg")).then(

@@ -21,7 +21,7 @@ export function LivingBanner() {
           fetchPriority="high"
           sizes="100vw"
           quality={75}
-          className="pointer-events-none object-cover object-[50%_62%] opacity-100 transition-opacity duration-700 ease-in-out motion-reduce:transition-none dark:opacity-0"
+          className="pointer-events-none object-cover object-[50%_62%] opacity-100 transition-opacity duration-300 ease-out motion-reduce:transition-none dark:opacity-0"
         />
         <LivingBannerRuntime />
       </BannerParallax>

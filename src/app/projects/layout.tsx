@@ -5,7 +5,7 @@ import { breadcrumbNode, collectionPageNode, graph } from "@/lib/seo/schema";
 import { absoluteUrl } from "@/lib/site";
 
 const pageDescription =
-  "Featured software engineering projects by Rishabh Tripathi (rishabhx29), including Tessera (offline file search), VeloKey (typing performance platform), Traceon (codebase analysis), Mitra (offline voice assistant), and Todoke.";
+  "Featured software engineering projects by Rishabh Tripathi (rishabhx29), including SerumUI (Blood component library), Tessera (offline file search), VeloKey (typing performance platform), Traceon (codebase analysis), Todoke, and Mitra (offline voice assistant).";
 
 export const metadata: Metadata = {
   title: "Projects",

@@ -10,7 +10,8 @@ import { DeferredGithubGraph } from "@/components/deferred-visuals";
 import { LivingBanner } from "@/components/LivingBanner";
 import { TopStatusBar } from "@/components/TopStatusBar";
 import { RoleRotator } from "@/components/RoleRotator";
-import { FileText, Boxes } from "lucide-react";
+import { FileText, Boxes, Coffee } from "lucide-react";
+import { siteSocials } from "@/lib/site";
 import { StackSection } from "@/components/StackSection";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { WelcomeBubble } from "@/components/WelcomeBubble";
@@ -160,6 +161,20 @@ export default async function Home() {
                 }
               />
             </SocialHoverCard>
+            <SoftPillButton
+              as="a"
+              href={siteSocials.buyMeACoffee}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              className="px-3.5 py-1.5 !text-[12px]"
+              aria-label="Buy me a coffee (opens in a new tab)"
+            >
+              <span className="flex items-center gap-1.5">
+                <Coffee aria-hidden="true" className="h-3.5 w-3.5 opacity-75 transition-opacity duration-200 group-hover:opacity-100" />
+                Coffee
+              </span>
+            </SoftPillButton>
             <Link href="/resume" className="hidden md:block">
               <SoftPillButton
                 as="span"

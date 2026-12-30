@@ -175,20 +175,20 @@ export function PlaygroundBento() {
         </Link>
 
         <div className="flex flex-col gap-8 md:col-span-2">
-          <Link href="/projects/tessera" className="group block">
+          <Link href="/projects/serumui" className="group block">
             <div className="overflow-hidden rounded-[10px] border border-black/[0.09] shadow-[0_14px_32px_rgba(32,26,21,0.10)] dark:border-white/[0.12] dark:shadow-[0_14px_32px_rgba(0,0,0,0.35)]">
               <div className="flex items-center gap-1.5 border-b border-black/[0.07] bg-zinc-100/80 px-3 py-2 dark:border-white/[0.08] dark:bg-white/[0.04]">
                 <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
                 <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
                 <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
                 <span className="ml-2 truncate font-mono text-[8px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
-                  tessera — offline search
+                  serumui — blood components
                 </span>
               </div>
               <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100 dark:bg-zinc-900">
                 <Image
-                  src="/project-image/Tessera-home.png"
-                  alt="Tessera offline file search"
+                  src="/project-image/SerumUI.png"
+                  alt="SerumUI Blood component library"
                   fill
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   sizes="(min-width: 768px) 300px, 90vw"
@@ -198,8 +198,8 @@ export function PlaygroundBento() {
             <div className="mt-3 flex items-end justify-between gap-3">
               <div>
                 <SectionLabel>recent build</SectionLabel>
-                <p className="mt-1 text-[14px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">Tessera</p>
-                <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">Offline search for everything on your PC</p>
+                <p className="mt-1 text-[14px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">SerumUI</p>
+                <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">Copy-paste components for the Blood language</p>
               </div>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </div>

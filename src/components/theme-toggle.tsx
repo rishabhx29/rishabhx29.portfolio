@@ -8,12 +8,21 @@ import { playSound } from "@/lib/audio";
 import { recordAchievement } from "@/lib/playground/use-achievements";
 import { cn } from "@/lib/utils";
 
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (callback: () => void) => {
-    ready: Promise<void>;
-    finished: Promise<void>;
-  };
+type ViewTransition = {
+  ready: Promise<void>;
+  finished: Promise<void>;
+  skipTransition?: () => void;
 };
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => ViewTransition;
+};
+
+const THEME_TRANSITION_DURATION_MS = 580;
+const THEME_TRANSITION_EASING = "cubic-bezier(0.25, 0.85, 0.3, 1)";
+
+let activeTransition: ViewTransition | null = null;
+let activeAnimation: Animation | null = null;
 
 function subscribeToClient() {
   return () => {};
@@ -55,38 +64,75 @@ export function ThemeToggle({ className }: Readonly<{ className?: string }>) {
       return;
     }
 
+    // Cancel any in-flight transition so rapid toggles never stall or queue.
+    activeAnimation?.cancel();
+    activeAnimation = null;
+    activeTransition?.skipTransition?.();
+
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const radius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top + rect.height / 2);
+    const radius = Math.ceil(
+      Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      ),
     );
     const clipPath = [
       `circle(0px at ${x}px ${y}px)`,
       `circle(${radius}px at ${x}px ${y}px)`,
     ];
 
-    const transition = transitionDocument.startViewTransition(() => {
-      flushSync(() => {
-        setTheme(nextTheme);
+    const root = document.documentElement;
+    root.dataset.themeVt = "active";
+
+    let transition: ViewTransition;
+    try {
+      transition = transitionDocument.startViewTransition(() => {
+        // Apply root theme class immediately before the new snapshot is captured
+        // and let canvas scenes snap synchronously to the matching frame.
+        root.classList.remove("light", "dark");
+        root.classList.add(nextTheme);
+        root.style.colorScheme = nextTheme;
+        window.dispatchEvent(
+          new CustomEvent("portfolio:theme-snap", { detail: nextTheme }),
+        );
+        flushSync(() => {
+          setTheme(nextTheme);
+        });
       });
-    });
+    } catch {
+      delete root.dataset.themeVt;
+      setTheme(nextTheme);
+      return;
+    }
+
+    activeTransition = transition;
 
     void transition.ready
       .then(() => {
-        document.documentElement.animate(
+        if (activeTransition !== transition) return;
+        activeAnimation = root.animate(
           { clipPath },
           {
-            duration: 700,
-            easing: "ease-in-out",
+            duration: THEME_TRANSITION_DURATION_MS,
+            easing: THEME_TRANSITION_EASING,
             fill: "forwards",
             pseudoElement: "::view-transition-new(root)",
           } as KeyframeAnimationOptions & { pseudoElement: string },
         );
       })
       .catch(() => {});
-    void transition.finished.catch(() => {});
+
+    void transition.finished
+      .finally(() => {
+        if (activeTransition === transition) {
+          activeTransition = null;
+          activeAnimation = null;
+          delete root.dataset.themeVt;
+        }
+      })
+      .catch(() => {});
   };
 
   return (
@@ -98,7 +144,7 @@ export function ThemeToggle({ className }: Readonly<{ className?: string }>) {
         toggleTheme(event);
       }}
       className={cn(
-        "relative z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-zinc-600 transition-all duration-150 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100",
+        "relative z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-zinc-600 transition-[color,transform] duration-150 hover:text-zinc-900 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100",
         className,
       )}
       aria-label="Toggle theme"

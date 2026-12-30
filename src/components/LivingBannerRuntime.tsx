@@ -68,17 +68,18 @@ export function LivingBannerRuntime() {
 
   return (
     <>
-      {isDark ? (
+      {isDark || sceneReady ? (
         <Image
           src="/banner-living/sky-night.webp"
           alt=""
           aria-hidden="true"
           fill
-          priority
+          priority={isDark}
+          loading="eager"
           decoding="async"
           unoptimized
           sizes="100vw"
-          className="pointer-events-none object-cover object-[50%_60%] opacity-100"
+          className="pointer-events-none object-cover object-[50%_60%] opacity-0 transition-opacity duration-300 ease-out motion-reduce:transition-none dark:opacity-100"
         />
       ) : null}
       {sceneReady ? <LivingBannerScene /> : null}

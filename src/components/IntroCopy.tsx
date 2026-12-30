@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Star } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiCelery, SiMantine } from "react-icons/si";
+import { projectsData } from "@/data/projectsData";
+
+const serumStars = projectsData.find((project) => project.slug === "serumui")?.starsText;
 
 const INK = "text-zinc-900 dark:text-zinc-100";
 const MARK_SIZE = "size-[14px]";
@@ -65,9 +69,23 @@ function ProjectLink({
 export function IntroCopy() {
   return (
     <>
-      I&apos;m a full-stack engineer. Lately that means building tools that run on
-      your own machine, like{" "}
-      <ProjectLink href="/projects/tessera" delay="250ms">Tessera</ProjectLink> and{" "}
+      I&apos;m a full-stack engineer. Lately that means{" "}
+      <ProjectLink href="/projects/serumui" delay="250ms">SerumUI</ProjectLink>
+      {serumStars ? (
+        <>
+          {" "}
+          (
+          <span className="inline-flex items-center gap-0.5 tabular-nums text-zinc-900 dark:text-zinc-100">
+            {serumStars}
+            <Star aria-hidden="true" className="h-3 w-3 fill-current" />
+            <span className="sr-only">stars</span>
+          </span>
+          )
+        </>
+      ) : null}
+      , a copy-paste
+      component library for Blood, and local-first tools like{" "}
+      <ProjectLink href="/projects/tessera" delay="350ms">Tessera</ProjectLink> and{" "}
       <ProjectLink href="/projects/todoke" delay="450ms">Todoke</ProjectLink>. I also send
       patches upstream to projects like <Mark icon={SiMantine}>Mantine</Mark>,{" "}
       <Mark src="/orgs/pingdotgg.png">T3 Code</Mark> and{" "}

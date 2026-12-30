@@ -85,6 +85,7 @@ export const siteSocials = {
   linkedin: "https://www.linkedin.com/in/rishabh-tripathi-728a77317",
   leetcode: "https://leetcode.com/u/Rishabh2903",
   x: "https://x.com/rishabhx29",
+  buyMeACoffee: "https://buymeacoffee.com/rishabhx29",
 } as const;
 
 export const siteKeywords = [
@@ -105,8 +106,8 @@ export const siteKeywords = [
   "AlgoForge",
   "Traceon",
   "VeloKey",
+  "SerumUI",
   "Tessera",
-  "Mitra",
   "open-source contributor portfolio",
   "SSoC Project Admin",
   "GSSoC Contributor",

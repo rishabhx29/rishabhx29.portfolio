@@ -44,6 +44,7 @@ function profileLines(): string[] {
     `- LinkedIn: ${siteSocials.linkedin}`,
     `- LeetCode: ${siteSocials.leetcode}`,
     `- X: ${siteSocials.x}`,
+    `- Buy Me a Coffee: ${siteSocials.buyMeACoffee}`,
     "",
     "## Experience",
     "",

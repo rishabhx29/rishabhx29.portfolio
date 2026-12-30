@@ -3,6 +3,7 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { DottedDivider } from "@/components/DottedDivider";
 import { SectionHeading } from "@/components/SectionHeading";
 import SoftPillButton from "@/components/pixel-perfect/soft-pill-button";
+import { ProjectStars } from "@/components/ProjectsGrid";
 import { projectsData, iconMap, techNames, TechItem, TechKey } from "@/data/projectsData";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -187,6 +188,7 @@ export default async function ProjectPage({ params }: Readonly<{ params: Promise
             <span className="font-mono text-[10.5px] tracking-[0.02em] text-zinc-500 dark:text-zinc-500">
               {project.imageTitle}
             </span>
+            <ProjectStars starsText={project.starsText} />
           </div>
           <p className="mt-4 max-w-[66ch] text-[16px] leading-[1.7] text-zinc-600 dark:text-zinc-400 sm:text-[17px]">
             {desc}

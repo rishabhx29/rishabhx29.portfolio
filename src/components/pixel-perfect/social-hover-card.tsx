@@ -138,7 +138,7 @@ function GithubCardContent({
   const repos = isLive && profile.pinnedRepos.length > 0 ? profile.pinnedRepos : FALLBACK_GITHUB_REPOS;
   const displayBio =
     profile?.bio?.trim() ||
-    "Full-stack & local-first tools — building Todoke, Tessera, Traceon & VeloKey.";
+    "Full-stack & local-first tools — building SerumUI, Todoke, Tessera & Traceon.";
   const displayLocation = profile?.location?.trim() || siteLocation;
 
   return (
@@ -325,11 +325,11 @@ function XCardContent() {
         </p>
 
         <p className="mt-2 text-[12px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
-          Shipping notes, UI craft, and engineering updates while building Todoke, Tessera &amp; Traceon.
+          Shipping notes, UI craft, and engineering updates while building SerumUI, Todoke &amp; Tessera.
         </p>
 
         <div className="mt-2.5 flex flex-wrap gap-1">
-          {["Todoke", "TypeScript", "Rust", "Open Source"].map((topic) => (
+          {["SerumUI", "TypeScript", "Rust", "Open Source"].map((topic) => (
             <span
               key={topic}
               className="rounded-full border border-black/[0.07] bg-black/[0.025] px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-zinc-300"

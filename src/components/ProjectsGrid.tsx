@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Star } from "lucide-react";
 
 import {
   type Project,
@@ -7,6 +8,20 @@ import {
   techNames,
   projectsData,
 } from "@/data/projectsData";
+
+export function ProjectStars({
+  starsText,
+}: Readonly<{ starsText?: string }>) {
+  if (!starsText) return null;
+
+  return (
+    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] tabular-nums tracking-[0.02em] text-zinc-500 dark:text-zinc-400">
+      <Star aria-hidden="true" className="h-3 w-3 fill-current" />
+      {starsText}
+      <span className="sr-only">GitHub stars</span>
+    </span>
+  );
+}
 
 export const ProjectCard = ({
   project,
@@ -121,9 +136,12 @@ export const ProjectCard = ({
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-2">
           <HeadingTag className="text-[15.5px] font-semibold leading-tight tracking-[-0.015em] text-zinc-900 dark:text-zinc-100">{project.title}</HeadingTag>
 
-          <div className={`flex w-fit shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 ${status.badge}`}>
-            <div className={`h-1.5 w-1.5 rounded-full ${status.color}`} />
-            <span className="text-[10.5px] font-medium leading-none">{status.label}</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <ProjectStars starsText={project.starsText} />
+            <div className={`flex w-fit items-center gap-1.5 rounded-full border px-2 py-0.5 ${status.badge}`}>
+              <div className={`h-1.5 w-1.5 rounded-full ${status.color}`} />
+              <span className="text-[10.5px] font-medium leading-none">{status.label}</span>
+            </div>
           </div>
         </div>
 

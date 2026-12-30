@@ -125,6 +125,7 @@ export function GET() {
   lines.push(`- LinkedIn: ${siteSocials.linkedin}`);
   lines.push(`- LeetCode: ${siteSocials.leetcode}`);
   lines.push(`- X: ${siteSocials.x}`);
+  lines.push(`- Buy Me a Coffee: ${siteSocials.buyMeACoffee}`);
   lines.push("");
 
   lines.push("## Optional");
